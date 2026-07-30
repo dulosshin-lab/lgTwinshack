@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>지원자 면접 신청 포털 · 프리미티브</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="showcase">
+    <div class="brand-mark">
+      <img src="assets/lg-ci-lockup.jpg" alt="LG">
+    </div>
+    <div class="page-heading">
+      <div>
+        <h1>UI 프리미티브 쇼케이스</h1>
+        <p>제품 화면에 사용하는 상태와 밀도를 먼저 확인합니다.</p>
+      </div>
+    </div>
+
+    <section class="showcase-section" aria-labelledby="buttons-title">
+      <h2 id="buttons-title">버튼과 상태</h2>
+      <div class="showcase-row">
+        <button class="button button-primary">면접 신청</button>
+        <button class="button button-secondary">상세 보기</button>
+        <button class="button button-quiet">필터 초기화</button>
+        <button class="button button-danger">신청 취소</button>
+        <button class="button button-primary" disabled>저장 중</button>
+        <span class="badge badge-neutral">미신청</span>
+        <span class="badge badge-requested">신청 완료</span>
+        <span class="badge badge-joint">복수 팀 신청</span>
+      </div>
+    </section>
+
+    <section class="showcase-section" aria-labelledby="fields-title">
+      <h2 id="fields-title">입력과 필터</h2>
+      <div class="metrics-grid">
+        <div class="field">
+          <label for="query">통합 검색</label>
+          <input class="input" id="query" value="컴퓨터공학">
+          <span class="field-help">이름, 식별자, 전공, 직무를 검색합니다.</span>
+        </div>
+        <div class="field">
+          <label for="education">학력</label>
+          <select class="select" id="education">
+            <option>전체 학력</option>
+            <option>학사</option>
+            <option selected>석사</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="interviewer">면접관</label>
+          <input class="input" id="interviewer" aria-invalid="true">
+          <span class="field-error">면접관을 한 명 이상 입력해주세요.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="showcase-section" aria-labelledby="metrics-title">
+      <h2 id="metrics-title">HR 요약</h2>
+      <div class="metrics-grid">
+        <article class="metric-card">
+          <div class="metric-label">전체 지원자</div>
+          <div class="metric-value">467</div>
+          <div class="metric-note">익명화 데모 데이터</div>
+        </article>
+        <article class="metric-card">
+          <div class="metric-label">신청된 지원자</div>
+          <div class="metric-value">38</div>
+          <div class="metric-note">전체 신청 52건</div>
+        </article>
+        <article class="metric-card">
+          <div class="metric-label">복수 팀 신청</div>
+          <div class="metric-value">9</div>
+          <div class="metric-note">합동면접 후보</div>
+        </article>
+      </div>
+    </section>
+
+    <section class="showcase-section" aria-labelledby="table-title">
+      <div class="panel">
+        <div class="panel-head">
+          <h2 id="table-title">지원자 목록</h2>
+          <button class="button button-secondary button-small">JSON 내려받기</button>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>지원자</th>
+                <th>학력</th>
+                <th>주전공</th>
+                <th>지원 분야</th>
+                <th>상태</th>
+                <th>작업</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="is-requested">
+                <td data-label="지원자">
+                  <div class="candidate-name">
+                    <span class="avatar">001</span>
+                    <div><strong>지원자 001</strong><span>C-001</span></div>
+                  </div>
+                </td>
+                <td data-label="학력">석사</td>
+                <td data-label="주전공">컴퓨터공학</td>
+                <td data-label="지원 분야">AI·데이터</td>
+                <td data-label="상태"><span class="badge badge-requested">신청 완료</span></td>
+                <td data-label="작업"><button class="button button-secondary button-small">상세 보기</button></td>
+              </tr>
+              <tr>
+                <td data-label="지원자">
+                  <div class="candidate-name">
+                    <span class="avatar">002</span>
+                    <div><strong>지원자 002</strong><span>C-002</span></div>
+                  </div>
+                </td>
+                <td data-label="학력">학사</td>
+                <td data-label="주전공">기계공학</td>
+                <td data-label="지원 분야">생산기술</td>
+                <td data-label="상태"><span class="badge badge-neutral">미신청</span></td>
+                <td data-label="작업"><button class="button button-primary button-small">면접 신청</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="showcase-section" aria-labelledby="states-title">
+      <h2 id="states-title">빈 상태와 오류</h2>
+      <div class="metrics-grid">
+        <div class="empty-state panel">
+          <div><h3>조건에 맞는 지원자가 없습니다</h3><p>필터를 초기화하거나 검색어를 줄여보세요.</p></div>
+        </div>
+        <div class="error-state panel">
+          <div><h3>신청을 저장하지 못했습니다</h3><p>브라우저 저장소를 확인한 뒤 다시 시도해주세요.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

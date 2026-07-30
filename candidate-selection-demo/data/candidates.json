@@ -1,0 +1,5790 @@
+[
+  {
+    "id": "C-001",
+    "name": "지원자 001",
+    "educationLevel": "학사",
+    "major": "컴퓨터공학",
+    "appliedRole": "AI·데이터",
+    "school": "가람대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "생성형 AI"
+    }
+  },
+  {
+    "id": "C-002",
+    "name": "지원자 002",
+    "educationLevel": "학사",
+    "major": "기계공학",
+    "appliedRole": "생산기술",
+    "school": "누리대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "스마트팩토리"
+    }
+  },
+  {
+    "id": "C-003",
+    "name": "지원자 003",
+    "educationLevel": "학사",
+    "major": "전기전자공학",
+    "appliedRole": "로봇·자동화",
+    "school": "다온대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "휴머노이드"
+    }
+  },
+  {
+    "id": "C-004",
+    "name": "지원자 004",
+    "educationLevel": "학사",
+    "major": "화학공학",
+    "appliedRole": "배터리 R&D",
+    "school": "마루대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "차세대 전지"
+    }
+  },
+  {
+    "id": "C-005",
+    "name": "지원자 005",
+    "educationLevel": "학사",
+    "major": "산업공학",
+    "appliedRole": "소프트웨어",
+    "school": "새빛대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "플랫폼"
+    }
+  },
+  {
+    "id": "C-006",
+    "name": "지원자 006",
+    "educationLevel": "학사",
+    "major": "재료공학",
+    "appliedRole": "UX·디자인",
+    "school": "가람대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "고객경험"
+    }
+  },
+  {
+    "id": "C-007",
+    "name": "지원자 007",
+    "educationLevel": "학사",
+    "major": "시각디자인",
+    "appliedRole": "품질",
+    "school": "누리대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "공정 최적화"
+    }
+  },
+  {
+    "id": "C-008",
+    "name": "지원자 008",
+    "educationLevel": "학사",
+    "major": "경영학",
+    "appliedRole": "사업기획",
+    "school": "다온대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "신사업"
+    }
+  },
+  {
+    "id": "C-009",
+    "name": "지원자 009",
+    "educationLevel": "학사",
+    "major": "컴퓨터공학",
+    "appliedRole": "AI·데이터",
+    "school": "마루대학교",
+    "awards": [
+      "교내 프로젝트 우수상"
+    ],
+    "attributes": {
+      "연구분야": "생성형 AI"
+    }
+  },
+  {
+    "id": "C-010",
+    "name": "지원자 010",
+    "educationLevel": "학사",
+    "major": "기계공학",
+    "appliedRole": "생산기술",
+    "school": "새빛대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "스마트팩토리"
+    }
+  },
+  {
+    "id": "C-011",
+    "name": "지원자 011",
+    "educationLevel": "학사",
+    "major": "전기전자공학",
+    "appliedRole": "로봇·자동화",
+    "school": "가람대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "휴머노이드"
+    }
+  },
+  {
+    "id": "C-012",
+    "name": "지원자 012",
+    "educationLevel": "학사",
+    "major": "화학공학",
+    "appliedRole": "배터리 R&D",
+    "school": "누리대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "차세대 전지"
+    }
+  },
+  {
+    "id": "C-013",
+    "name": "지원자 013",
+    "educationLevel": "학사",
+    "major": "산업공학",
+    "appliedRole": "소프트웨어",
+    "school": "다온대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "플랫폼"
+    }
+  },
+  {
+    "id": "C-014",
+    "name": "지원자 014",
+    "educationLevel": "학사",
+    "major": "재료공학",
+    "appliedRole": "UX·디자인",
+    "school": "마루대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "고객경험"
+    }
+  },
+  {
+    "id": "C-015",
+    "name": "지원자 015",
+    "educationLevel": "학사",
+    "major": "시각디자인",
+    "appliedRole": "품질",
+    "school": "새빛대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "공정 최적화"
+    }
+  },
+  {
+    "id": "C-016",
+    "name": "지원자 016",
+    "educationLevel": "학사",
+    "major": "경영학",
+    "appliedRole": "사업기획",
+    "school": "가람대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "신사업"
+    }
+  },
+  {
+    "id": "C-017",
+    "name": "지원자 017",
+    "educationLevel": "학사",
+    "major": "컴퓨터공학",
+    "appliedRole": "AI·데이터",
+    "school": "누리대학교",
+    "awards": [
+      "산학협력 아이디어상"
+    ],
+    "attributes": {
+      "연구분야": "생성형 AI"
+    }
+  },
+  {
+    "id": "C-018",
+    "name": "지원자 018",
+    "educationLevel": "학사",
+    "major": "기계공학",
+    "appliedRole": "생산기술",
+    "school": "다온대학교",
+    "awards": [
+      "교내 프로젝트 우수상"
+    ],
+    "attributes": {
+      "연구분야": "스마트팩토리"
+    }
+  },
+  {
+    "id": "C-019",
+    "name": "지원자 019",
+    "educationLevel": "학사",
+    "major": "전기전자공학",
+    "appliedRole": "로봇·자동화",
+    "school": "마루대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "휴머노이드"
+    }
+  },
+  {
+    "id": "C-020",
+    "name": "지원자 020",
+    "educationLevel": "학사",
+    "major": "화학공학",
+    "appliedRole": "배터리 R&D",
+    "school": "새빛대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "차세대 전지"
+    }
+  },
+  {
+    "id": "C-021",
+    "name": "지원자 021",
+    "educationLevel": "학사",
+    "major": "산업공학",
+    "appliedRole": "소프트웨어",
+    "school": "가람대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "플랫폼"
+    }
+  },
+  {
+    "id": "C-022",
+    "name": "지원자 022",
+    "educationLevel": "학사",
+    "major": "재료공학",
+    "appliedRole": "UX·디자인",
+    "school": "누리대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "고객경험"
+    }
+  },
+  {
+    "id": "C-023",
+    "name": "지원자 023",
+    "educationLevel": "학사",
+    "major": "시각디자인",
+    "appliedRole": "품질",
+    "school": "다온대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "공정 최적화"
+    }
+  },
+  {
+    "id": "C-024",
+    "name": "지원자 024",
+    "educationLevel": "학사",
+    "major": "경영학",
+    "appliedRole": "사업기획",
+    "school": "마루대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "신사업"
+    }
+  },
+  {
+    "id": "C-025",
+    "name": "지원자 025",
+    "educationLevel": "학사",
+    "major": "컴퓨터공학",
+    "appliedRole": "AI·데이터",
+    "school": "새빛대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "생성형 AI"
+    }
+  },
+  {
+    "id": "C-026",
+    "name": "지원자 026",
+    "educationLevel": "학사",
+    "major": "기계공학",
+    "appliedRole": "생산기술",
+    "school": "가람대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "스마트팩토리"
+    }
+  },
+  {
+    "id": "C-027",
+    "name": "지원자 027",
+    "educationLevel": "학사",
+    "major": "전기전자공학",
+    "appliedRole": "로봇·자동화",
+    "school": "누리대학교",
+    "awards": [
+      "교내 프로젝트 우수상"
+    ],
+    "attributes": {
+      "연구분야": "휴머노이드"
+    }
+  },
+  {
+    "id": "C-028",
+    "name": "지원자 028",
+    "educationLevel": "학사",
+    "major": "화학공학",
+    "appliedRole": "배터리 R&D",
+    "school": "다온대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "차세대 전지"
+    }
+  },
+  {
+    "id": "C-029",
+    "name": "지원자 029",
+    "educationLevel": "학사",
+    "major": "산업공학",
+    "appliedRole": "소프트웨어",
+    "school": "마루대학교",
+    "awards": [
+      "학술 발표 장려상"
+    ],
+    "attributes": {
+      "연구분야": "플랫폼"
+    }
+  },
+  {
+    "id": "C-030",
+    "name": "지원자 030",
+    "educationLevel": "학사",
+    "major": "재료공학",
+    "appliedRole": "UX·디자인",
+    "school": "새빛대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "고객경험"
+    }
+  },
+  {
+    "id": "C-031",
+    "name": "지원자 031",
+    "educationLevel": "학사",
+    "major": "시각디자인",
+    "appliedRole": "품질",
+    "school": "가람대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "공정 최적화"
+    }
+  },
+  {
+    "id": "C-032",
+    "name": "지원자 032",
+    "educationLevel": "학사",
+    "major": "경영학",
+    "appliedRole": "사업기획",
+    "school": "누리대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "신사업"
+    }
+  },
+  {
+    "id": "C-033",
+    "name": "지원자 033",
+    "educationLevel": "학사",
+    "major": "컴퓨터공학",
+    "appliedRole": "AI·데이터",
+    "school": "다온대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "생성형 AI"
+    }
+  },
+  {
+    "id": "C-034",
+    "name": "지원자 034",
+    "educationLevel": "학사",
+    "major": "기계공학",
+    "appliedRole": "생산기술",
+    "school": "마루대학교",
+    "awards": [
+      "산학협력 아이디어상"
+    ],
+    "attributes": {
+      "연구분야": "스마트팩토리"
+    }
+  },
+  {
+    "id": "C-035",
+    "name": "지원자 035",
+    "educationLevel": "학사",
+    "major": "전기전자공학",
+    "appliedRole": "로봇·자동화",
+    "school": "새빛대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "휴머노이드"
+    }
+  },
+  {
+    "id": "C-036",
+    "name": "지원자 036",
+    "educationLevel": "학사",
+    "major": "화학공학",
+    "appliedRole": "배터리 R&D",
+    "school": "가람대학교",
+    "awards": [
+      "교내 프로젝트 우수상"
+    ],
+    "attributes": {
+      "연구분야": "차세대 전지"
+    }
+  },
+  {
+    "id": "C-037",
+    "name": "지원자 037",
+    "educationLevel": "학사",
+    "major": "산업공학",
+    "appliedRole": "소프트웨어",
+    "school": "누리대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "플랫폼"
+    }
+  },
+  {
+    "id": "C-038",
+    "name": "지원자 038",
+    "educationLevel": "학사",
+    "major": "재료공학",
+    "appliedRole": "UX·디자인",
+    "school": "다온대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "고객경험"
+    }
+  },
+  {
+    "id": "C-039",
+    "name": "지원자 039",
+    "educationLevel": "학사",
+    "major": "시각디자인",
+    "appliedRole": "품질",
+    "school": "마루대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "공정 최적화"
+    }
+  },
+  {
+    "id": "C-040",
+    "name": "지원자 040",
+    "educationLevel": "학사",
+    "major": "경영학",
+    "appliedRole": "사업기획",
+    "school": "새빛대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "신사업"
+    }
+  },
+  {
+    "id": "C-041",
+    "name": "지원자 041",
+    "educationLevel": "학사",
+    "major": "컴퓨터공학",
+    "appliedRole": "AI·데이터",
+    "school": "가람대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "생성형 AI"
+    }
+  },
+  {
+    "id": "C-042",
+    "name": "지원자 042",
+    "educationLevel": "학사",
+    "major": "기계공학",
+    "appliedRole": "생산기술",
+    "school": "누리대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "스마트팩토리"
+    }
+  },
+  {
+    "id": "C-043",
+    "name": "지원자 043",
+    "educationLevel": "학사",
+    "major": "전기전자공학",
+    "appliedRole": "로봇·자동화",
+    "school": "다온대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "휴머노이드"
+    }
+  },
+  {
+    "id": "C-044",
+    "name": "지원자 044",
+    "educationLevel": "학사",
+    "major": "화학공학",
+    "appliedRole": "배터리 R&D",
+    "school": "마루대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "차세대 전지"
+    }
+  },
+  {
+    "id": "C-045",
+    "name": "지원자 045",
+    "educationLevel": "학사",
+    "major": "산업공학",
+    "appliedRole": "소프트웨어",
+    "school": "새빛대학교",
+    "awards": [
+      "교내 프로젝트 우수상"
+    ],
+    "attributes": {
+      "연구분야": "플랫폼"
+    }
+  },
+  {
+    "id": "C-046",
+    "name": "지원자 046",
+    "educationLevel": "학사",
+    "major": "재료공학",
+    "appliedRole": "UX·디자인",
+    "school": "가람대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "고객경험"
+    }
+  },
+  {
+    "id": "C-047",
+    "name": "지원자 047",
+    "educationLevel": "학사",
+    "major": "시각디자인",
+    "appliedRole": "품질",
+    "school": "누리대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "공정 최적화"
+    }
+  },
+  {
+    "id": "C-048",
+    "name": "지원자 048",
+    "educationLevel": "학사",
+    "major": "경영학",
+    "appliedRole": "사업기획",
+    "school": "다온대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "신사업"
+    }
+  },
+  {
+    "id": "C-049",
+    "name": "지원자 049",
+    "educationLevel": "학사",
+    "major": "컴퓨터공학",
+    "appliedRole": "AI·데이터",
+    "school": "마루대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "생성형 AI"
+    }
+  },
+  {
+    "id": "C-050",
+    "name": "지원자 050",
+    "educationLevel": "학사",
+    "major": "기계공학",
+    "appliedRole": "생산기술",
+    "school": "새빛대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "스마트팩토리"
+    }
+  },
+  {
+    "id": "C-051",
+    "name": "지원자 051",
+    "educationLevel": "학사",
+    "major": "전기전자공학",
+    "appliedRole": "로봇·자동화",
+    "school": "가람대학교",
+    "awards": [
+      "산학협력 아이디어상"
+    ],
+    "attributes": {
+      "연구분야": "휴머노이드"
+    }
+  },
+  {
+    "id": "C-052",
+    "name": "지원자 052",
+    "educationLevel": "학사",
+    "major": "화학공학",
+    "appliedRole": "배터리 R&D",
+    "school": "누리대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "차세대 전지"
+    }
+  },
+  {
+    "id": "C-053",
+    "name": "지원자 053",
+    "educationLevel": "학사",
+    "major": "산업공학",
+    "appliedRole": "소프트웨어",
+    "school": "다온대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "플랫폼"
+    }
+  },
+  {
+    "id": "C-054",
+    "name": "지원자 054",
+    "educationLevel": "학사",
+    "major": "재료공학",
+    "appliedRole": "UX·디자인",
+    "school": "마루대학교",
+    "awards": [
+      "교내 프로젝트 우수상"
+    ],
+    "attributes": {
+      "연구분야": "고객경험"
+    }
+  },
+  {
+    "id": "C-055",
+    "name": "지원자 055",
+    "educationLevel": "학사",
+    "major": "시각디자인",
+    "appliedRole": "품질",
+    "school": "새빛대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "공정 최적화"
+    }
+  },
+  {
+    "id": "C-056",
+    "name": "지원자 056",
+    "educationLevel": "학사",
+    "major": "경영학",
+    "appliedRole": "사업기획",
+    "school": "가람대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "신사업"
+    }
+  },
+  {
+    "id": "C-057",
+    "name": "지원자 057",
+    "educationLevel": "학사",
+    "major": "컴퓨터공학",
+    "appliedRole": "AI·데이터",
+    "school": "누리대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "생성형 AI"
+    }
+  },
+  {
+    "id": "C-058",
+    "name": "지원자 058",
+    "educationLevel": "학사",
+    "major": "기계공학",
+    "appliedRole": "생산기술",
+    "school": "다온대학교",
+    "awards": [
+      "학술 발표 장려상"
+    ],
+    "attributes": {
+      "연구분야": "스마트팩토리"
+    }
+  },
+  {
+    "id": "C-059",
+    "name": "지원자 059",
+    "educationLevel": "학사",
+    "major": "전기전자공학",
+    "appliedRole": "로봇·자동화",
+    "school": "마루대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "휴머노이드"
+    }
+  },
+  {
+    "id": "C-060",
+    "name": "지원자 060",
+    "educationLevel": "학사",
+    "major": "화학공학",
+    "appliedRole": "배터리 R&D",
+    "school": "새빛대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "차세대 전지"
+    }
+  },
+  {
+    "id": "C-061",
+    "name": "지원자 061",
+    "educationLevel": "학사",
+    "major": "산업공학",
+    "appliedRole": "소프트웨어",
+    "school": "가람대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "플랫폼"
+    }
+  },
+  {
+    "id": "C-062",
+    "name": "지원자 062",
+    "educationLevel": "학사",
+    "major": "재료공학",
+    "appliedRole": "UX·디자인",
+    "school": "누리대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "고객경험"
+    }
+  },
+  {
+    "id": "C-063",
+    "name": "지원자 063",
+    "educationLevel": "학사",
+    "major": "시각디자인",
+    "appliedRole": "품질",
+    "school": "다온대학교",
+    "awards": [
+      "교내 프로젝트 우수상"
+    ],
+    "attributes": {
+      "연구분야": "공정 최적화"
+    }
+  },
+  {
+    "id": "C-064",
+    "name": "지원자 064",
+    "educationLevel": "학사",
+    "major": "경영학",
+    "appliedRole": "사업기획",
+    "school": "마루대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "신사업"
+    }
+  },
+  {
+    "id": "C-065",
+    "name": "지원자 065",
+    "educationLevel": "학사",
+    "major": "컴퓨터공학",
+    "appliedRole": "AI·데이터",
+    "school": "새빛대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "생성형 AI"
+    }
+  },
+  {
+    "id": "C-066",
+    "name": "지원자 066",
+    "educationLevel": "학사",
+    "major": "기계공학",
+    "appliedRole": "생산기술",
+    "school": "가람대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "스마트팩토리"
+    }
+  },
+  {
+    "id": "C-067",
+    "name": "지원자 067",
+    "educationLevel": "학사",
+    "major": "전기전자공학",
+    "appliedRole": "로봇·자동화",
+    "school": "누리대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "휴머노이드"
+    }
+  },
+  {
+    "id": "C-068",
+    "name": "지원자 068",
+    "educationLevel": "학사",
+    "major": "화학공학",
+    "appliedRole": "배터리 R&D",
+    "school": "다온대학교",
+    "awards": [
+      "산학협력 아이디어상"
+    ],
+    "attributes": {
+      "연구분야": "차세대 전지"
+    }
+  },
+  {
+    "id": "C-069",
+    "name": "지원자 069",
+    "educationLevel": "학사",
+    "major": "산업공학",
+    "appliedRole": "소프트웨어",
+    "school": "마루대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "플랫폼"
+    }
+  },
+  {
+    "id": "C-070",
+    "name": "지원자 070",
+    "educationLevel": "학사",
+    "major": "재료공학",
+    "appliedRole": "UX·디자인",
+    "school": "새빛대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "고객경험"
+    }
+  },
+  {
+    "id": "C-071",
+    "name": "지원자 071",
+    "educationLevel": "학사",
+    "major": "시각디자인",
+    "appliedRole": "품질",
+    "school": "가람대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "공정 최적화"
+    }
+  },
+  {
+    "id": "C-072",
+    "name": "지원자 072",
+    "educationLevel": "학사",
+    "major": "경영학",
+    "appliedRole": "사업기획",
+    "school": "누리대학교",
+    "awards": [
+      "교내 프로젝트 우수상"
+    ],
+    "attributes": {
+      "연구분야": "신사업"
+    }
+  },
+  {
+    "id": "C-073",
+    "name": "지원자 073",
+    "educationLevel": "학사",
+    "major": "컴퓨터공학",
+    "appliedRole": "AI·데이터",
+    "school": "다온대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "생성형 AI"
+    }
+  },
+  {
+    "id": "C-074",
+    "name": "지원자 074",
+    "educationLevel": "학사",
+    "major": "기계공학",
+    "appliedRole": "생산기술",
+    "school": "마루대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "스마트팩토리"
+    }
+  },
+  {
+    "id": "C-075",
+    "name": "지원자 075",
+    "educationLevel": "학사",
+    "major": "전기전자공학",
+    "appliedRole": "로봇·자동화",
+    "school": "새빛대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "휴머노이드"
+    }
+  },
+  {
+    "id": "C-076",
+    "name": "지원자 076",
+    "educationLevel": "학사",
+    "major": "화학공학",
+    "appliedRole": "배터리 R&D",
+    "school": "가람대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "차세대 전지"
+    }
+  },
+  {
+    "id": "C-077",
+    "name": "지원자 077",
+    "educationLevel": "학사",
+    "major": "산업공학",
+    "appliedRole": "소프트웨어",
+    "school": "누리대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "플랫폼"
+    }
+  },
+  {
+    "id": "C-078",
+    "name": "지원자 078",
+    "educationLevel": "학사",
+    "major": "재료공학",
+    "appliedRole": "UX·디자인",
+    "school": "다온대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "고객경험"
+    }
+  },
+  {
+    "id": "C-079",
+    "name": "지원자 079",
+    "educationLevel": "학사",
+    "major": "시각디자인",
+    "appliedRole": "품질",
+    "school": "마루대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "공정 최적화"
+    }
+  },
+  {
+    "id": "C-080",
+    "name": "지원자 080",
+    "educationLevel": "학사",
+    "major": "경영학",
+    "appliedRole": "사업기획",
+    "school": "새빛대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "신사업"
+    }
+  },
+  {
+    "id": "C-081",
+    "name": "지원자 081",
+    "educationLevel": "학사",
+    "major": "컴퓨터공학",
+    "appliedRole": "AI·데이터",
+    "school": "가람대학교",
+    "awards": [
+      "교내 프로젝트 우수상"
+    ],
+    "attributes": {
+      "연구분야": "생성형 AI"
+    }
+  },
+  {
+    "id": "C-082",
+    "name": "지원자 082",
+    "educationLevel": "학사",
+    "major": "기계공학",
+    "appliedRole": "생산기술",
+    "school": "누리대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "스마트팩토리"
+    }
+  },
+  {
+    "id": "C-083",
+    "name": "지원자 083",
+    "educationLevel": "학사",
+    "major": "전기전자공학",
+    "appliedRole": "로봇·자동화",
+    "school": "다온대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "휴머노이드"
+    }
+  },
+  {
+    "id": "C-084",
+    "name": "지원자 084",
+    "educationLevel": "학사",
+    "major": "화학공학",
+    "appliedRole": "배터리 R&D",
+    "school": "마루대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "차세대 전지"
+    }
+  },
+  {
+    "id": "C-085",
+    "name": "지원자 085",
+    "educationLevel": "학사",
+    "major": "산업공학",
+    "appliedRole": "소프트웨어",
+    "school": "새빛대학교",
+    "awards": [
+      "산학협력 아이디어상"
+    ],
+    "attributes": {
+      "연구분야": "플랫폼"
+    }
+  },
+  {
+    "id": "C-086",
+    "name": "지원자 086",
+    "educationLevel": "학사",
+    "major": "재료공학",
+    "appliedRole": "UX·디자인",
+    "school": "가람대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "고객경험"
+    }
+  },
+  {
+    "id": "C-087",
+    "name": "지원자 087",
+    "educationLevel": "학사",
+    "major": "시각디자인",
+    "appliedRole": "품질",
+    "school": "누리대학교",
+    "awards": [
+      "학술 발표 장려상"
+    ],
+    "attributes": {
+      "연구분야": "공정 최적화"
+    }
+  },
+  {
+    "id": "C-088",
+    "name": "지원자 088",
+    "educationLevel": "학사",
+    "major": "경영학",
+    "appliedRole": "사업기획",
+    "school": "다온대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "신사업"
+    }
+  },
+  {
+    "id": "C-089",
+    "name": "지원자 089",
+    "educationLevel": "학사",
+    "major": "컴퓨터공학",
+    "appliedRole": "AI·데이터",
+    "school": "마루대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "생성형 AI"
+    }
+  },
+  {
+    "id": "C-090",
+    "name": "지원자 090",
+    "educationLevel": "학사",
+    "major": "기계공학",
+    "appliedRole": "생산기술",
+    "school": "새빛대학교",
+    "awards": [
+      "교내 프로젝트 우수상"
+    ],
+    "attributes": {
+      "연구분야": "스마트팩토리"
+    }
+  },
+  {
+    "id": "C-091",
+    "name": "지원자 091",
+    "educationLevel": "학사",
+    "major": "전기전자공학",
+    "appliedRole": "로봇·자동화",
+    "school": "가람대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "휴머노이드"
+    }
+  },
+  {
+    "id": "C-092",
+    "name": "지원자 092",
+    "educationLevel": "학사",
+    "major": "화학공학",
+    "appliedRole": "배터리 R&D",
+    "school": "누리대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "차세대 전지"
+    }
+  },
+  {
+    "id": "C-093",
+    "name": "지원자 093",
+    "educationLevel": "학사",
+    "major": "산업공학",
+    "appliedRole": "소프트웨어",
+    "school": "다온대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "플랫폼"
+    }
+  },
+  {
+    "id": "C-094",
+    "name": "지원자 094",
+    "educationLevel": "학사",
+    "major": "재료공학",
+    "appliedRole": "UX·디자인",
+    "school": "마루대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "고객경험"
+    }
+  },
+  {
+    "id": "C-095",
+    "name": "지원자 095",
+    "educationLevel": "학사",
+    "major": "시각디자인",
+    "appliedRole": "품질",
+    "school": "새빛대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "공정 최적화"
+    }
+  },
+  {
+    "id": "C-096",
+    "name": "지원자 096",
+    "educationLevel": "학사",
+    "major": "경영학",
+    "appliedRole": "사업기획",
+    "school": "가람대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "신사업"
+    }
+  },
+  {
+    "id": "C-097",
+    "name": "지원자 097",
+    "educationLevel": "학사",
+    "major": "컴퓨터공학",
+    "appliedRole": "AI·데이터",
+    "school": "누리대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "생성형 AI"
+    }
+  },
+  {
+    "id": "C-098",
+    "name": "지원자 098",
+    "educationLevel": "학사",
+    "major": "기계공학",
+    "appliedRole": "생산기술",
+    "school": "다온대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "스마트팩토리"
+    }
+  },
+  {
+    "id": "C-099",
+    "name": "지원자 099",
+    "educationLevel": "학사",
+    "major": "전기전자공학",
+    "appliedRole": "로봇·자동화",
+    "school": "마루대학교",
+    "awards": [
+      "교내 프로젝트 우수상"
+    ],
+    "attributes": {
+      "연구분야": "휴머노이드"
+    }
+  },
+  {
+    "id": "C-100",
+    "name": "지원자 100",
+    "educationLevel": "학사",
+    "major": "화학공학",
+    "appliedRole": "배터리 R&D",
+    "school": "새빛대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "차세대 전지"
+    }
+  },
+  {
+    "id": "C-101",
+    "name": "지원자 101",
+    "educationLevel": "학사",
+    "major": "산업공학",
+    "appliedRole": "소프트웨어",
+    "school": "가람대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "플랫폼"
+    }
+  },
+  {
+    "id": "C-102",
+    "name": "지원자 102",
+    "educationLevel": "학사",
+    "major": "재료공학",
+    "appliedRole": "UX·디자인",
+    "school": "누리대학교",
+    "awards": [
+      "산학협력 아이디어상"
+    ],
+    "attributes": {
+      "연구분야": "고객경험"
+    }
+  },
+  {
+    "id": "C-103",
+    "name": "지원자 103",
+    "educationLevel": "학사",
+    "major": "시각디자인",
+    "appliedRole": "품질",
+    "school": "다온대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "공정 최적화"
+    }
+  },
+  {
+    "id": "C-104",
+    "name": "지원자 104",
+    "educationLevel": "학사",
+    "major": "경영학",
+    "appliedRole": "사업기획",
+    "school": "마루대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "신사업"
+    }
+  },
+  {
+    "id": "C-105",
+    "name": "지원자 105",
+    "educationLevel": "학사",
+    "major": "컴퓨터공학",
+    "appliedRole": "AI·데이터",
+    "school": "새빛대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "생성형 AI"
+    }
+  },
+  {
+    "id": "C-106",
+    "name": "지원자 106",
+    "educationLevel": "학사",
+    "major": "기계공학",
+    "appliedRole": "생산기술",
+    "school": "가람대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "스마트팩토리"
+    }
+  },
+  {
+    "id": "C-107",
+    "name": "지원자 107",
+    "educationLevel": "학사",
+    "major": "전기전자공학",
+    "appliedRole": "로봇·자동화",
+    "school": "누리대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "휴머노이드"
+    }
+  },
+  {
+    "id": "C-108",
+    "name": "지원자 108",
+    "educationLevel": "학사",
+    "major": "화학공학",
+    "appliedRole": "배터리 R&D",
+    "school": "다온대학교",
+    "awards": [
+      "교내 프로젝트 우수상"
+    ],
+    "attributes": {
+      "연구분야": "차세대 전지"
+    }
+  },
+  {
+    "id": "C-109",
+    "name": "지원자 109",
+    "educationLevel": "학사",
+    "major": "산업공학",
+    "appliedRole": "소프트웨어",
+    "school": "마루대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "플랫폼"
+    }
+  },
+  {
+    "id": "C-110",
+    "name": "지원자 110",
+    "educationLevel": "학사",
+    "major": "재료공학",
+    "appliedRole": "UX·디자인",
+    "school": "새빛대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "고객경험"
+    }
+  },
+  {
+    "id": "C-111",
+    "name": "지원자 111",
+    "educationLevel": "학사",
+    "major": "시각디자인",
+    "appliedRole": "품질",
+    "school": "가람대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "공정 최적화"
+    }
+  },
+  {
+    "id": "C-112",
+    "name": "지원자 112",
+    "educationLevel": "학사",
+    "major": "경영학",
+    "appliedRole": "사업기획",
+    "school": "누리대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "신사업"
+    }
+  },
+  {
+    "id": "C-113",
+    "name": "지원자 113",
+    "educationLevel": "학사",
+    "major": "컴퓨터공학",
+    "appliedRole": "AI·데이터",
+    "school": "다온대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "생성형 AI"
+    }
+  },
+  {
+    "id": "C-114",
+    "name": "지원자 114",
+    "educationLevel": "학사",
+    "major": "기계공학",
+    "appliedRole": "생산기술",
+    "school": "마루대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "스마트팩토리"
+    }
+  },
+  {
+    "id": "C-115",
+    "name": "지원자 115",
+    "educationLevel": "학사",
+    "major": "전기전자공학",
+    "appliedRole": "로봇·자동화",
+    "school": "새빛대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "휴머노이드"
+    }
+  },
+  {
+    "id": "C-116",
+    "name": "지원자 116",
+    "educationLevel": "학사",
+    "major": "화학공학",
+    "appliedRole": "배터리 R&D",
+    "school": "가람대학교",
+    "awards": [
+      "학술 발표 장려상"
+    ],
+    "attributes": {
+      "연구분야": "차세대 전지"
+    }
+  },
+  {
+    "id": "C-117",
+    "name": "지원자 117",
+    "educationLevel": "학사",
+    "major": "산업공학",
+    "appliedRole": "소프트웨어",
+    "school": "누리대학교",
+    "awards": [
+      "교내 프로젝트 우수상"
+    ],
+    "attributes": {
+      "연구분야": "플랫폼"
+    }
+  },
+  {
+    "id": "C-118",
+    "name": "지원자 118",
+    "educationLevel": "학사",
+    "major": "재료공학",
+    "appliedRole": "UX·디자인",
+    "school": "다온대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "고객경험"
+    }
+  },
+  {
+    "id": "C-119",
+    "name": "지원자 119",
+    "educationLevel": "학사",
+    "major": "시각디자인",
+    "appliedRole": "품질",
+    "school": "마루대학교",
+    "awards": [
+      "산학협력 아이디어상"
+    ],
+    "attributes": {
+      "연구분야": "공정 최적화"
+    }
+  },
+  {
+    "id": "C-120",
+    "name": "지원자 120",
+    "educationLevel": "학사",
+    "major": "경영학",
+    "appliedRole": "사업기획",
+    "school": "새빛대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "신사업"
+    }
+  },
+  {
+    "id": "C-121",
+    "name": "지원자 121",
+    "educationLevel": "학사",
+    "major": "컴퓨터공학",
+    "appliedRole": "AI·데이터",
+    "school": "가람대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "생성형 AI"
+    }
+  },
+  {
+    "id": "C-122",
+    "name": "지원자 122",
+    "educationLevel": "학사",
+    "major": "기계공학",
+    "appliedRole": "생산기술",
+    "school": "누리대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "스마트팩토리"
+    }
+  },
+  {
+    "id": "C-123",
+    "name": "지원자 123",
+    "educationLevel": "학사",
+    "major": "전기전자공학",
+    "appliedRole": "로봇·자동화",
+    "school": "다온대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "휴머노이드"
+    }
+  },
+  {
+    "id": "C-124",
+    "name": "지원자 124",
+    "educationLevel": "학사",
+    "major": "화학공학",
+    "appliedRole": "배터리 R&D",
+    "school": "마루대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "차세대 전지"
+    }
+  },
+  {
+    "id": "C-125",
+    "name": "지원자 125",
+    "educationLevel": "학사",
+    "major": "산업공학",
+    "appliedRole": "소프트웨어",
+    "school": "새빛대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "플랫폼"
+    }
+  },
+  {
+    "id": "C-126",
+    "name": "지원자 126",
+    "educationLevel": "학사",
+    "major": "재료공학",
+    "appliedRole": "UX·디자인",
+    "school": "가람대학교",
+    "awards": [
+      "교내 프로젝트 우수상"
+    ],
+    "attributes": {
+      "연구분야": "고객경험"
+    }
+  },
+  {
+    "id": "C-127",
+    "name": "지원자 127",
+    "educationLevel": "학사",
+    "major": "시각디자인",
+    "appliedRole": "품질",
+    "school": "누리대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "공정 최적화"
+    }
+  },
+  {
+    "id": "C-128",
+    "name": "지원자 128",
+    "educationLevel": "학사",
+    "major": "경영학",
+    "appliedRole": "사업기획",
+    "school": "다온대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "신사업"
+    }
+  },
+  {
+    "id": "C-129",
+    "name": "지원자 129",
+    "educationLevel": "학사",
+    "major": "컴퓨터공학",
+    "appliedRole": "AI·데이터",
+    "school": "마루대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "생성형 AI"
+    }
+  },
+  {
+    "id": "C-130",
+    "name": "지원자 130",
+    "educationLevel": "학사",
+    "major": "기계공학",
+    "appliedRole": "생산기술",
+    "school": "새빛대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "스마트팩토리"
+    }
+  },
+  {
+    "id": "C-131",
+    "name": "지원자 131",
+    "educationLevel": "학사",
+    "major": "전기전자공학",
+    "appliedRole": "로봇·자동화",
+    "school": "가람대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "휴머노이드"
+    }
+  },
+  {
+    "id": "C-132",
+    "name": "지원자 132",
+    "educationLevel": "학사",
+    "major": "화학공학",
+    "appliedRole": "배터리 R&D",
+    "school": "누리대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "차세대 전지"
+    }
+  },
+  {
+    "id": "C-133",
+    "name": "지원자 133",
+    "educationLevel": "학사",
+    "major": "산업공학",
+    "appliedRole": "소프트웨어",
+    "school": "다온대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "플랫폼"
+    }
+  },
+  {
+    "id": "C-134",
+    "name": "지원자 134",
+    "educationLevel": "학사",
+    "major": "재료공학",
+    "appliedRole": "UX·디자인",
+    "school": "마루대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "고객경험"
+    }
+  },
+  {
+    "id": "C-135",
+    "name": "지원자 135",
+    "educationLevel": "학사",
+    "major": "시각디자인",
+    "appliedRole": "품질",
+    "school": "새빛대학교",
+    "awards": [
+      "교내 프로젝트 우수상"
+    ],
+    "attributes": {
+      "연구분야": "공정 최적화"
+    }
+  },
+  {
+    "id": "C-136",
+    "name": "지원자 136",
+    "educationLevel": "학사",
+    "major": "경영학",
+    "appliedRole": "사업기획",
+    "school": "가람대학교",
+    "awards": [
+      "산학협력 아이디어상"
+    ],
+    "attributes": {
+      "연구분야": "신사업"
+    }
+  },
+  {
+    "id": "C-137",
+    "name": "지원자 137",
+    "educationLevel": "학사",
+    "major": "컴퓨터공학",
+    "appliedRole": "AI·데이터",
+    "school": "누리대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "생성형 AI"
+    }
+  },
+  {
+    "id": "C-138",
+    "name": "지원자 138",
+    "educationLevel": "학사",
+    "major": "기계공학",
+    "appliedRole": "생산기술",
+    "school": "다온대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "스마트팩토리"
+    }
+  },
+  {
+    "id": "C-139",
+    "name": "지원자 139",
+    "educationLevel": "학사",
+    "major": "전기전자공학",
+    "appliedRole": "로봇·자동화",
+    "school": "마루대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "휴머노이드"
+    }
+  },
+  {
+    "id": "C-140",
+    "name": "지원자 140",
+    "educationLevel": "학사",
+    "major": "화학공학",
+    "appliedRole": "배터리 R&D",
+    "school": "새빛대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "차세대 전지"
+    }
+  },
+  {
+    "id": "C-141",
+    "name": "지원자 141",
+    "educationLevel": "학사",
+    "major": "산업공학",
+    "appliedRole": "소프트웨어",
+    "school": "가람대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "플랫폼"
+    }
+  },
+  {
+    "id": "C-142",
+    "name": "지원자 142",
+    "educationLevel": "학사",
+    "major": "재료공학",
+    "appliedRole": "UX·디자인",
+    "school": "누리대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "고객경험"
+    }
+  },
+  {
+    "id": "C-143",
+    "name": "지원자 143",
+    "educationLevel": "학사",
+    "major": "시각디자인",
+    "appliedRole": "품질",
+    "school": "다온대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "공정 최적화"
+    }
+  },
+  {
+    "id": "C-144",
+    "name": "지원자 144",
+    "educationLevel": "학사",
+    "major": "경영학",
+    "appliedRole": "사업기획",
+    "school": "마루대학교",
+    "awards": [
+      "교내 프로젝트 우수상"
+    ],
+    "attributes": {
+      "연구분야": "신사업"
+    }
+  },
+  {
+    "id": "C-145",
+    "name": "지원자 145",
+    "educationLevel": "학사",
+    "major": "컴퓨터공학",
+    "appliedRole": "AI·데이터",
+    "school": "새빛대학교",
+    "awards": [
+      "학술 발표 장려상"
+    ],
+    "attributes": {
+      "연구분야": "생성형 AI"
+    }
+  },
+  {
+    "id": "C-146",
+    "name": "지원자 146",
+    "educationLevel": "학사",
+    "major": "기계공학",
+    "appliedRole": "생산기술",
+    "school": "가람대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "스마트팩토리"
+    }
+  },
+  {
+    "id": "C-147",
+    "name": "지원자 147",
+    "educationLevel": "학사",
+    "major": "전기전자공학",
+    "appliedRole": "로봇·자동화",
+    "school": "누리대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "휴머노이드"
+    }
+  },
+  {
+    "id": "C-148",
+    "name": "지원자 148",
+    "educationLevel": "학사",
+    "major": "화학공학",
+    "appliedRole": "배터리 R&D",
+    "school": "다온대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "차세대 전지"
+    }
+  },
+  {
+    "id": "C-149",
+    "name": "지원자 149",
+    "educationLevel": "학사",
+    "major": "산업공학",
+    "appliedRole": "소프트웨어",
+    "school": "마루대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "플랫폼"
+    }
+  },
+  {
+    "id": "C-150",
+    "name": "지원자 150",
+    "educationLevel": "학사",
+    "major": "재료공학",
+    "appliedRole": "UX·디자인",
+    "school": "새빛대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "고객경험"
+    }
+  },
+  {
+    "id": "C-151",
+    "name": "지원자 151",
+    "educationLevel": "학사",
+    "major": "시각디자인",
+    "appliedRole": "품질",
+    "school": "가람대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "공정 최적화"
+    }
+  },
+  {
+    "id": "C-152",
+    "name": "지원자 152",
+    "educationLevel": "학사",
+    "major": "경영학",
+    "appliedRole": "사업기획",
+    "school": "누리대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "신사업"
+    }
+  },
+  {
+    "id": "C-153",
+    "name": "지원자 153",
+    "educationLevel": "학사",
+    "major": "컴퓨터공학",
+    "appliedRole": "AI·데이터",
+    "school": "다온대학교",
+    "awards": [
+      "교내 프로젝트 우수상",
+      "산학협력 아이디어상"
+    ],
+    "attributes": {
+      "연구분야": "생성형 AI"
+    }
+  },
+  {
+    "id": "C-154",
+    "name": "지원자 154",
+    "educationLevel": "학사",
+    "major": "기계공학",
+    "appliedRole": "생산기술",
+    "school": "마루대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "스마트팩토리"
+    }
+  },
+  {
+    "id": "C-155",
+    "name": "지원자 155",
+    "educationLevel": "학사",
+    "major": "전기전자공학",
+    "appliedRole": "로봇·자동화",
+    "school": "새빛대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "휴머노이드"
+    }
+  },
+  {
+    "id": "C-156",
+    "name": "지원자 156",
+    "educationLevel": "학사",
+    "major": "화학공학",
+    "appliedRole": "배터리 R&D",
+    "school": "가람대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "차세대 전지"
+    }
+  },
+  {
+    "id": "C-157",
+    "name": "지원자 157",
+    "educationLevel": "학사",
+    "major": "산업공학",
+    "appliedRole": "소프트웨어",
+    "school": "누리대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "플랫폼"
+    }
+  },
+  {
+    "id": "C-158",
+    "name": "지원자 158",
+    "educationLevel": "학사",
+    "major": "재료공학",
+    "appliedRole": "UX·디자인",
+    "school": "다온대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "고객경험"
+    }
+  },
+  {
+    "id": "C-159",
+    "name": "지원자 159",
+    "educationLevel": "학사",
+    "major": "시각디자인",
+    "appliedRole": "품질",
+    "school": "마루대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "공정 최적화"
+    }
+  },
+  {
+    "id": "C-160",
+    "name": "지원자 160",
+    "educationLevel": "학사",
+    "major": "경영학",
+    "appliedRole": "사업기획",
+    "school": "새빛대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "신사업"
+    }
+  },
+  {
+    "id": "C-161",
+    "name": "지원자 161",
+    "educationLevel": "학사",
+    "major": "컴퓨터공학",
+    "appliedRole": "AI·데이터",
+    "school": "가람대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "생성형 AI"
+    }
+  },
+  {
+    "id": "C-162",
+    "name": "지원자 162",
+    "educationLevel": "학사",
+    "major": "기계공학",
+    "appliedRole": "생산기술",
+    "school": "누리대학교",
+    "awards": [
+      "교내 프로젝트 우수상"
+    ],
+    "attributes": {
+      "연구분야": "스마트팩토리"
+    }
+  },
+  {
+    "id": "C-163",
+    "name": "지원자 163",
+    "educationLevel": "학사",
+    "major": "전기전자공학",
+    "appliedRole": "로봇·자동화",
+    "school": "다온대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "휴머노이드"
+    }
+  },
+  {
+    "id": "C-164",
+    "name": "지원자 164",
+    "educationLevel": "학사",
+    "major": "화학공학",
+    "appliedRole": "배터리 R&D",
+    "school": "마루대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "차세대 전지"
+    }
+  },
+  {
+    "id": "C-165",
+    "name": "지원자 165",
+    "educationLevel": "학사",
+    "major": "산업공학",
+    "appliedRole": "소프트웨어",
+    "school": "새빛대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "플랫폼"
+    }
+  },
+  {
+    "id": "C-166",
+    "name": "지원자 166",
+    "educationLevel": "학사",
+    "major": "재료공학",
+    "appliedRole": "UX·디자인",
+    "school": "가람대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "고객경험"
+    }
+  },
+  {
+    "id": "C-167",
+    "name": "지원자 167",
+    "educationLevel": "학사",
+    "major": "시각디자인",
+    "appliedRole": "품질",
+    "school": "누리대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "공정 최적화"
+    }
+  },
+  {
+    "id": "C-168",
+    "name": "지원자 168",
+    "educationLevel": "학사",
+    "major": "경영학",
+    "appliedRole": "사업기획",
+    "school": "다온대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "신사업"
+    }
+  },
+  {
+    "id": "C-169",
+    "name": "지원자 169",
+    "educationLevel": "학사",
+    "major": "컴퓨터공학",
+    "appliedRole": "AI·데이터",
+    "school": "마루대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "생성형 AI"
+    }
+  },
+  {
+    "id": "C-170",
+    "name": "지원자 170",
+    "educationLevel": "학사",
+    "major": "기계공학",
+    "appliedRole": "생산기술",
+    "school": "새빛대학교",
+    "awards": [
+      "산학협력 아이디어상"
+    ],
+    "attributes": {
+      "연구분야": "스마트팩토리"
+    }
+  },
+  {
+    "id": "C-171",
+    "name": "지원자 171",
+    "educationLevel": "학사",
+    "major": "전기전자공학",
+    "appliedRole": "로봇·자동화",
+    "school": "가람대학교",
+    "awards": [
+      "교내 프로젝트 우수상"
+    ],
+    "attributes": {
+      "연구분야": "휴머노이드"
+    }
+  },
+  {
+    "id": "C-172",
+    "name": "지원자 172",
+    "educationLevel": "학사",
+    "major": "화학공학",
+    "appliedRole": "배터리 R&D",
+    "school": "누리대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "차세대 전지"
+    }
+  },
+  {
+    "id": "C-173",
+    "name": "지원자 173",
+    "educationLevel": "학사",
+    "major": "산업공학",
+    "appliedRole": "소프트웨어",
+    "school": "다온대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "플랫폼"
+    }
+  },
+  {
+    "id": "C-174",
+    "name": "지원자 174",
+    "educationLevel": "학사",
+    "major": "재료공학",
+    "appliedRole": "UX·디자인",
+    "school": "마루대학교",
+    "awards": [
+      "학술 발표 장려상"
+    ],
+    "attributes": {
+      "연구분야": "고객경험"
+    }
+  },
+  {
+    "id": "C-175",
+    "name": "지원자 175",
+    "educationLevel": "학사",
+    "major": "시각디자인",
+    "appliedRole": "품질",
+    "school": "새빛대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "공정 최적화"
+    }
+  },
+  {
+    "id": "C-176",
+    "name": "지원자 176",
+    "educationLevel": "학사",
+    "major": "경영학",
+    "appliedRole": "사업기획",
+    "school": "가람대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "신사업"
+    }
+  },
+  {
+    "id": "C-177",
+    "name": "지원자 177",
+    "educationLevel": "학사",
+    "major": "컴퓨터공학",
+    "appliedRole": "AI·데이터",
+    "school": "누리대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "생성형 AI"
+    }
+  },
+  {
+    "id": "C-178",
+    "name": "지원자 178",
+    "educationLevel": "학사",
+    "major": "기계공학",
+    "appliedRole": "생산기술",
+    "school": "다온대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "스마트팩토리"
+    }
+  },
+  {
+    "id": "C-179",
+    "name": "지원자 179",
+    "educationLevel": "학사",
+    "major": "전기전자공학",
+    "appliedRole": "로봇·자동화",
+    "school": "마루대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "휴머노이드"
+    }
+  },
+  {
+    "id": "C-180",
+    "name": "지원자 180",
+    "educationLevel": "학사",
+    "major": "화학공학",
+    "appliedRole": "배터리 R&D",
+    "school": "새빛대학교",
+    "awards": [
+      "교내 프로젝트 우수상"
+    ],
+    "attributes": {
+      "연구분야": "차세대 전지"
+    }
+  },
+  {
+    "id": "C-181",
+    "name": "지원자 181",
+    "educationLevel": "학사",
+    "major": "산업공학",
+    "appliedRole": "소프트웨어",
+    "school": "가람대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "플랫폼"
+    }
+  },
+  {
+    "id": "C-182",
+    "name": "지원자 182",
+    "educationLevel": "학사",
+    "major": "재료공학",
+    "appliedRole": "UX·디자인",
+    "school": "누리대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "고객경험"
+    }
+  },
+  {
+    "id": "C-183",
+    "name": "지원자 183",
+    "educationLevel": "학사",
+    "major": "시각디자인",
+    "appliedRole": "품질",
+    "school": "다온대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "공정 최적화"
+    }
+  },
+  {
+    "id": "C-184",
+    "name": "지원자 184",
+    "educationLevel": "학사",
+    "major": "경영학",
+    "appliedRole": "사업기획",
+    "school": "마루대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "신사업"
+    }
+  },
+  {
+    "id": "C-185",
+    "name": "지원자 185",
+    "educationLevel": "학사",
+    "major": "컴퓨터공학",
+    "appliedRole": "AI·데이터",
+    "school": "새빛대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "생성형 AI"
+    }
+  },
+  {
+    "id": "C-186",
+    "name": "지원자 186",
+    "educationLevel": "학사",
+    "major": "기계공학",
+    "appliedRole": "생산기술",
+    "school": "가람대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "스마트팩토리"
+    }
+  },
+  {
+    "id": "C-187",
+    "name": "지원자 187",
+    "educationLevel": "학사",
+    "major": "전기전자공학",
+    "appliedRole": "로봇·자동화",
+    "school": "누리대학교",
+    "awards": [
+      "산학협력 아이디어상"
+    ],
+    "attributes": {
+      "연구분야": "휴머노이드"
+    }
+  },
+  {
+    "id": "C-188",
+    "name": "지원자 188",
+    "educationLevel": "학사",
+    "major": "화학공학",
+    "appliedRole": "배터리 R&D",
+    "school": "다온대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "차세대 전지"
+    }
+  },
+  {
+    "id": "C-189",
+    "name": "지원자 189",
+    "educationLevel": "학사",
+    "major": "산업공학",
+    "appliedRole": "소프트웨어",
+    "school": "마루대학교",
+    "awards": [
+      "교내 프로젝트 우수상"
+    ],
+    "attributes": {
+      "연구분야": "플랫폼"
+    }
+  },
+  {
+    "id": "C-190",
+    "name": "지원자 190",
+    "educationLevel": "학사",
+    "major": "재료공학",
+    "appliedRole": "UX·디자인",
+    "school": "새빛대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "고객경험"
+    }
+  },
+  {
+    "id": "C-191",
+    "name": "지원자 191",
+    "educationLevel": "학사",
+    "major": "시각디자인",
+    "appliedRole": "품질",
+    "school": "가람대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "공정 최적화"
+    }
+  },
+  {
+    "id": "C-192",
+    "name": "지원자 192",
+    "educationLevel": "학사",
+    "major": "경영학",
+    "appliedRole": "사업기획",
+    "school": "누리대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "신사업"
+    }
+  },
+  {
+    "id": "C-193",
+    "name": "지원자 193",
+    "educationLevel": "학사",
+    "major": "컴퓨터공학",
+    "appliedRole": "AI·데이터",
+    "school": "다온대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "생성형 AI"
+    }
+  },
+  {
+    "id": "C-194",
+    "name": "지원자 194",
+    "educationLevel": "학사",
+    "major": "기계공학",
+    "appliedRole": "생산기술",
+    "school": "마루대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "스마트팩토리"
+    }
+  },
+  {
+    "id": "C-195",
+    "name": "지원자 195",
+    "educationLevel": "학사",
+    "major": "전기전자공학",
+    "appliedRole": "로봇·자동화",
+    "school": "새빛대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "휴머노이드"
+    }
+  },
+  {
+    "id": "C-196",
+    "name": "지원자 196",
+    "educationLevel": "학사",
+    "major": "화학공학",
+    "appliedRole": "배터리 R&D",
+    "school": "가람대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "차세대 전지"
+    }
+  },
+  {
+    "id": "C-197",
+    "name": "지원자 197",
+    "educationLevel": "학사",
+    "major": "산업공학",
+    "appliedRole": "소프트웨어",
+    "school": "누리대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "플랫폼"
+    }
+  },
+  {
+    "id": "C-198",
+    "name": "지원자 198",
+    "educationLevel": "학사",
+    "major": "재료공학",
+    "appliedRole": "UX·디자인",
+    "school": "다온대학교",
+    "awards": [
+      "교내 프로젝트 우수상"
+    ],
+    "attributes": {
+      "연구분야": "고객경험"
+    }
+  },
+  {
+    "id": "C-199",
+    "name": "지원자 199",
+    "educationLevel": "학사",
+    "major": "시각디자인",
+    "appliedRole": "품질",
+    "school": "마루대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "공정 최적화"
+    }
+  },
+  {
+    "id": "C-200",
+    "name": "지원자 200",
+    "educationLevel": "학사",
+    "major": "경영학",
+    "appliedRole": "사업기획",
+    "school": "새빛대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "신사업"
+    }
+  },
+  {
+    "id": "C-201",
+    "name": "지원자 201",
+    "educationLevel": "학사",
+    "major": "컴퓨터공학",
+    "appliedRole": "AI·데이터",
+    "school": "가람대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "생성형 AI"
+    }
+  },
+  {
+    "id": "C-202",
+    "name": "지원자 202",
+    "educationLevel": "학사",
+    "major": "기계공학",
+    "appliedRole": "생산기술",
+    "school": "누리대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "스마트팩토리"
+    }
+  },
+  {
+    "id": "C-203",
+    "name": "지원자 203",
+    "educationLevel": "학사",
+    "major": "전기전자공학",
+    "appliedRole": "로봇·자동화",
+    "school": "다온대학교",
+    "awards": [
+      "학술 발표 장려상"
+    ],
+    "attributes": {
+      "연구분야": "휴머노이드"
+    }
+  },
+  {
+    "id": "C-204",
+    "name": "지원자 204",
+    "educationLevel": "학사",
+    "major": "화학공학",
+    "appliedRole": "배터리 R&D",
+    "school": "마루대학교",
+    "awards": [
+      "산학협력 아이디어상"
+    ],
+    "attributes": {
+      "연구분야": "차세대 전지"
+    }
+  },
+  {
+    "id": "C-205",
+    "name": "지원자 205",
+    "educationLevel": "학사",
+    "major": "산업공학",
+    "appliedRole": "소프트웨어",
+    "school": "새빛대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "플랫폼"
+    }
+  },
+  {
+    "id": "C-206",
+    "name": "지원자 206",
+    "educationLevel": "학사",
+    "major": "재료공학",
+    "appliedRole": "UX·디자인",
+    "school": "가람대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "고객경험"
+    }
+  },
+  {
+    "id": "C-207",
+    "name": "지원자 207",
+    "educationLevel": "학사",
+    "major": "시각디자인",
+    "appliedRole": "품질",
+    "school": "누리대학교",
+    "awards": [
+      "교내 프로젝트 우수상"
+    ],
+    "attributes": {
+      "연구분야": "공정 최적화"
+    }
+  },
+  {
+    "id": "C-208",
+    "name": "지원자 208",
+    "educationLevel": "학사",
+    "major": "경영학",
+    "appliedRole": "사업기획",
+    "school": "다온대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "신사업"
+    }
+  },
+  {
+    "id": "C-209",
+    "name": "지원자 209",
+    "educationLevel": "학사",
+    "major": "컴퓨터공학",
+    "appliedRole": "AI·데이터",
+    "school": "마루대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "생성형 AI"
+    }
+  },
+  {
+    "id": "C-210",
+    "name": "지원자 210",
+    "educationLevel": "학사",
+    "major": "기계공학",
+    "appliedRole": "생산기술",
+    "school": "새빛대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "스마트팩토리"
+    }
+  },
+  {
+    "id": "C-211",
+    "name": "지원자 211",
+    "educationLevel": "학사",
+    "major": "전기전자공학",
+    "appliedRole": "로봇·자동화",
+    "school": "가람대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "휴머노이드"
+    }
+  },
+  {
+    "id": "C-212",
+    "name": "지원자 212",
+    "educationLevel": "학사",
+    "major": "화학공학",
+    "appliedRole": "배터리 R&D",
+    "school": "누리대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "차세대 전지"
+    }
+  },
+  {
+    "id": "C-213",
+    "name": "지원자 213",
+    "educationLevel": "학사",
+    "major": "산업공학",
+    "appliedRole": "소프트웨어",
+    "school": "다온대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "플랫폼"
+    }
+  },
+  {
+    "id": "C-214",
+    "name": "지원자 214",
+    "educationLevel": "학사",
+    "major": "재료공학",
+    "appliedRole": "UX·디자인",
+    "school": "마루대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "고객경험"
+    }
+  },
+  {
+    "id": "C-215",
+    "name": "지원자 215",
+    "educationLevel": "학사",
+    "major": "시각디자인",
+    "appliedRole": "품질",
+    "school": "새빛대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "공정 최적화"
+    }
+  },
+  {
+    "id": "C-216",
+    "name": "지원자 216",
+    "educationLevel": "학사",
+    "major": "경영학",
+    "appliedRole": "사업기획",
+    "school": "가람대학교",
+    "awards": [
+      "교내 프로젝트 우수상"
+    ],
+    "attributes": {
+      "연구분야": "신사업"
+    }
+  },
+  {
+    "id": "C-217",
+    "name": "지원자 217",
+    "educationLevel": "학사",
+    "major": "컴퓨터공학",
+    "appliedRole": "AI·데이터",
+    "school": "누리대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "생성형 AI"
+    }
+  },
+  {
+    "id": "C-218",
+    "name": "지원자 218",
+    "educationLevel": "학사",
+    "major": "기계공학",
+    "appliedRole": "생산기술",
+    "school": "다온대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "스마트팩토리"
+    }
+  },
+  {
+    "id": "C-219",
+    "name": "지원자 219",
+    "educationLevel": "학사",
+    "major": "전기전자공학",
+    "appliedRole": "로봇·자동화",
+    "school": "마루대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "휴머노이드"
+    }
+  },
+  {
+    "id": "C-220",
+    "name": "지원자 220",
+    "educationLevel": "학사",
+    "major": "화학공학",
+    "appliedRole": "배터리 R&D",
+    "school": "새빛대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "차세대 전지"
+    }
+  },
+  {
+    "id": "C-221",
+    "name": "지원자 221",
+    "educationLevel": "학사",
+    "major": "산업공학",
+    "appliedRole": "소프트웨어",
+    "school": "가람대학교",
+    "awards": [
+      "산학협력 아이디어상"
+    ],
+    "attributes": {
+      "연구분야": "플랫폼"
+    }
+  },
+  {
+    "id": "C-222",
+    "name": "지원자 222",
+    "educationLevel": "학사",
+    "major": "재료공학",
+    "appliedRole": "UX·디자인",
+    "school": "누리대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "고객경험"
+    }
+  },
+  {
+    "id": "C-223",
+    "name": "지원자 223",
+    "educationLevel": "학사",
+    "major": "시각디자인",
+    "appliedRole": "품질",
+    "school": "다온대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "공정 최적화"
+    }
+  },
+  {
+    "id": "C-224",
+    "name": "지원자 224",
+    "educationLevel": "학사",
+    "major": "경영학",
+    "appliedRole": "사업기획",
+    "school": "마루대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "신사업"
+    }
+  },
+  {
+    "id": "C-225",
+    "name": "지원자 225",
+    "educationLevel": "학사",
+    "major": "컴퓨터공학",
+    "appliedRole": "AI·데이터",
+    "school": "새빛대학교",
+    "awards": [
+      "교내 프로젝트 우수상"
+    ],
+    "attributes": {
+      "연구분야": "생성형 AI"
+    }
+  },
+  {
+    "id": "C-226",
+    "name": "지원자 226",
+    "educationLevel": "학사",
+    "major": "기계공학",
+    "appliedRole": "생산기술",
+    "school": "가람대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "스마트팩토리"
+    }
+  },
+  {
+    "id": "C-227",
+    "name": "지원자 227",
+    "educationLevel": "학사",
+    "major": "전기전자공학",
+    "appliedRole": "로봇·자동화",
+    "school": "누리대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "휴머노이드"
+    }
+  },
+  {
+    "id": "C-228",
+    "name": "지원자 228",
+    "educationLevel": "학사",
+    "major": "화학공학",
+    "appliedRole": "배터리 R&D",
+    "school": "다온대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "차세대 전지"
+    }
+  },
+  {
+    "id": "C-229",
+    "name": "지원자 229",
+    "educationLevel": "학사",
+    "major": "산업공학",
+    "appliedRole": "소프트웨어",
+    "school": "마루대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "플랫폼"
+    }
+  },
+  {
+    "id": "C-230",
+    "name": "지원자 230",
+    "educationLevel": "학사",
+    "major": "재료공학",
+    "appliedRole": "UX·디자인",
+    "school": "새빛대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "고객경험"
+    }
+  },
+  {
+    "id": "C-231",
+    "name": "지원자 231",
+    "educationLevel": "학사",
+    "major": "시각디자인",
+    "appliedRole": "품질",
+    "school": "가람대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "공정 최적화"
+    }
+  },
+  {
+    "id": "C-232",
+    "name": "지원자 232",
+    "educationLevel": "학사",
+    "major": "경영학",
+    "appliedRole": "사업기획",
+    "school": "누리대학교",
+    "awards": [
+      "학술 발표 장려상"
+    ],
+    "attributes": {
+      "연구분야": "신사업"
+    }
+  },
+  {
+    "id": "C-233",
+    "name": "지원자 233",
+    "educationLevel": "학사",
+    "major": "컴퓨터공학",
+    "appliedRole": "AI·데이터",
+    "school": "다온대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "생성형 AI"
+    }
+  },
+  {
+    "id": "C-234",
+    "name": "지원자 234",
+    "educationLevel": "학사",
+    "major": "기계공학",
+    "appliedRole": "생산기술",
+    "school": "마루대학교",
+    "awards": [
+      "교내 프로젝트 우수상"
+    ],
+    "attributes": {
+      "연구분야": "스마트팩토리"
+    }
+  },
+  {
+    "id": "C-235",
+    "name": "지원자 235",
+    "educationLevel": "학사",
+    "major": "전기전자공학",
+    "appliedRole": "로봇·자동화",
+    "school": "새빛대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "휴머노이드"
+    }
+  },
+  {
+    "id": "C-236",
+    "name": "지원자 236",
+    "educationLevel": "학사",
+    "major": "화학공학",
+    "appliedRole": "배터리 R&D",
+    "school": "가람대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "차세대 전지"
+    }
+  },
+  {
+    "id": "C-237",
+    "name": "지원자 237",
+    "educationLevel": "학사",
+    "major": "산업공학",
+    "appliedRole": "소프트웨어",
+    "school": "누리대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "플랫폼"
+    }
+  },
+  {
+    "id": "C-238",
+    "name": "지원자 238",
+    "educationLevel": "학사",
+    "major": "재료공학",
+    "appliedRole": "UX·디자인",
+    "school": "다온대학교",
+    "awards": [
+      "산학협력 아이디어상"
+    ],
+    "attributes": {
+      "연구분야": "고객경험"
+    }
+  },
+  {
+    "id": "C-239",
+    "name": "지원자 239",
+    "educationLevel": "학사",
+    "major": "시각디자인",
+    "appliedRole": "품질",
+    "school": "마루대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "공정 최적화"
+    }
+  },
+  {
+    "id": "C-240",
+    "name": "지원자 240",
+    "educationLevel": "학사",
+    "major": "경영학",
+    "appliedRole": "사업기획",
+    "school": "새빛대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "신사업"
+    }
+  },
+  {
+    "id": "C-241",
+    "name": "지원자 241",
+    "educationLevel": "학사",
+    "major": "컴퓨터공학",
+    "appliedRole": "AI·데이터",
+    "school": "가람대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "생성형 AI"
+    }
+  },
+  {
+    "id": "C-242",
+    "name": "지원자 242",
+    "educationLevel": "학사",
+    "major": "기계공학",
+    "appliedRole": "생산기술",
+    "school": "누리대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "스마트팩토리"
+    }
+  },
+  {
+    "id": "C-243",
+    "name": "지원자 243",
+    "educationLevel": "학사",
+    "major": "전기전자공학",
+    "appliedRole": "로봇·자동화",
+    "school": "다온대학교",
+    "awards": [
+      "교내 프로젝트 우수상"
+    ],
+    "attributes": {
+      "연구분야": "휴머노이드"
+    }
+  },
+  {
+    "id": "C-244",
+    "name": "지원자 244",
+    "educationLevel": "학사",
+    "major": "화학공학",
+    "appliedRole": "배터리 R&D",
+    "school": "마루대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "차세대 전지"
+    }
+  },
+  {
+    "id": "C-245",
+    "name": "지원자 245",
+    "educationLevel": "학사",
+    "major": "산업공학",
+    "appliedRole": "소프트웨어",
+    "school": "새빛대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "플랫폼"
+    }
+  },
+  {
+    "id": "C-246",
+    "name": "지원자 246",
+    "educationLevel": "학사",
+    "major": "재료공학",
+    "appliedRole": "UX·디자인",
+    "school": "가람대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "고객경험"
+    }
+  },
+  {
+    "id": "C-247",
+    "name": "지원자 247",
+    "educationLevel": "학사",
+    "major": "시각디자인",
+    "appliedRole": "품질",
+    "school": "누리대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "공정 최적화"
+    }
+  },
+  {
+    "id": "C-248",
+    "name": "지원자 248",
+    "educationLevel": "학사",
+    "major": "경영학",
+    "appliedRole": "사업기획",
+    "school": "다온대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "신사업"
+    }
+  },
+  {
+    "id": "C-249",
+    "name": "지원자 249",
+    "educationLevel": "학사",
+    "major": "컴퓨터공학",
+    "appliedRole": "AI·데이터",
+    "school": "마루대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "생성형 AI"
+    }
+  },
+  {
+    "id": "C-250",
+    "name": "지원자 250",
+    "educationLevel": "학사",
+    "major": "기계공학",
+    "appliedRole": "생산기술",
+    "school": "새빛대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "스마트팩토리"
+    }
+  },
+  {
+    "id": "C-251",
+    "name": "지원자 251",
+    "educationLevel": "학사",
+    "major": "전기전자공학",
+    "appliedRole": "로봇·자동화",
+    "school": "가람대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "휴머노이드"
+    }
+  },
+  {
+    "id": "C-252",
+    "name": "지원자 252",
+    "educationLevel": "학사",
+    "major": "화학공학",
+    "appliedRole": "배터리 R&D",
+    "school": "누리대학교",
+    "awards": [
+      "교내 프로젝트 우수상"
+    ],
+    "attributes": {
+      "연구분야": "차세대 전지"
+    }
+  },
+  {
+    "id": "C-253",
+    "name": "지원자 253",
+    "educationLevel": "학사",
+    "major": "산업공학",
+    "appliedRole": "소프트웨어",
+    "school": "다온대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "플랫폼"
+    }
+  },
+  {
+    "id": "C-254",
+    "name": "지원자 254",
+    "educationLevel": "학사",
+    "major": "재료공학",
+    "appliedRole": "UX·디자인",
+    "school": "마루대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "고객경험"
+    }
+  },
+  {
+    "id": "C-255",
+    "name": "지원자 255",
+    "educationLevel": "학사",
+    "major": "시각디자인",
+    "appliedRole": "품질",
+    "school": "새빛대학교",
+    "awards": [
+      "산학협력 아이디어상"
+    ],
+    "attributes": {
+      "연구분야": "공정 최적화"
+    }
+  },
+  {
+    "id": "C-256",
+    "name": "지원자 256",
+    "educationLevel": "학사",
+    "major": "경영학",
+    "appliedRole": "사업기획",
+    "school": "가람대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "신사업"
+    }
+  },
+  {
+    "id": "C-257",
+    "name": "지원자 257",
+    "educationLevel": "학사",
+    "major": "컴퓨터공학",
+    "appliedRole": "AI·데이터",
+    "school": "누리대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "생성형 AI"
+    }
+  },
+  {
+    "id": "C-258",
+    "name": "지원자 258",
+    "educationLevel": "학사",
+    "major": "기계공학",
+    "appliedRole": "생산기술",
+    "school": "다온대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "스마트팩토리"
+    }
+  },
+  {
+    "id": "C-259",
+    "name": "지원자 259",
+    "educationLevel": "학사",
+    "major": "전기전자공학",
+    "appliedRole": "로봇·자동화",
+    "school": "마루대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "휴머노이드"
+    }
+  },
+  {
+    "id": "C-260",
+    "name": "지원자 260",
+    "educationLevel": "학사",
+    "major": "화학공학",
+    "appliedRole": "배터리 R&D",
+    "school": "새빛대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "차세대 전지"
+    }
+  },
+  {
+    "id": "C-261",
+    "name": "지원자 261",
+    "educationLevel": "학사",
+    "major": "산업공학",
+    "appliedRole": "소프트웨어",
+    "school": "가람대학교",
+    "awards": [
+      "교내 프로젝트 우수상",
+      "학술 발표 장려상"
+    ],
+    "attributes": {
+      "연구분야": "플랫폼"
+    }
+  },
+  {
+    "id": "C-262",
+    "name": "지원자 262",
+    "educationLevel": "학사",
+    "major": "재료공학",
+    "appliedRole": "UX·디자인",
+    "school": "누리대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "고객경험"
+    }
+  },
+  {
+    "id": "C-263",
+    "name": "지원자 263",
+    "educationLevel": "학사",
+    "major": "시각디자인",
+    "appliedRole": "품질",
+    "school": "다온대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "공정 최적화"
+    }
+  },
+  {
+    "id": "C-264",
+    "name": "지원자 264",
+    "educationLevel": "학사",
+    "major": "경영학",
+    "appliedRole": "사업기획",
+    "school": "마루대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "신사업"
+    }
+  },
+  {
+    "id": "C-265",
+    "name": "지원자 265",
+    "educationLevel": "학사",
+    "major": "컴퓨터공학",
+    "appliedRole": "AI·데이터",
+    "school": "새빛대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "생성형 AI"
+    }
+  },
+  {
+    "id": "C-266",
+    "name": "지원자 266",
+    "educationLevel": "학사",
+    "major": "기계공학",
+    "appliedRole": "생산기술",
+    "school": "가람대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "스마트팩토리"
+    }
+  },
+  {
+    "id": "C-267",
+    "name": "지원자 267",
+    "educationLevel": "학사",
+    "major": "전기전자공학",
+    "appliedRole": "로봇·자동화",
+    "school": "누리대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "휴머노이드"
+    }
+  },
+  {
+    "id": "C-268",
+    "name": "지원자 268",
+    "educationLevel": "학사",
+    "major": "화학공학",
+    "appliedRole": "배터리 R&D",
+    "school": "다온대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "차세대 전지"
+    }
+  },
+  {
+    "id": "C-269",
+    "name": "지원자 269",
+    "educationLevel": "학사",
+    "major": "산업공학",
+    "appliedRole": "소프트웨어",
+    "school": "마루대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "플랫폼"
+    }
+  },
+  {
+    "id": "C-270",
+    "name": "지원자 270",
+    "educationLevel": "학사",
+    "major": "재료공학",
+    "appliedRole": "UX·디자인",
+    "school": "새빛대학교",
+    "awards": [
+      "교내 프로젝트 우수상"
+    ],
+    "attributes": {
+      "연구분야": "고객경험"
+    }
+  },
+  {
+    "id": "C-271",
+    "name": "지원자 271",
+    "educationLevel": "학사",
+    "major": "시각디자인",
+    "appliedRole": "품질",
+    "school": "가람대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "공정 최적화"
+    }
+  },
+  {
+    "id": "C-272",
+    "name": "지원자 272",
+    "educationLevel": "학사",
+    "major": "경영학",
+    "appliedRole": "사업기획",
+    "school": "누리대학교",
+    "awards": [
+      "산학협력 아이디어상"
+    ],
+    "attributes": {
+      "연구분야": "신사업"
+    }
+  },
+  {
+    "id": "C-273",
+    "name": "지원자 273",
+    "educationLevel": "학사",
+    "major": "컴퓨터공학",
+    "appliedRole": "AI·데이터",
+    "school": "다온대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "생성형 AI"
+    }
+  },
+  {
+    "id": "C-274",
+    "name": "지원자 274",
+    "educationLevel": "학사",
+    "major": "기계공학",
+    "appliedRole": "생산기술",
+    "school": "마루대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "스마트팩토리"
+    }
+  },
+  {
+    "id": "C-275",
+    "name": "지원자 275",
+    "educationLevel": "학사",
+    "major": "전기전자공학",
+    "appliedRole": "로봇·자동화",
+    "school": "새빛대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "휴머노이드"
+    }
+  },
+  {
+    "id": "C-276",
+    "name": "지원자 276",
+    "educationLevel": "학사",
+    "major": "화학공학",
+    "appliedRole": "배터리 R&D",
+    "school": "가람대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "차세대 전지"
+    }
+  },
+  {
+    "id": "C-277",
+    "name": "지원자 277",
+    "educationLevel": "학사",
+    "major": "산업공학",
+    "appliedRole": "소프트웨어",
+    "school": "누리대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "플랫폼"
+    }
+  },
+  {
+    "id": "C-278",
+    "name": "지원자 278",
+    "educationLevel": "학사",
+    "major": "재료공학",
+    "appliedRole": "UX·디자인",
+    "school": "다온대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "고객경험"
+    }
+  },
+  {
+    "id": "C-279",
+    "name": "지원자 279",
+    "educationLevel": "학사",
+    "major": "시각디자인",
+    "appliedRole": "품질",
+    "school": "마루대학교",
+    "awards": [
+      "교내 프로젝트 우수상"
+    ],
+    "attributes": {
+      "연구분야": "공정 최적화"
+    }
+  },
+  {
+    "id": "C-280",
+    "name": "지원자 280",
+    "educationLevel": "학사",
+    "major": "경영학",
+    "appliedRole": "사업기획",
+    "school": "새빛대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "신사업"
+    }
+  },
+  {
+    "id": "C-281",
+    "name": "지원자 281",
+    "educationLevel": "학사",
+    "major": "컴퓨터공학",
+    "appliedRole": "AI·데이터",
+    "school": "가람대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "생성형 AI"
+    }
+  },
+  {
+    "id": "C-282",
+    "name": "지원자 282",
+    "educationLevel": "학사",
+    "major": "기계공학",
+    "appliedRole": "생산기술",
+    "school": "누리대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "스마트팩토리"
+    }
+  },
+  {
+    "id": "C-283",
+    "name": "지원자 283",
+    "educationLevel": "학사",
+    "major": "전기전자공학",
+    "appliedRole": "로봇·자동화",
+    "school": "다온대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "휴머노이드"
+    }
+  },
+  {
+    "id": "C-284",
+    "name": "지원자 284",
+    "educationLevel": "학사",
+    "major": "화학공학",
+    "appliedRole": "배터리 R&D",
+    "school": "마루대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "차세대 전지"
+    }
+  },
+  {
+    "id": "C-285",
+    "name": "지원자 285",
+    "educationLevel": "학사",
+    "major": "산업공학",
+    "appliedRole": "소프트웨어",
+    "school": "새빛대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "플랫폼"
+    }
+  },
+  {
+    "id": "C-286",
+    "name": "지원자 286",
+    "educationLevel": "학사",
+    "major": "재료공학",
+    "appliedRole": "UX·디자인",
+    "school": "가람대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "고객경험"
+    }
+  },
+  {
+    "id": "C-287",
+    "name": "지원자 287",
+    "educationLevel": "학사",
+    "major": "시각디자인",
+    "appliedRole": "품질",
+    "school": "누리대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "공정 최적화"
+    }
+  },
+  {
+    "id": "C-288",
+    "name": "지원자 288",
+    "educationLevel": "학사",
+    "major": "경영학",
+    "appliedRole": "사업기획",
+    "school": "다온대학교",
+    "awards": [
+      "교내 프로젝트 우수상"
+    ],
+    "attributes": {
+      "연구분야": "신사업"
+    }
+  },
+  {
+    "id": "C-289",
+    "name": "지원자 289",
+    "educationLevel": "학사",
+    "major": "컴퓨터공학",
+    "appliedRole": "AI·데이터",
+    "school": "마루대학교",
+    "awards": [
+      "산학협력 아이디어상"
+    ],
+    "attributes": {
+      "연구분야": "생성형 AI"
+    }
+  },
+  {
+    "id": "C-290",
+    "name": "지원자 290",
+    "educationLevel": "학사",
+    "major": "기계공학",
+    "appliedRole": "생산기술",
+    "school": "새빛대학교",
+    "awards": [
+      "학술 발표 장려상"
+    ],
+    "attributes": {
+      "연구분야": "스마트팩토리"
+    }
+  },
+  {
+    "id": "C-291",
+    "name": "지원자 291",
+    "educationLevel": "학사",
+    "major": "전기전자공학",
+    "appliedRole": "로봇·자동화",
+    "school": "가람대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "휴머노이드"
+    }
+  },
+  {
+    "id": "C-292",
+    "name": "지원자 292",
+    "educationLevel": "학사",
+    "major": "화학공학",
+    "appliedRole": "배터리 R&D",
+    "school": "누리대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "차세대 전지"
+    }
+  },
+  {
+    "id": "C-293",
+    "name": "지원자 293",
+    "educationLevel": "학사",
+    "major": "산업공학",
+    "appliedRole": "소프트웨어",
+    "school": "다온대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "플랫폼"
+    }
+  },
+  {
+    "id": "C-294",
+    "name": "지원자 294",
+    "educationLevel": "학사",
+    "major": "재료공학",
+    "appliedRole": "UX·디자인",
+    "school": "마루대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "고객경험"
+    }
+  },
+  {
+    "id": "C-295",
+    "name": "지원자 295",
+    "educationLevel": "학사",
+    "major": "시각디자인",
+    "appliedRole": "품질",
+    "school": "새빛대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "공정 최적화"
+    }
+  },
+  {
+    "id": "C-296",
+    "name": "지원자 296",
+    "educationLevel": "학사",
+    "major": "경영학",
+    "appliedRole": "사업기획",
+    "school": "가람대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "신사업"
+    }
+  },
+  {
+    "id": "C-297",
+    "name": "지원자 297",
+    "educationLevel": "학사",
+    "major": "컴퓨터공학",
+    "appliedRole": "AI·데이터",
+    "school": "누리대학교",
+    "awards": [
+      "교내 프로젝트 우수상"
+    ],
+    "attributes": {
+      "연구분야": "생성형 AI"
+    }
+  },
+  {
+    "id": "C-298",
+    "name": "지원자 298",
+    "educationLevel": "학사",
+    "major": "기계공학",
+    "appliedRole": "생산기술",
+    "school": "다온대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "스마트팩토리"
+    }
+  },
+  {
+    "id": "C-299",
+    "name": "지원자 299",
+    "educationLevel": "학사",
+    "major": "전기전자공학",
+    "appliedRole": "로봇·자동화",
+    "school": "마루대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "휴머노이드"
+    }
+  },
+  {
+    "id": "C-300",
+    "name": "지원자 300",
+    "educationLevel": "학사",
+    "major": "화학공학",
+    "appliedRole": "배터리 R&D",
+    "school": "새빛대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "차세대 전지"
+    }
+  },
+  {
+    "id": "C-301",
+    "name": "지원자 301",
+    "educationLevel": "학사",
+    "major": "산업공학",
+    "appliedRole": "소프트웨어",
+    "school": "가람대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "플랫폼"
+    }
+  },
+  {
+    "id": "C-302",
+    "name": "지원자 302",
+    "educationLevel": "학사",
+    "major": "재료공학",
+    "appliedRole": "UX·디자인",
+    "school": "누리대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "고객경험"
+    }
+  },
+  {
+    "id": "C-303",
+    "name": "지원자 303",
+    "educationLevel": "학사",
+    "major": "시각디자인",
+    "appliedRole": "품질",
+    "school": "다온대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "공정 최적화"
+    }
+  },
+  {
+    "id": "C-304",
+    "name": "지원자 304",
+    "educationLevel": "학사",
+    "major": "경영학",
+    "appliedRole": "사업기획",
+    "school": "마루대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "신사업"
+    }
+  },
+  {
+    "id": "C-305",
+    "name": "지원자 305",
+    "educationLevel": "학사",
+    "major": "컴퓨터공학",
+    "appliedRole": "AI·데이터",
+    "school": "새빛대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "생성형 AI"
+    }
+  },
+  {
+    "id": "C-306",
+    "name": "지원자 306",
+    "educationLevel": "학사",
+    "major": "기계공학",
+    "appliedRole": "생산기술",
+    "school": "가람대학교",
+    "awards": [
+      "교내 프로젝트 우수상",
+      "산학협력 아이디어상"
+    ],
+    "attributes": {
+      "연구분야": "스마트팩토리"
+    }
+  },
+  {
+    "id": "C-307",
+    "name": "지원자 307",
+    "educationLevel": "학사",
+    "major": "전기전자공학",
+    "appliedRole": "로봇·자동화",
+    "school": "누리대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "휴머노이드"
+    }
+  },
+  {
+    "id": "C-308",
+    "name": "지원자 308",
+    "educationLevel": "학사",
+    "major": "화학공학",
+    "appliedRole": "배터리 R&D",
+    "school": "다온대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "차세대 전지"
+    }
+  },
+  {
+    "id": "C-309",
+    "name": "지원자 309",
+    "educationLevel": "학사",
+    "major": "산업공학",
+    "appliedRole": "소프트웨어",
+    "school": "마루대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "플랫폼"
+    }
+  },
+  {
+    "id": "C-310",
+    "name": "지원자 310",
+    "educationLevel": "학사",
+    "major": "재료공학",
+    "appliedRole": "UX·디자인",
+    "school": "새빛대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "고객경험"
+    }
+  },
+  {
+    "id": "C-311",
+    "name": "지원자 311",
+    "educationLevel": "학사",
+    "major": "시각디자인",
+    "appliedRole": "품질",
+    "school": "가람대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "공정 최적화"
+    }
+  },
+  {
+    "id": "C-312",
+    "name": "지원자 312",
+    "educationLevel": "학사",
+    "major": "경영학",
+    "appliedRole": "사업기획",
+    "school": "누리대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "신사업"
+    }
+  },
+  {
+    "id": "C-313",
+    "name": "지원자 313",
+    "educationLevel": "학사",
+    "major": "컴퓨터공학",
+    "appliedRole": "AI·데이터",
+    "school": "다온대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "생성형 AI"
+    }
+  },
+  {
+    "id": "C-314",
+    "name": "지원자 314",
+    "educationLevel": "학사",
+    "major": "기계공학",
+    "appliedRole": "생산기술",
+    "school": "마루대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "스마트팩토리"
+    }
+  },
+  {
+    "id": "C-315",
+    "name": "지원자 315",
+    "educationLevel": "학사",
+    "major": "전기전자공학",
+    "appliedRole": "로봇·자동화",
+    "school": "새빛대학교",
+    "awards": [
+      "교내 프로젝트 우수상"
+    ],
+    "attributes": {
+      "연구분야": "휴머노이드"
+    }
+  },
+  {
+    "id": "C-316",
+    "name": "지원자 316",
+    "educationLevel": "학사",
+    "major": "화학공학",
+    "appliedRole": "배터리 R&D",
+    "school": "가람대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "차세대 전지"
+    }
+  },
+  {
+    "id": "C-317",
+    "name": "지원자 317",
+    "educationLevel": "학사",
+    "major": "산업공학",
+    "appliedRole": "소프트웨어",
+    "school": "누리대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "플랫폼"
+    }
+  },
+  {
+    "id": "C-318",
+    "name": "지원자 318",
+    "educationLevel": "학사",
+    "major": "재료공학",
+    "appliedRole": "UX·디자인",
+    "school": "다온대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "고객경험"
+    }
+  },
+  {
+    "id": "C-319",
+    "name": "지원자 319",
+    "educationLevel": "학사",
+    "major": "시각디자인",
+    "appliedRole": "품질",
+    "school": "마루대학교",
+    "awards": [
+      "학술 발표 장려상"
+    ],
+    "attributes": {
+      "연구분야": "공정 최적화"
+    }
+  },
+  {
+    "id": "C-320",
+    "name": "지원자 320",
+    "educationLevel": "학사",
+    "major": "경영학",
+    "appliedRole": "사업기획",
+    "school": "새빛대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "신사업"
+    }
+  },
+  {
+    "id": "C-321",
+    "name": "지원자 321",
+    "educationLevel": "학사",
+    "major": "컴퓨터공학",
+    "appliedRole": "AI·데이터",
+    "school": "가람대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "생성형 AI"
+    }
+  },
+  {
+    "id": "C-322",
+    "name": "지원자 322",
+    "educationLevel": "학사",
+    "major": "기계공학",
+    "appliedRole": "생산기술",
+    "school": "누리대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "스마트팩토리"
+    }
+  },
+  {
+    "id": "C-323",
+    "name": "지원자 323",
+    "educationLevel": "학사",
+    "major": "전기전자공학",
+    "appliedRole": "로봇·자동화",
+    "school": "다온대학교",
+    "awards": [
+      "산학협력 아이디어상"
+    ],
+    "attributes": {
+      "연구분야": "휴머노이드"
+    }
+  },
+  {
+    "id": "C-324",
+    "name": "지원자 324",
+    "educationLevel": "학사",
+    "major": "화학공학",
+    "appliedRole": "배터리 R&D",
+    "school": "마루대학교",
+    "awards": [
+      "교내 프로젝트 우수상"
+    ],
+    "attributes": {
+      "연구분야": "차세대 전지"
+    }
+  },
+  {
+    "id": "C-325",
+    "name": "지원자 325",
+    "educationLevel": "학사",
+    "major": "산업공학",
+    "appliedRole": "소프트웨어",
+    "school": "새빛대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "플랫폼"
+    }
+  },
+  {
+    "id": "C-326",
+    "name": "지원자 326",
+    "educationLevel": "학사",
+    "major": "재료공학",
+    "appliedRole": "UX·디자인",
+    "school": "가람대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "고객경험"
+    }
+  },
+  {
+    "id": "C-327",
+    "name": "지원자 327",
+    "educationLevel": "학사",
+    "major": "시각디자인",
+    "appliedRole": "품질",
+    "school": "누리대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "공정 최적화"
+    }
+  },
+  {
+    "id": "C-328",
+    "name": "지원자 328",
+    "educationLevel": "학사",
+    "major": "경영학",
+    "appliedRole": "사업기획",
+    "school": "다온대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "신사업"
+    }
+  },
+  {
+    "id": "C-329",
+    "name": "지원자 329",
+    "educationLevel": "학사",
+    "major": "컴퓨터공학",
+    "appliedRole": "AI·데이터",
+    "school": "마루대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "생성형 AI"
+    }
+  },
+  {
+    "id": "C-330",
+    "name": "지원자 330",
+    "educationLevel": "학사",
+    "major": "기계공학",
+    "appliedRole": "생산기술",
+    "school": "새빛대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "스마트팩토리"
+    }
+  },
+  {
+    "id": "C-331",
+    "name": "지원자 331",
+    "educationLevel": "학사",
+    "major": "전기전자공학",
+    "appliedRole": "로봇·자동화",
+    "school": "가람대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "휴머노이드"
+    }
+  },
+  {
+    "id": "C-332",
+    "name": "지원자 332",
+    "educationLevel": "학사",
+    "major": "화학공학",
+    "appliedRole": "배터리 R&D",
+    "school": "누리대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "차세대 전지"
+    }
+  },
+  {
+    "id": "C-333",
+    "name": "지원자 333",
+    "educationLevel": "학사",
+    "major": "산업공학",
+    "appliedRole": "소프트웨어",
+    "school": "다온대학교",
+    "awards": [
+      "교내 프로젝트 우수상"
+    ],
+    "attributes": {
+      "연구분야": "플랫폼"
+    }
+  },
+  {
+    "id": "C-334",
+    "name": "지원자 334",
+    "educationLevel": "학사",
+    "major": "재료공학",
+    "appliedRole": "UX·디자인",
+    "school": "마루대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "고객경험"
+    }
+  },
+  {
+    "id": "C-335",
+    "name": "지원자 335",
+    "educationLevel": "학사",
+    "major": "시각디자인",
+    "appliedRole": "품질",
+    "school": "새빛대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "공정 최적화"
+    }
+  },
+  {
+    "id": "C-336",
+    "name": "지원자 336",
+    "educationLevel": "학사",
+    "major": "경영학",
+    "appliedRole": "사업기획",
+    "school": "가람대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "신사업"
+    }
+  },
+  {
+    "id": "C-337",
+    "name": "지원자 337",
+    "educationLevel": "학사",
+    "major": "컴퓨터공학",
+    "appliedRole": "AI·데이터",
+    "school": "누리대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "생성형 AI"
+    }
+  },
+  {
+    "id": "C-338",
+    "name": "지원자 338",
+    "educationLevel": "학사",
+    "major": "기계공학",
+    "appliedRole": "생산기술",
+    "school": "다온대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "스마트팩토리"
+    }
+  },
+  {
+    "id": "C-339",
+    "name": "지원자 339",
+    "educationLevel": "학사",
+    "major": "전기전자공학",
+    "appliedRole": "로봇·자동화",
+    "school": "마루대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "휴머노이드"
+    }
+  },
+  {
+    "id": "C-340",
+    "name": "지원자 340",
+    "educationLevel": "학사",
+    "major": "화학공학",
+    "appliedRole": "배터리 R&D",
+    "school": "새빛대학교",
+    "awards": [
+      "산학협력 아이디어상"
+    ],
+    "attributes": {
+      "연구분야": "차세대 전지"
+    }
+  },
+  {
+    "id": "C-341",
+    "name": "지원자 341",
+    "educationLevel": "학사",
+    "major": "산업공학",
+    "appliedRole": "소프트웨어",
+    "school": "가람대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "플랫폼"
+    }
+  },
+  {
+    "id": "C-342",
+    "name": "지원자 342",
+    "educationLevel": "학사",
+    "major": "재료공학",
+    "appliedRole": "UX·디자인",
+    "school": "누리대학교",
+    "awards": [
+      "교내 프로젝트 우수상"
+    ],
+    "attributes": {
+      "연구분야": "고객경험"
+    }
+  },
+  {
+    "id": "C-343",
+    "name": "지원자 343",
+    "educationLevel": "학사",
+    "major": "시각디자인",
+    "appliedRole": "품질",
+    "school": "다온대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "공정 최적화"
+    }
+  },
+  {
+    "id": "C-344",
+    "name": "지원자 344",
+    "educationLevel": "학사",
+    "major": "경영학",
+    "appliedRole": "사업기획",
+    "school": "마루대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "신사업"
+    }
+  },
+  {
+    "id": "C-345",
+    "name": "지원자 345",
+    "educationLevel": "학사",
+    "major": "컴퓨터공학",
+    "appliedRole": "AI·데이터",
+    "school": "새빛대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "생성형 AI"
+    }
+  },
+  {
+    "id": "C-346",
+    "name": "지원자 346",
+    "educationLevel": "학사",
+    "major": "기계공학",
+    "appliedRole": "생산기술",
+    "school": "가람대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "스마트팩토리"
+    }
+  },
+  {
+    "id": "C-347",
+    "name": "지원자 347",
+    "educationLevel": "학사",
+    "major": "전기전자공학",
+    "appliedRole": "로봇·자동화",
+    "school": "누리대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "휴머노이드"
+    }
+  },
+  {
+    "id": "C-348",
+    "name": "지원자 348",
+    "educationLevel": "학사",
+    "major": "화학공학",
+    "appliedRole": "배터리 R&D",
+    "school": "다온대학교",
+    "awards": [
+      "학술 발표 장려상"
+    ],
+    "attributes": {
+      "연구분야": "차세대 전지"
+    }
+  },
+  {
+    "id": "C-349",
+    "name": "지원자 349",
+    "educationLevel": "학사",
+    "major": "산업공학",
+    "appliedRole": "소프트웨어",
+    "school": "마루대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "플랫폼"
+    }
+  },
+  {
+    "id": "C-350",
+    "name": "지원자 350",
+    "educationLevel": "학사",
+    "major": "재료공학",
+    "appliedRole": "UX·디자인",
+    "school": "새빛대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "고객경험"
+    }
+  },
+  {
+    "id": "C-351",
+    "name": "지원자 351",
+    "educationLevel": "학사",
+    "major": "시각디자인",
+    "appliedRole": "품질",
+    "school": "가람대학교",
+    "awards": [
+      "교내 프로젝트 우수상"
+    ],
+    "attributes": {
+      "연구분야": "공정 최적화"
+    }
+  },
+  {
+    "id": "C-352",
+    "name": "지원자 352",
+    "educationLevel": "학사",
+    "major": "경영학",
+    "appliedRole": "사업기획",
+    "school": "누리대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "신사업"
+    }
+  },
+  {
+    "id": "C-353",
+    "name": "지원자 353",
+    "educationLevel": "학사",
+    "major": "컴퓨터공학",
+    "appliedRole": "AI·데이터",
+    "school": "다온대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "생성형 AI"
+    }
+  },
+  {
+    "id": "C-354",
+    "name": "지원자 354",
+    "educationLevel": "학사",
+    "major": "기계공학",
+    "appliedRole": "생산기술",
+    "school": "마루대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "스마트팩토리"
+    }
+  },
+  {
+    "id": "C-355",
+    "name": "지원자 355",
+    "educationLevel": "학사",
+    "major": "전기전자공학",
+    "appliedRole": "로봇·자동화",
+    "school": "새빛대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "휴머노이드"
+    }
+  },
+  {
+    "id": "C-356",
+    "name": "지원자 356",
+    "educationLevel": "학사",
+    "major": "화학공학",
+    "appliedRole": "배터리 R&D",
+    "school": "가람대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "차세대 전지"
+    }
+  },
+  {
+    "id": "C-357",
+    "name": "지원자 357",
+    "educationLevel": "학사",
+    "major": "산업공학",
+    "appliedRole": "소프트웨어",
+    "school": "누리대학교",
+    "awards": [
+      "산학협력 아이디어상"
+    ],
+    "attributes": {
+      "연구분야": "플랫폼"
+    }
+  },
+  {
+    "id": "C-358",
+    "name": "지원자 358",
+    "educationLevel": "학사",
+    "major": "재료공학",
+    "appliedRole": "UX·디자인",
+    "school": "다온대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "고객경험"
+    }
+  },
+  {
+    "id": "C-359",
+    "name": "지원자 359",
+    "educationLevel": "학사",
+    "major": "시각디자인",
+    "appliedRole": "품질",
+    "school": "마루대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "공정 최적화"
+    }
+  },
+  {
+    "id": "C-360",
+    "name": "지원자 360",
+    "educationLevel": "학사",
+    "major": "경영학",
+    "appliedRole": "사업기획",
+    "school": "새빛대학교",
+    "awards": [
+      "교내 프로젝트 우수상"
+    ],
+    "attributes": {
+      "연구분야": "신사업"
+    }
+  },
+  {
+    "id": "C-361",
+    "name": "지원자 361",
+    "educationLevel": "학사",
+    "major": "컴퓨터공학",
+    "appliedRole": "AI·데이터",
+    "school": "가람대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "생성형 AI"
+    }
+  },
+  {
+    "id": "C-362",
+    "name": "지원자 362",
+    "educationLevel": "석사",
+    "major": "기계공학",
+    "appliedRole": "생산기술",
+    "school": "누리대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "스마트팩토리"
+    }
+  },
+  {
+    "id": "C-363",
+    "name": "지원자 363",
+    "educationLevel": "석사",
+    "major": "전기전자공학",
+    "appliedRole": "로봇·자동화",
+    "school": "다온대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "휴머노이드"
+    }
+  },
+  {
+    "id": "C-364",
+    "name": "지원자 364",
+    "educationLevel": "석사",
+    "major": "화학공학",
+    "appliedRole": "배터리 R&D",
+    "school": "마루대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "차세대 전지"
+    }
+  },
+  {
+    "id": "C-365",
+    "name": "지원자 365",
+    "educationLevel": "석사",
+    "major": "산업공학",
+    "appliedRole": "소프트웨어",
+    "school": "새빛대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "플랫폼"
+    }
+  },
+  {
+    "id": "C-366",
+    "name": "지원자 366",
+    "educationLevel": "석사",
+    "major": "재료공학",
+    "appliedRole": "UX·디자인",
+    "school": "가람대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "고객경험"
+    }
+  },
+  {
+    "id": "C-367",
+    "name": "지원자 367",
+    "educationLevel": "석사",
+    "major": "시각디자인",
+    "appliedRole": "품질",
+    "school": "누리대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "공정 최적화"
+    }
+  },
+  {
+    "id": "C-368",
+    "name": "지원자 368",
+    "educationLevel": "석사",
+    "major": "경영학",
+    "appliedRole": "사업기획",
+    "school": "다온대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "신사업"
+    }
+  },
+  {
+    "id": "C-369",
+    "name": "지원자 369",
+    "educationLevel": "석사",
+    "major": "컴퓨터공학",
+    "appliedRole": "AI·데이터",
+    "school": "마루대학교",
+    "awards": [
+      "교내 프로젝트 우수상"
+    ],
+    "attributes": {
+      "연구분야": "생성형 AI"
+    }
+  },
+  {
+    "id": "C-370",
+    "name": "지원자 370",
+    "educationLevel": "석사",
+    "major": "기계공학",
+    "appliedRole": "생산기술",
+    "school": "새빛대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "스마트팩토리"
+    }
+  },
+  {
+    "id": "C-371",
+    "name": "지원자 371",
+    "educationLevel": "석사",
+    "major": "전기전자공학",
+    "appliedRole": "로봇·자동화",
+    "school": "가람대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "휴머노이드"
+    }
+  },
+  {
+    "id": "C-372",
+    "name": "지원자 372",
+    "educationLevel": "석사",
+    "major": "화학공학",
+    "appliedRole": "배터리 R&D",
+    "school": "누리대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "차세대 전지"
+    }
+  },
+  {
+    "id": "C-373",
+    "name": "지원자 373",
+    "educationLevel": "석사",
+    "major": "산업공학",
+    "appliedRole": "소프트웨어",
+    "school": "다온대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "플랫폼"
+    }
+  },
+  {
+    "id": "C-374",
+    "name": "지원자 374",
+    "educationLevel": "석사",
+    "major": "재료공학",
+    "appliedRole": "UX·디자인",
+    "school": "마루대학교",
+    "awards": [
+      "산학협력 아이디어상"
+    ],
+    "attributes": {
+      "연구분야": "고객경험"
+    }
+  },
+  {
+    "id": "C-375",
+    "name": "지원자 375",
+    "educationLevel": "석사",
+    "major": "시각디자인",
+    "appliedRole": "품질",
+    "school": "새빛대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "공정 최적화"
+    }
+  },
+  {
+    "id": "C-376",
+    "name": "지원자 376",
+    "educationLevel": "석사",
+    "major": "경영학",
+    "appliedRole": "사업기획",
+    "school": "가람대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "신사업"
+    }
+  },
+  {
+    "id": "C-377",
+    "name": "지원자 377",
+    "educationLevel": "석사",
+    "major": "컴퓨터공학",
+    "appliedRole": "AI·데이터",
+    "school": "누리대학교",
+    "awards": [
+      "학술 발표 장려상"
+    ],
+    "attributes": {
+      "연구분야": "생성형 AI"
+    }
+  },
+  {
+    "id": "C-378",
+    "name": "지원자 378",
+    "educationLevel": "석사",
+    "major": "기계공학",
+    "appliedRole": "생산기술",
+    "school": "다온대학교",
+    "awards": [
+      "교내 프로젝트 우수상"
+    ],
+    "attributes": {
+      "연구분야": "스마트팩토리"
+    }
+  },
+  {
+    "id": "C-379",
+    "name": "지원자 379",
+    "educationLevel": "석사",
+    "major": "전기전자공학",
+    "appliedRole": "로봇·자동화",
+    "school": "마루대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "휴머노이드"
+    }
+  },
+  {
+    "id": "C-380",
+    "name": "지원자 380",
+    "educationLevel": "석사",
+    "major": "화학공학",
+    "appliedRole": "배터리 R&D",
+    "school": "새빛대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "차세대 전지"
+    }
+  },
+  {
+    "id": "C-381",
+    "name": "지원자 381",
+    "educationLevel": "석사",
+    "major": "산업공학",
+    "appliedRole": "소프트웨어",
+    "school": "가람대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "플랫폼"
+    }
+  },
+  {
+    "id": "C-382",
+    "name": "지원자 382",
+    "educationLevel": "석사",
+    "major": "재료공학",
+    "appliedRole": "UX·디자인",
+    "school": "누리대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "고객경험"
+    }
+  },
+  {
+    "id": "C-383",
+    "name": "지원자 383",
+    "educationLevel": "석사",
+    "major": "시각디자인",
+    "appliedRole": "품질",
+    "school": "다온대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "공정 최적화"
+    }
+  },
+  {
+    "id": "C-384",
+    "name": "지원자 384",
+    "educationLevel": "석사",
+    "major": "경영학",
+    "appliedRole": "사업기획",
+    "school": "마루대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "신사업"
+    }
+  },
+  {
+    "id": "C-385",
+    "name": "지원자 385",
+    "educationLevel": "석사",
+    "major": "컴퓨터공학",
+    "appliedRole": "AI·데이터",
+    "school": "새빛대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "생성형 AI"
+    }
+  },
+  {
+    "id": "C-386",
+    "name": "지원자 386",
+    "educationLevel": "석사",
+    "major": "기계공학",
+    "appliedRole": "생산기술",
+    "school": "가람대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "스마트팩토리"
+    }
+  },
+  {
+    "id": "C-387",
+    "name": "지원자 387",
+    "educationLevel": "석사",
+    "major": "전기전자공학",
+    "appliedRole": "로봇·자동화",
+    "school": "누리대학교",
+    "awards": [
+      "교내 프로젝트 우수상"
+    ],
+    "attributes": {
+      "연구분야": "휴머노이드"
+    }
+  },
+  {
+    "id": "C-388",
+    "name": "지원자 388",
+    "educationLevel": "석사",
+    "major": "화학공학",
+    "appliedRole": "배터리 R&D",
+    "school": "다온대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "차세대 전지"
+    }
+  },
+  {
+    "id": "C-389",
+    "name": "지원자 389",
+    "educationLevel": "석사",
+    "major": "산업공학",
+    "appliedRole": "소프트웨어",
+    "school": "마루대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "플랫폼"
+    }
+  },
+  {
+    "id": "C-390",
+    "name": "지원자 390",
+    "educationLevel": "석사",
+    "major": "재료공학",
+    "appliedRole": "UX·디자인",
+    "school": "새빛대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "고객경험"
+    }
+  },
+  {
+    "id": "C-391",
+    "name": "지원자 391",
+    "educationLevel": "석사",
+    "major": "시각디자인",
+    "appliedRole": "품질",
+    "school": "가람대학교",
+    "awards": [
+      "산학협력 아이디어상"
+    ],
+    "attributes": {
+      "연구분야": "공정 최적화"
+    }
+  },
+  {
+    "id": "C-392",
+    "name": "지원자 392",
+    "educationLevel": "석사",
+    "major": "경영학",
+    "appliedRole": "사업기획",
+    "school": "누리대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "신사업"
+    }
+  },
+  {
+    "id": "C-393",
+    "name": "지원자 393",
+    "educationLevel": "석사",
+    "major": "컴퓨터공학",
+    "appliedRole": "AI·데이터",
+    "school": "다온대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "생성형 AI"
+    }
+  },
+  {
+    "id": "C-394",
+    "name": "지원자 394",
+    "educationLevel": "석사",
+    "major": "기계공학",
+    "appliedRole": "생산기술",
+    "school": "마루대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "스마트팩토리"
+    }
+  },
+  {
+    "id": "C-395",
+    "name": "지원자 395",
+    "educationLevel": "석사",
+    "major": "전기전자공학",
+    "appliedRole": "로봇·자동화",
+    "school": "새빛대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "휴머노이드"
+    }
+  },
+  {
+    "id": "C-396",
+    "name": "지원자 396",
+    "educationLevel": "석사",
+    "major": "화학공학",
+    "appliedRole": "배터리 R&D",
+    "school": "가람대학교",
+    "awards": [
+      "교내 프로젝트 우수상"
+    ],
+    "attributes": {
+      "연구분야": "차세대 전지"
+    }
+  },
+  {
+    "id": "C-397",
+    "name": "지원자 397",
+    "educationLevel": "석사",
+    "major": "산업공학",
+    "appliedRole": "소프트웨어",
+    "school": "누리대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "플랫폼"
+    }
+  },
+  {
+    "id": "C-398",
+    "name": "지원자 398",
+    "educationLevel": "석사",
+    "major": "재료공학",
+    "appliedRole": "UX·디자인",
+    "school": "다온대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "고객경험"
+    }
+  },
+  {
+    "id": "C-399",
+    "name": "지원자 399",
+    "educationLevel": "석사",
+    "major": "시각디자인",
+    "appliedRole": "품질",
+    "school": "마루대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "공정 최적화"
+    }
+  },
+  {
+    "id": "C-400",
+    "name": "지원자 400",
+    "educationLevel": "석사",
+    "major": "경영학",
+    "appliedRole": "사업기획",
+    "school": "새빛대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "신사업"
+    }
+  },
+  {
+    "id": "C-401",
+    "name": "지원자 401",
+    "educationLevel": "석사",
+    "major": "컴퓨터공학",
+    "appliedRole": "AI·데이터",
+    "school": "가람대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "생성형 AI"
+    }
+  },
+  {
+    "id": "C-402",
+    "name": "지원자 402",
+    "educationLevel": "석사",
+    "major": "기계공학",
+    "appliedRole": "생산기술",
+    "school": "누리대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "스마트팩토리"
+    }
+  },
+  {
+    "id": "C-403",
+    "name": "지원자 403",
+    "educationLevel": "석사",
+    "major": "전기전자공학",
+    "appliedRole": "로봇·자동화",
+    "school": "다온대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "휴머노이드"
+    }
+  },
+  {
+    "id": "C-404",
+    "name": "지원자 404",
+    "educationLevel": "석사",
+    "major": "화학공학",
+    "appliedRole": "배터리 R&D",
+    "school": "마루대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "차세대 전지"
+    }
+  },
+  {
+    "id": "C-405",
+    "name": "지원자 405",
+    "educationLevel": "석사",
+    "major": "산업공학",
+    "appliedRole": "소프트웨어",
+    "school": "새빛대학교",
+    "awards": [
+      "교내 프로젝트 우수상"
+    ],
+    "attributes": {
+      "연구분야": "플랫폼"
+    }
+  },
+  {
+    "id": "C-406",
+    "name": "지원자 406",
+    "educationLevel": "석사",
+    "major": "재료공학",
+    "appliedRole": "UX·디자인",
+    "school": "가람대학교",
+    "awards": [
+      "학술 발표 장려상"
+    ],
+    "attributes": {
+      "연구분야": "고객경험"
+    }
+  },
+  {
+    "id": "C-407",
+    "name": "지원자 407",
+    "educationLevel": "석사",
+    "major": "시각디자인",
+    "appliedRole": "품질",
+    "school": "누리대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "공정 최적화"
+    }
+  },
+  {
+    "id": "C-408",
+    "name": "지원자 408",
+    "educationLevel": "석사",
+    "major": "경영학",
+    "appliedRole": "사업기획",
+    "school": "다온대학교",
+    "awards": [
+      "산학협력 아이디어상"
+    ],
+    "attributes": {
+      "연구분야": "신사업"
+    }
+  },
+  {
+    "id": "C-409",
+    "name": "지원자 409",
+    "educationLevel": "석사",
+    "major": "컴퓨터공학",
+    "appliedRole": "AI·데이터",
+    "school": "마루대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "생성형 AI"
+    }
+  },
+  {
+    "id": "C-410",
+    "name": "지원자 410",
+    "educationLevel": "석사",
+    "major": "기계공학",
+    "appliedRole": "생산기술",
+    "school": "새빛대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "스마트팩토리"
+    }
+  },
+  {
+    "id": "C-411",
+    "name": "지원자 411",
+    "educationLevel": "석사",
+    "major": "전기전자공학",
+    "appliedRole": "로봇·자동화",
+    "school": "가람대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "휴머노이드"
+    }
+  },
+  {
+    "id": "C-412",
+    "name": "지원자 412",
+    "educationLevel": "석사",
+    "major": "화학공학",
+    "appliedRole": "배터리 R&D",
+    "school": "누리대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "차세대 전지"
+    }
+  },
+  {
+    "id": "C-413",
+    "name": "지원자 413",
+    "educationLevel": "석사",
+    "major": "산업공학",
+    "appliedRole": "소프트웨어",
+    "school": "다온대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "플랫폼"
+    }
+  },
+  {
+    "id": "C-414",
+    "name": "지원자 414",
+    "educationLevel": "석사",
+    "major": "재료공학",
+    "appliedRole": "UX·디자인",
+    "school": "마루대학교",
+    "awards": [
+      "교내 프로젝트 우수상"
+    ],
+    "attributes": {
+      "연구분야": "고객경험"
+    }
+  },
+  {
+    "id": "C-415",
+    "name": "지원자 415",
+    "educationLevel": "석사",
+    "major": "시각디자인",
+    "appliedRole": "품질",
+    "school": "새빛대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "공정 최적화"
+    }
+  },
+  {
+    "id": "C-416",
+    "name": "지원자 416",
+    "educationLevel": "석사",
+    "major": "경영학",
+    "appliedRole": "사업기획",
+    "school": "가람대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "신사업"
+    }
+  },
+  {
+    "id": "C-417",
+    "name": "지원자 417",
+    "educationLevel": "석사",
+    "major": "컴퓨터공학",
+    "appliedRole": "AI·데이터",
+    "school": "누리대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "생성형 AI"
+    }
+  },
+  {
+    "id": "C-418",
+    "name": "지원자 418",
+    "educationLevel": "석사",
+    "major": "기계공학",
+    "appliedRole": "생산기술",
+    "school": "다온대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "스마트팩토리"
+    }
+  },
+  {
+    "id": "C-419",
+    "name": "지원자 419",
+    "educationLevel": "석사",
+    "major": "전기전자공학",
+    "appliedRole": "로봇·자동화",
+    "school": "마루대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "휴머노이드"
+    }
+  },
+  {
+    "id": "C-420",
+    "name": "지원자 420",
+    "educationLevel": "석사",
+    "major": "화학공학",
+    "appliedRole": "배터리 R&D",
+    "school": "새빛대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "차세대 전지"
+    }
+  },
+  {
+    "id": "C-421",
+    "name": "지원자 421",
+    "educationLevel": "석사",
+    "major": "산업공학",
+    "appliedRole": "소프트웨어",
+    "school": "가람대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "플랫폼"
+    }
+  },
+  {
+    "id": "C-422",
+    "name": "지원자 422",
+    "educationLevel": "석사",
+    "major": "재료공학",
+    "appliedRole": "UX·디자인",
+    "school": "누리대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "고객경험"
+    }
+  },
+  {
+    "id": "C-423",
+    "name": "지원자 423",
+    "educationLevel": "석사",
+    "major": "시각디자인",
+    "appliedRole": "품질",
+    "school": "다온대학교",
+    "awards": [
+      "교내 프로젝트 우수상"
+    ],
+    "attributes": {
+      "연구분야": "공정 최적화"
+    }
+  },
+  {
+    "id": "C-424",
+    "name": "지원자 424",
+    "educationLevel": "석사",
+    "major": "경영학",
+    "appliedRole": "사업기획",
+    "school": "마루대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "신사업"
+    }
+  },
+  {
+    "id": "C-425",
+    "name": "지원자 425",
+    "educationLevel": "석사",
+    "major": "컴퓨터공학",
+    "appliedRole": "AI·데이터",
+    "school": "새빛대학교",
+    "awards": [
+      "산학협력 아이디어상"
+    ],
+    "attributes": {
+      "연구분야": "생성형 AI"
+    }
+  },
+  {
+    "id": "C-426",
+    "name": "지원자 426",
+    "educationLevel": "석사",
+    "major": "기계공학",
+    "appliedRole": "생산기술",
+    "school": "가람대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "스마트팩토리"
+    }
+  },
+  {
+    "id": "C-427",
+    "name": "지원자 427",
+    "educationLevel": "석사",
+    "major": "전기전자공학",
+    "appliedRole": "로봇·자동화",
+    "school": "누리대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "휴머노이드"
+    }
+  },
+  {
+    "id": "C-428",
+    "name": "지원자 428",
+    "educationLevel": "석사",
+    "major": "화학공학",
+    "appliedRole": "배터리 R&D",
+    "school": "다온대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "차세대 전지"
+    }
+  },
+  {
+    "id": "C-429",
+    "name": "지원자 429",
+    "educationLevel": "석사",
+    "major": "산업공학",
+    "appliedRole": "소프트웨어",
+    "school": "마루대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "플랫폼"
+    }
+  },
+  {
+    "id": "C-430",
+    "name": "지원자 430",
+    "educationLevel": "석사",
+    "major": "재료공학",
+    "appliedRole": "UX·디자인",
+    "school": "새빛대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "고객경험"
+    }
+  },
+  {
+    "id": "C-431",
+    "name": "지원자 431",
+    "educationLevel": "석사",
+    "major": "시각디자인",
+    "appliedRole": "품질",
+    "school": "가람대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "공정 최적화"
+    }
+  },
+  {
+    "id": "C-432",
+    "name": "지원자 432",
+    "educationLevel": "석사",
+    "major": "경영학",
+    "appliedRole": "사업기획",
+    "school": "누리대학교",
+    "awards": [
+      "교내 프로젝트 우수상"
+    ],
+    "attributes": {
+      "연구분야": "신사업"
+    }
+  },
+  {
+    "id": "C-433",
+    "name": "지원자 433",
+    "educationLevel": "석사",
+    "major": "컴퓨터공학",
+    "appliedRole": "AI·데이터",
+    "school": "다온대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "생성형 AI"
+    }
+  },
+  {
+    "id": "C-434",
+    "name": "지원자 434",
+    "educationLevel": "석사",
+    "major": "기계공학",
+    "appliedRole": "생산기술",
+    "school": "마루대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "스마트팩토리"
+    }
+  },
+  {
+    "id": "C-435",
+    "name": "지원자 435",
+    "educationLevel": "석사",
+    "major": "전기전자공학",
+    "appliedRole": "로봇·자동화",
+    "school": "새빛대학교",
+    "awards": [
+      "학술 발표 장려상"
+    ],
+    "attributes": {
+      "연구분야": "휴머노이드"
+    }
+  },
+  {
+    "id": "C-436",
+    "name": "지원자 436",
+    "educationLevel": "석사",
+    "major": "화학공학",
+    "appliedRole": "배터리 R&D",
+    "school": "가람대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "차세대 전지"
+    }
+  },
+  {
+    "id": "C-437",
+    "name": "지원자 437",
+    "educationLevel": "석사",
+    "major": "산업공학",
+    "appliedRole": "소프트웨어",
+    "school": "누리대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "플랫폼"
+    }
+  },
+  {
+    "id": "C-438",
+    "name": "지원자 438",
+    "educationLevel": "석사",
+    "major": "재료공학",
+    "appliedRole": "UX·디자인",
+    "school": "다온대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "고객경험"
+    }
+  },
+  {
+    "id": "C-439",
+    "name": "지원자 439",
+    "educationLevel": "석사",
+    "major": "시각디자인",
+    "appliedRole": "품질",
+    "school": "마루대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "공정 최적화"
+    }
+  },
+  {
+    "id": "C-440",
+    "name": "지원자 440",
+    "educationLevel": "석사",
+    "major": "경영학",
+    "appliedRole": "사업기획",
+    "school": "새빛대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "신사업"
+    }
+  },
+  {
+    "id": "C-441",
+    "name": "지원자 441",
+    "educationLevel": "석사",
+    "major": "컴퓨터공학",
+    "appliedRole": "AI·데이터",
+    "school": "가람대학교",
+    "awards": [
+      "교내 프로젝트 우수상"
+    ],
+    "attributes": {
+      "연구분야": "생성형 AI"
+    }
+  },
+  {
+    "id": "C-442",
+    "name": "지원자 442",
+    "educationLevel": "석사",
+    "major": "기계공학",
+    "appliedRole": "생산기술",
+    "school": "누리대학교",
+    "awards": [
+      "산학협력 아이디어상"
+    ],
+    "attributes": {
+      "연구분야": "스마트팩토리"
+    }
+  },
+  {
+    "id": "C-443",
+    "name": "지원자 443",
+    "educationLevel": "석사",
+    "major": "전기전자공학",
+    "appliedRole": "로봇·자동화",
+    "school": "다온대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "휴머노이드"
+    }
+  },
+  {
+    "id": "C-444",
+    "name": "지원자 444",
+    "educationLevel": "석사",
+    "major": "화학공학",
+    "appliedRole": "배터리 R&D",
+    "school": "마루대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "차세대 전지"
+    }
+  },
+  {
+    "id": "C-445",
+    "name": "지원자 445",
+    "educationLevel": "석사",
+    "major": "산업공학",
+    "appliedRole": "소프트웨어",
+    "school": "새빛대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "플랫폼"
+    }
+  },
+  {
+    "id": "C-446",
+    "name": "지원자 446",
+    "educationLevel": "석사",
+    "major": "재료공학",
+    "appliedRole": "UX·디자인",
+    "school": "가람대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "고객경험"
+    }
+  },
+  {
+    "id": "C-447",
+    "name": "지원자 447",
+    "educationLevel": "석사",
+    "major": "시각디자인",
+    "appliedRole": "품질",
+    "school": "누리대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "공정 최적화"
+    }
+  },
+  {
+    "id": "C-448",
+    "name": "지원자 448",
+    "educationLevel": "석사",
+    "major": "경영학",
+    "appliedRole": "사업기획",
+    "school": "다온대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "신사업"
+    }
+  },
+  {
+    "id": "C-449",
+    "name": "지원자 449",
+    "educationLevel": "석사",
+    "major": "컴퓨터공학",
+    "appliedRole": "AI·데이터",
+    "school": "마루대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "생성형 AI"
+    }
+  },
+  {
+    "id": "C-450",
+    "name": "지원자 450",
+    "educationLevel": "석사",
+    "major": "기계공학",
+    "appliedRole": "생산기술",
+    "school": "새빛대학교",
+    "awards": [
+      "교내 프로젝트 우수상"
+    ],
+    "attributes": {
+      "연구분야": "스마트팩토리"
+    }
+  },
+  {
+    "id": "C-451",
+    "name": "지원자 451",
+    "educationLevel": "석사",
+    "major": "전기전자공학",
+    "appliedRole": "로봇·자동화",
+    "school": "가람대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "휴머노이드"
+    }
+  },
+  {
+    "id": "C-452",
+    "name": "지원자 452",
+    "educationLevel": "석사",
+    "major": "화학공학",
+    "appliedRole": "배터리 R&D",
+    "school": "누리대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "차세대 전지"
+    }
+  },
+  {
+    "id": "C-453",
+    "name": "지원자 453",
+    "educationLevel": "석사",
+    "major": "산업공학",
+    "appliedRole": "소프트웨어",
+    "school": "다온대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "플랫폼"
+    }
+  },
+  {
+    "id": "C-454",
+    "name": "지원자 454",
+    "educationLevel": "석사",
+    "major": "재료공학",
+    "appliedRole": "UX·디자인",
+    "school": "마루대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "고객경험"
+    }
+  },
+  {
+    "id": "C-455",
+    "name": "지원자 455",
+    "educationLevel": "석사",
+    "major": "시각디자인",
+    "appliedRole": "품질",
+    "school": "새빛대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "공정 최적화"
+    }
+  },
+  {
+    "id": "C-456",
+    "name": "지원자 456",
+    "educationLevel": "석사",
+    "major": "경영학",
+    "appliedRole": "사업기획",
+    "school": "가람대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "신사업"
+    }
+  },
+  {
+    "id": "C-457",
+    "name": "지원자 457",
+    "educationLevel": "박사",
+    "major": "컴퓨터공학",
+    "appliedRole": "AI·데이터",
+    "school": "누리대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "생성형 AI"
+    }
+  },
+  {
+    "id": "C-458",
+    "name": "지원자 458",
+    "educationLevel": "박사",
+    "major": "기계공학",
+    "appliedRole": "생산기술",
+    "school": "다온대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "스마트팩토리"
+    }
+  },
+  {
+    "id": "C-459",
+    "name": "지원자 459",
+    "educationLevel": "박사",
+    "major": "전기전자공학",
+    "appliedRole": "로봇·자동화",
+    "school": "마루대학교",
+    "awards": [
+      "교내 프로젝트 우수상",
+      "산학협력 아이디어상"
+    ],
+    "attributes": {
+      "연구분야": "휴머노이드"
+    }
+  },
+  {
+    "id": "C-460",
+    "name": "지원자 460",
+    "educationLevel": "박사",
+    "major": "화학공학",
+    "appliedRole": "배터리 R&D",
+    "school": "새빛대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "차세대 전지"
+    }
+  },
+  {
+    "id": "C-461",
+    "name": "지원자 461",
+    "educationLevel": "박사",
+    "major": "산업공학",
+    "appliedRole": "소프트웨어",
+    "school": "가람대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "플랫폼"
+    }
+  },
+  {
+    "id": "C-462",
+    "name": "지원자 462",
+    "educationLevel": "박사",
+    "major": "재료공학",
+    "appliedRole": "UX·디자인",
+    "school": "누리대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "고객경험"
+    }
+  },
+  {
+    "id": "C-463",
+    "name": "지원자 463",
+    "educationLevel": "박사",
+    "major": "시각디자인",
+    "appliedRole": "품질",
+    "school": "다온대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "공정 최적화"
+    }
+  },
+  {
+    "id": "C-464",
+    "name": "지원자 464",
+    "educationLevel": "박사",
+    "major": "경영학",
+    "appliedRole": "사업기획",
+    "school": "마루대학교",
+    "awards": [
+      "학술 발표 장려상"
+    ],
+    "attributes": {
+      "연구분야": "신사업"
+    }
+  },
+  {
+    "id": "C-465",
+    "name": "지원자 465",
+    "educationLevel": "박사",
+    "major": "컴퓨터공학",
+    "appliedRole": "AI·데이터",
+    "school": "새빛대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "생성형 AI"
+    }
+  },
+  {
+    "id": "C-466",
+    "name": "지원자 466",
+    "educationLevel": "박사",
+    "major": "기계공학",
+    "appliedRole": "생산기술",
+    "school": "가람대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "스마트팩토리"
+    }
+  },
+  {
+    "id": "C-467",
+    "name": "지원자 467",
+    "educationLevel": "박사",
+    "major": "전기전자공학",
+    "appliedRole": "로봇·자동화",
+    "school": "누리대학교",
+    "awards": [],
+    "attributes": {
+      "연구분야": "휴머노이드"
+    }
+  }
+]
