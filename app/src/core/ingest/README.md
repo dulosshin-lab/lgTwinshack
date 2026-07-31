@@ -5,8 +5,9 @@
 ## 들어오는 것 / 나가는 것
 
 ```
-Sheet  ──▶  parseTeam()    ──▶  ParsedTeam { rows, icol, iheader, how } + warnings[]
-Sheet  ──▶  parseMaster()  ──▶  ParsedMaster { rows: Map<지원자번호, 전컬럼>, columns }
+Sheet    ──▶  parseTeam()      ──▶  ParsedTeam { rows, icol, iheader, how } + warnings[]
+Sheet    ──▶  parseMaster()    ──▶  ParsedMaster { rows: Map<지원자번호, 전컬럼>, columns }
+Sheet[]  ──▶  mergeAsMaster()  ──▶  ParsedMaster       ← 취합파일이 없을 때
 ```
 
 `Sheet` 는 순수 데이터다(`grid: Cell[][]`). **이 폴더는 ExcelJS 를 모른다** —
@@ -48,6 +49,27 @@ Sheet  ──▶  parseMaster()  ──▶  ParsedMaster { rows: Map<지원자�
 - 값이 사람 이름 모양이 아니면 → `값 패턴으로 추정` 경고.
   화면(`components/Warnings.tsx`)이 이 문구로 **사람 확인 필요** 배너를 띄운다
 
+## 취합파일이 없을 때 (`mergeAsMaster`)
+
+두 파일이 하는 일이 다르다.
+
+```
+희망지원자_{팀}.xlsx  →  누가 · 어느 팀이 · 누가 면접관인가   ← 편성의 짝
+취합파일.xlsx         →  그 사람이 누구인가 (성명·학력·전공)  ← 살
+```
+
+**짝은 회신 파일에만 있다.** 취합파일 52개 컬럼에는 면접관이라는 개념 자체가 없다.
+거꾸로 **살은 회신 파일에도 있다** — 회신 파일이 취합파일에서 뽑아 만든 것이라
+`지원자 번호` · `한글성명` · `최종학력_학교유형` 을 그대로 이고 있고, `data/` 8개 전부가 그렇다.
+
+그래서 취합파일이 없으면 회신 파일들을 그대로 마스터로 삼는다. 실측으로 대상 60명이
+취합파일을 넣었을 때와 **완전히 일치**했다. 팀 회신이 먼저 오고 취합파일이 늦게 오는 것이
+실무 순서라, 그동안 화면이 비어 있을 이유가 없다.
+
+⚠️ **마지막 열(면접관)은 `columns` 에서 뺀다.** 이 집합은 회신 파일의 "표준 컬럼" 판정에
+쓰이는데, 면접관 헤더가 거기 들어 있으면 `findInterviewerCol` 이 그 열을 표준 컬럼으로 보고
+버린다 — 그러면 면접관을 아무도 못 찾아 **전원이 '면접관 미매칭' 으로 제외된다.**
+
 ## 검사
 
 ```bash
@@ -57,3 +79,5 @@ npm test -- ingest
 - `__tests__/golden.test.ts` — 20개 실 파일에서 Python 파서(`legacy-server/parse_val.py`)와
   면접관 컬럼·명단이 완전히 같은지 대조한다. 기준값은 `tests/golden/parse.json`
 - `__tests__/interviewer.test.ts` — 규칙 자체의 단위 검사. 규칙을 바꾸면 여기가 먼저 깨져야 한다
+- `__tests__/masterless.test.ts` — 취합파일 없이 돌린 결과가 골든과 같은지. 이 경로는
+  같은 결과를 내야만 편의이고, 다르면 위험이다

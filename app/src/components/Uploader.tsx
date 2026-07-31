@@ -11,6 +11,36 @@ interface Props {
   onDone: () => void
 }
 
+const MASTER = '취합파일.xlsx'
+const TEAM = /^희망지원자_.+\.xlsx$/
+
+/**
+ * 지금 올라온 파일로 무엇이 되고 무엇이 안 되는지 한 줄로 알린다.
+ *
+ * 두 파일이 하는 일이 다르다 — 회신 파일은 **누가 · 어느 팀이 · 누가 면접관인가**(편성의 짝),
+ * 취합파일은 **그 사람이 누구인가**(성명·학력). 회신이 없으면 편성 자체가 성립하지 않는데,
+ * 예전에는 그 상태가 "엑셀을 끌어다 놓으세요" 라는 빈 화면으로만 보여서 뭘 더 올려야 하는지
+ * 알 수 없었다.
+ */
+function sourceHint(files: string[]): { tone: 'warn' | 'info'; text: string } | null {
+  const names = files.map(f => f.normalize('NFC'))
+  const teams = names.filter(n => TEAM.test(n)).length
+  const master = names.includes(MASTER)
+
+  if (!teams && !master) return null                    // 아직 아무것도 없다 — 위 안내로 충분하다
+  if (!teams)
+    return {
+      tone: 'warn',
+      text: '희망지원자 파일이 없습니다. 면접관·팀 정보가 그 파일에만 있어 편성할 짝이 없습니다.',
+    }
+  if (!master)
+    return {
+      tone: 'info',
+      text: `취합파일 없이 회신 ${teams}개에서 지원자 정보를 읽고 있습니다. 취합파일을 올리면 상세 정보가 붙습니다.`,
+    }
+  return null
+}
+
 /* 드래그앤드롭으로 받아 브라우저 저장소에 넣은 뒤 재파싱한다.
    서버 시절에는 data/ 폴더에 떨어졌다 — 저장 위치만 바뀌고 흐름은 같다. */
 export function Uploader({ files, onDone }: Props) {
@@ -18,6 +48,7 @@ export function Uploader({ files, onDone }: Props) {
   const [busy, setBusy] = useState(false)
   const [msg, setMsg] = useState<string | null>(null)
   const input = useRef<HTMLInputElement>(null)
+  const hint = sourceHint(files)
 
   async function take(list: FileList | null) {
     if (!list?.length) return
@@ -97,6 +128,17 @@ export function Uploader({ files, onDone }: Props) {
         />
       </div>
       {msg && <div className="portal-copy mt-3 rounded-md bg-surface px-3 py-2 text-[11px] text-muted">{msg}</div>}
+      {hint && (
+        <div
+          data-uploader-hint={hint.tone}
+          className={cn(
+            'portal-copy mt-3 rounded-md px-3 py-2 text-[11px] leading-relaxed',
+            hint.tone === 'warn' ? 'bg-warning-soft text-warning' : 'bg-surface text-muted'
+          )}
+        >
+          {hint.text}
+        </div>
+      )}
       {files.length > 0 && (
         <div className="mt-3 max-h-48 space-y-1 overflow-y-auto border-t border-line pt-3">
           {files.map(f => (

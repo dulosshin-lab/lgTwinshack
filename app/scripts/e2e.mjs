@@ -185,6 +185,38 @@ await page.waitForTimeout(1000)
 check('신청 포털이 뜬다', (await page.locator('body').innerText()).includes('지원자'))
 await page.screenshot({ path: path.join(SHOTS, '4-portal.png'), fullPage: true })
 
+// ---------- 8. 파일 조합 — 무엇이 있어야 편성이 되나 ----------
+/* 두 파일이 하는 일이 다르다. 회신 파일은 "누가·어느 팀이·누가 면접관인가"(편성의 짝),
+   취합파일은 "그 사람이 누구인가"(성명·학력). 짝이 없으면 편성 자체가 성립하지 않는다.
+   저장소가 비어 있어야 하므로 새 컨텍스트에서 본다. */
+{
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 1000 } })
+  const p2 = await ctx.newPage()
+  const teamOnly = xlsx.filter(n => /^희망지원자_.+\.xlsx$/.test(n.normalize('NFC')))
+  const master = xlsx.filter(n => !/^희망지원자_/.test(n.normalize('NFC')))
+
+  await p2.goto(`${BASE}/#/admin`, { waitUntil: 'networkidle' })
+  await p2.locator('input[type=file][accept=".xlsx,.json"]').setInputFiles(master.map(n => path.join(DATA, n)))
+  await p2.waitForSelector('[data-uploader-hint]', { timeout: 60_000 })
+  check('취합파일만 올리면 무엇이 모자란지 알려준다',
+    (await p2.locator('[data-uploader-hint="warn"]').innerText()).includes('희망지원자 파일이 없습니다'))
+  check('취합파일만으로는 편성되지 않는다', (await p2.locator('[data-admin-slot-card]').count()) === 0)
+
+  await p2.locator('input[type=file][accept=".xlsx,.json"]').setInputFiles(teamOnly.map(n => path.join(DATA, n)))
+  await p2.waitForSelector('[data-admin-slot-card]', { timeout: 60_000 })
+  check('둘 다 있으면 대상 60명', (await p2.locator('header').first().innerText()).includes('대상 60명'))
+
+  // 이제 취합파일만 뺀다 — 회신 파일이 지원자 정보를 이고 있어 편성이 유지되어야 한다
+  await p2.locator(`[aria-label="${master[0]} 삭제"]`).click()
+  await p2.waitForTimeout(1500)
+  check('취합파일이 없어도 회신 파일만으로 편성된다',
+    (await p2.locator('[data-admin-slot-card]').count()) === 60,
+    `${await p2.locator('[data-admin-slot-card]').count()}명`)
+  check('취합파일 없이 읽고 있다는 것을 알려준다',
+    (await p2.locator('[data-uploader-hint="info"]').innerText()).includes('취합파일 없이'))
+  await ctx.close()
+}
+
 // ---------- 결과 ----------
 check('자바스크립트 오류가 없다', errors.length === 0, errors.slice(0, 3).join(' | '))
 check('못 받은 리소스가 없다', missing.length === 0, [...new Set(missing)].slice(0, 3).join(' | '))
