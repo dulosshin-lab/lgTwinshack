@@ -44,8 +44,11 @@ check('홈 화면이 뜬다', await page.locator('text=한 번 만든 면접 일
 const flow = page.locator('section[aria-labelledby="flow-heading"]')
 const flowText = await flow.innerText()
 check('업무 흐름 지도가 보인다', await flow.isVisible())
-check('5단계가 모두 적혀 있다', ['① 지원자 엑셀 정리', '② 각 조직에 전달', '③ 면접 담당자 선별', '④ 희망자 취합', '⑤ 면접 일정 분배']
-  .every(s => flowText.includes(s)), flowText.replace(/\s+/g, ' ').slice(0, 90))
+/* 개념도는 단계 이름을 번호 태그로 줄였다 — 다섯 단계가 모두 어딘가에 묶여 있는지만 본다 */
+check('AS-IS 에 5단계가 모두 묶여 있다', ['① ②', '③', '④ ⑤'].every(s => flowText.includes(s)),
+  flowText.replace(/\s+/g, ' ').slice(0, 90))
+check('TO-BE 에서 ①~④ 가 사라진다고 밝힌다', flowText.includes('① ② ③ ④ 가 사라집니다'))
+check('되돌아가는 거리가 대비된다', flowText.includes('처음부터 다시') && flowText.includes('여기만 다시'))
 check('두 트랙 메시지가 있다', flowText.includes('오늘 도입할 수 있고') && flowText.includes('문제를 애초에 없앱니다'))
 check('신청 포털 카드가 있다', (await page.locator('h3:has-text("면접 신청 포털")').count()) > 0)
 

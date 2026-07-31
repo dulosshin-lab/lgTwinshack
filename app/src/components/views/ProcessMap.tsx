@@ -1,15 +1,20 @@
-/* 현행(AS-IS) → 이 도구(TO-BE) 프로세스 지도.
+/* 현행(AS-IS) → 이 도구(TO-BE) 개념도.
 
-   두 그림의 **가로 위치를 맞춰** 그린다. ①②③④ 가 놓였던 자리에 포털 한 칸이 들어오고
-   상자 사이의 'Excel · Email' 딱지가 사라지는 것이 눈으로 보이게 하려는 것이다.
+   말하려는 것은 하나다 — **엑셀이 사람 손을 몇 번 거치는가.**
 
-   슬라이드용 원본(1920×1080)을 화면용으로 줄인 것이다 — 레인·통계·제약 목록은 덜어냈다. */
+   AS-IS 는 명단이 HR → 조직 → HR 로 오가고, 그 사이마다 대기·누락·오류가 생긴다.
+   TO-BE 는 오갈 것이 없다. 한 화면 안에서 끝난다.
 
-/* 6칸 격자 — 두 그림이 같은 좌표를 쓴다 */
+   두 그림이 **같은 4칸 격자**를 쓴다. 그래서 앞의 두 칸이 한 칸으로 합쳐지고
+   화살표의 'Excel · Email' 딱지가 사라지는 것이 설명 없이 눈으로 보인다.
+
+   ⚠️ 상세 공정도가 아니라 개념도다. 단계별 세부(컬럼 수·건수·제약 목록)는
+      일부러 뺐다 — 그건 각 화면이 직접 보여준다. */
+
 const W = 1160
 const M = 10
-const COL = 170
-const GAP = 24
+const GAP = 28
+const COL = (W - 2 * M - 3 * GAP) / 4    // 4칸 = 264
 const x = (i: number) => M + i * (COL + GAP)
 const cx = (i: number) => x(i) + COL / 2
 
@@ -22,50 +27,13 @@ const CRIMSON_SOFT = '#fff1f5'
 const SUCCESS = '#13795b'
 const SUCCESS_SOFT = '#eaf7f1'
 const ERROR = '#b42318'
-const ERROR_SOFT = '#fef3f2'
 
-interface BoxProps {
-  col: number
-  span?: number
-  y: number
-  h?: number
-  title: string
-  sub?: string
-  note?: string
-  fill?: string
-  stroke?: string
-  strokeWidth?: number
-}
+const BOX_H = 92
 
-function Box({ col, span = 1, y, h = 66, title, sub, note, fill = SURFACE, stroke = LINE, strokeWidth = 1.5 }: BoxProps) {
-  const w = span * COL + (span - 1) * GAP
-  const mid = x(col) + w / 2
-  const hasSub = Boolean(sub)
-  return (
-    <g>
-      <rect x={x(col)} y={y} width={w} height={h} rx={8} fill={fill} stroke={stroke} strokeWidth={strokeWidth} />
-      <text x={mid} y={y + (hasSub ? 26 : h / 2 + 5)} fontSize={15} fontWeight={700} fill={INK} textAnchor="middle">
-        {title}
-      </text>
-      {sub && (
-        <text x={mid} y={y + 46} fontSize={12.5} fill={MUTED} textAnchor="middle">
-          {sub}
-        </text>
-      )}
-      {note && (
-        <text x={mid} y={y + 62} fontSize={11.5} fill={MUTED} textAnchor="middle" fontStyle="italic">
-          {note}
-        </text>
-      )}
-    </g>
-  )
-}
-
-/** 화살촉 정의 — 참조가 확실하도록 각 그림 안에 넣는다 */
 function Markers({ ns }: { ns: string }) {
   return (
     <defs>
-      {[['m', MUTED], ['c', CRIMSON], ['s', SUCCESS]].map(([k, color]) => (
+      {([['m', MUTED], ['c', CRIMSON], ['s', SUCCESS], ['e', ERROR]] as const).map(([k, color]) => (
         <marker
           key={k} id={`${ns}-${k}`} viewBox="0 0 10 10" refX="9" refY="5"
           markerWidth="6" markerHeight="6" orient="auto-start-reverse"
@@ -77,15 +45,51 @@ function Markers({ ns }: { ns: string }) {
   )
 }
 
-/** 상자 사이 화살표 + 그 위에 붙는 도구 딱지 (Excel · Email …) */
-function Arrow({
-  from, to, y, label, tone = MUTED, marker,
-}: { from: number; to: number; y: number; label?: string; tone?: string; marker: string }) {
+interface StageProps {
+  col: number
+  span?: number
+  y: number
+  /** 요구서의 단계 번호 — 개념 묶음 안에 어느 단계가 들어갔는지 */
+  steps: string
+  title: string
+  sub: string
+  fill?: string
+  stroke?: string
+  strokeWidth?: number
+  stepColor?: string
+}
+
+function Stage({
+  col, span = 1, y, steps, title, sub,
+  fill = SURFACE, stroke = LINE, strokeWidth = 1.6, stepColor = MUTED,
+}: StageProps) {
+  const w = span * COL + (span - 1) * GAP
+  const mid = x(col) + w / 2
   return (
     <g>
-      <path d={`M${x(from) + COL},${y} H${x(to) - 8}`} fill="none" stroke={tone} strokeWidth={2} markerEnd={`url(#${marker})`} />
+      <rect x={x(col)} y={y} width={w} height={BOX_H} rx={9} fill={fill} stroke={stroke} strokeWidth={strokeWidth} />
+      <text x={mid} y={y + 26} fontSize={12} fontWeight={700} fill={stepColor} textAnchor="middle" letterSpacing="0.06em">
+        {steps}
+      </text>
+      <text x={mid} y={y + 52} fontSize={16} fontWeight={700} fill={INK} textAnchor="middle">
+        {title}
+      </text>
+      <text x={mid} y={y + 74} fontSize={12.5} fill={MUTED} textAnchor="middle">
+        {sub}
+      </text>
+    </g>
+  )
+}
+
+function Arrow({
+  from, span = 1, to, y, label, tone = MUTED, marker,
+}: { from: number; span?: number; to: number; y: number; label?: string; tone?: string; marker: string }) {
+  const startX = x(from) + span * COL + (span - 1) * GAP
+  return (
+    <g>
+      <path d={`M${startX},${y} H${x(to) - 9}`} fill="none" stroke={tone} strokeWidth={2} markerEnd={`url(#${marker})`} />
       {label && (
-        <text x={(x(from) + COL + x(to)) / 2} y={y - 8} fontSize={11.5} fill={tone} textAnchor="middle">
+        <text x={(startX + x(to)) / 2} y={y - 9} fontSize={11.5} fontWeight={700} fill={tone} textAnchor="middle">
           {label}
         </text>
       )}
@@ -93,203 +97,153 @@ function Arrow({
   )
 }
 
-function Pain({ col, y, title, body }: { col: number; y: number; title: string; body: string }) {
+/** 상자 아래 한 줄짜리 꼬리표 — 페인포인트(붉은색) / 좋아진 점(초록) */
+function Tag({ col, span = 1, y, text, tone }: { col: number; span?: number; y: number; text: string; tone: string }) {
+  const w = span * COL + (span - 1) * GAP
   return (
-    <g>
-      <rect
-        x={x(col)} y={y} width={COL} height={50} rx={8}
-        fill={ERROR_SOFT} stroke={ERROR} strokeWidth={1.4} strokeDasharray="5 3"
-      />
-      <text x={cx(col)} y={y + 20} fontSize={12.5} fontWeight={700} fill={ERROR} textAnchor="middle">
-        {title}
-      </text>
-      <text x={cx(col)} y={y + 38} fontSize={11.5} fill={INK} textAnchor="middle">
-        {body}
-      </text>
-    </g>
+    <text x={x(col) + w / 2} y={y} fontSize={12.5} fontWeight={700} fill={tone} textAnchor="middle">
+      {text}
+    </text>
   )
 }
 
 /* ────────────────────────── AS-IS ────────────────────────── */
 
-const AS_IS_H = 372
+const AS_IS_H = 226
 
 function AsIs() {
-  const laneA = 62      // HR 레인
-  const laneB = 182     // 면접 조직 레인
-  const boxA = laneA + 30
-  const boxB = laneB + 30
-  const midA = boxA + 33
+  const boxY = 74
+  const mid = boxY + BOX_H / 2
 
   return (
     <svg viewBox={`0 0 ${W} ${AS_IS_H}`} width="100%" role="img" aria-labelledby="asis-t asis-d" className="block">
-      <title id="asis-t">현행 면접일정 수립 프로세스</title>
+      <title id="asis-t">현행 프로세스</title>
       <desc id="asis-d">
-        HR 이 엑셀로 명단을 정리해 각 조직에 메일로 보내고, 조직이 회신한 것을 다시 엑셀로 취합해
-        수기로 일정을 배정합니다. 지연·취합 혼선·오류·재작업이 발생합니다.
+        명단이 HR 과 각 조직 사이를 엑셀과 메일로 오갑니다. 넘길 때마다 대기와 누락이 생기고,
+        마지막 배정은 사람이 수기로 판단합니다. 변동이 생기면 취합 단계로 되돌아갑니다.
       </desc>
-
       <Markers ns="as" />
 
-      <text x={M} y={20} fontSize={16} fontWeight={700} fill={INK}>
+      <text x={M} y={22} fontSize={17} fontWeight={700} fill={INK}>
         현행 (AS-IS)
       </text>
-      <text x={M + 92} y={20} fontSize={12.5} fill={MUTED}>
-        전 과정 수작업 · Excel + Email · 1회 16~48시간
+      <text x={M + 100} y={22} fontSize={13} fill={MUTED}>
+        명단이 손에서 손으로 오갑니다 · 1회 16~48시간
       </text>
 
-      {/* 되돌아감 — 변동이 생기면 ④ 로 회귀 */}
+      {/* 되돌아가는 거리가 곧 재작업의 크기다 — TO-BE 의 짧은 화살표와 대비된다 */}
       <path
-        d={`M${cx(5)},${laneA - 12} V38 H${cx(3)} V${boxA - 6}`}
-        fill="none" stroke={MUTED} strokeWidth={1.6} strokeDasharray="5 4" markerEnd="url(#as-m)"
+        d={`M${cx(3)},${boxY - 10} V46 H${cx(0)} V${boxY - 6}`}
+        fill="none" stroke={ERROR} strokeWidth={1.8} strokeDasharray="5 4" markerEnd="url(#as-e)"
       />
-      <text x={(cx(3) + cx(5)) / 2} y={32} fontSize={11.5} fill={MUTED} textAnchor="middle">
-        지원자 추가·취소 / 조직 변경이 생기면 되돌아갑니다
+      <text x={(cx(0) + cx(3)) / 2} y={40} fontSize={12} fontWeight={700} fill={ERROR} textAnchor="middle">
+        지원자 추가·취소가 생기면 — 처음부터 다시
       </text>
 
-      {/* 레인 */}
-      <rect x={M - 4} y={laneA} width={W - 2 * M + 8} height={112} rx={10} fill="#ffffff" stroke={LINE} />
-      <text x={M + 6} y={laneA + 18} fontSize={11.5} fontWeight={700} fill={MUTED}>
-        HR 인사 · 채용팀 (간사 1~2명)
+      <Stage col={0} y={boxY} steps="① ②" title="명단을 만들어 돌린다" sub="HR 이 엑셀로 정리해 각 조직에 배포" />
+      <Stage col={1} y={boxY} steps="③" title="회신을 기다린다" sub="각 조직이 면접 담당자를 골라 회신" />
+      <Stage col={2} y={boxY} steps="④ ⑤" title="사람이 수기로 배정한다" sub="회신을 취합해 조·요일·시간대를 판단" />
+      <Stage col={3} y={boxY} steps="결과" title="면접 일정표" sub="요일 × 시간대 × 조" />
+
+      <Arrow from={0} to={1} y={mid} label="Excel · Email" marker="as-m" />
+      <Arrow from={1} to={2} y={mid} label="Excel 회신" marker="as-m" />
+      <Arrow from={2} to={3} y={mid} label="수기 판단" marker="as-m" />
+
+      <Tag col={1} y={190} text="지연 — 회신 대기" tone={ERROR} />
+      <Tag col={2} y={190} text="취합 혼선 · 오류 · 재작업" tone={ERROR} />
+      <text x={cx(0)} y={190} fontSize={12.5} fill={MUTED} textAnchor="middle">
+        전 과정 수작업 · 담당자 경험에 의존
       </text>
 
-      <rect x={M - 4} y={laneB} width={W - 2 * M + 8} height={112} rx={10} fill="#ffffff" stroke={LINE} />
-      <text x={M + 6} y={laneB + 18} fontSize={11.5} fontWeight={700} fill={MUTED}>
-        면접 조직 · 면접위원 담당자
+      <line x1={M} y1={206} x2={W - M} y2={206} stroke={LINE} />
+      <text x={M} y={222} fontSize={12} fill={MUTED}>
+        넘길 때마다 파일이 새로 만들어집니다 — 누락과 버전 혼선이 여기서 납니다.
       </text>
-
-      {/* HR 레인 */}
-      <Box col={0} y={boxA} title="① 지원자 엑셀 정리" sub="명단 정리·가공" note="467명 · 54컬럼" />
-      <Box col={1} y={boxA} title="② 각 조직에 전달" sub="정리된 명단 배포" />
-      <Box col={3} y={boxA} title="④ 희망자 취합" sub="회신 엑셀 병합" note="8개 팀 · 109건" />
-      <Box col={4} y={boxA} title="⑤ 면접 일정 분배" sub="조·요일·시간대 수기" note="전 과정 사람 판단" />
-      <Box col={5} y={boxA} title="면접 일정표 확정" sub="요일 × 시간대 × 조" fill={SURFACE} stroke={LINE} />
-
-      {/* 면접 조직 레인 */}
-      <Box col={2} y={boxB} title="③ 면접 담당자 선별" sub="팀별 면접 희망자 회신" />
-
-      {/* 흐름 */}
-      <Arrow from={0} to={1} y={midA} label="Excel" marker="as-m" />
-      <Arrow from={3} to={4} y={midA} label="Excel" marker="as-m" />
-      <Arrow from={4} to={5} y={midA} label="수기 판단" marker="as-m" />
-
-      {/* ② → ③ 로 내려갔다가 ③ → ④ 로 올라온다 */}
-      <path
-        d={`M${x(1) + COL},${midA} H${cx(2)} V${boxB - 8}`}
-        fill="none" stroke={MUTED} strokeWidth={2} markerEnd="url(#as-m)"
-      />
-      <text x={cx(2) + 8} y={boxB - 22} fontSize={11.5} fill={MUTED}>
-        Email · 메신저
-      </text>
-      <path
-        d={`M${x(2) + COL},${boxB + 33} H${cx(3)} V${boxA + 72}`}
-        fill="none" stroke={MUTED} strokeWidth={2} markerEnd="url(#as-m)"
-      />
-      <text x={cx(3) - 8} y={boxB + 20} fontSize={11.5} fill={MUTED} textAnchor="end">
-        Email 회신
-      </text>
-
-      {/* 페인포인트 — 요구서 4쪽 */}
-      <Pain col={2} y={306} title="지연" body="조직 회신 대기" />
-      <Pain col={3} y={306} title="취합 혼선 · 속인화" body="누락 · 버전 혼선" />
-      <Pain col={4} y={306} title="오류" body="중복 · 충돌 · 편중" />
-      <Pain col={5} y={306} title="재작업" body="대부분 다시 편성" />
     </svg>
   )
 }
 
 /* ────────────────────────── TO-BE ────────────────────────── */
 
-const TO_BE_H = 232
+const TO_BE_H = 226
 
 function ToBe() {
-  const lane = 62
-  const boxY = lane + 30
-  const mid = boxY + 33
+  const boxY = 74
+  const mid = boxY + BOX_H / 2
 
   return (
     <svg viewBox={`0 0 ${W} ${TO_BE_H}`} width="100%" role="img" aria-labelledby="tobe-t tobe-d" className="block">
       <title id="tobe-t">이 도구를 쓸 때의 프로세스</title>
       <desc id="tobe-d">
-        팀이 포털에서 직접 신청하면 ①~④ 가 사라지고, ⑤ 는 브라우저가 자동으로 편성해
-        역할별 화면으로 바로 전달됩니다. 엑셀과 메일 왕복이 없습니다.
+        팀이 포털에서 직접 신청하면 앞의 네 단계가 사라집니다. 편성은 브라우저가 자동으로 하고
+        결과는 역할별 화면으로 바로 전달됩니다. 오갈 파일이 없습니다.
       </desc>
-
       <Markers ns="tb" />
 
-      <text x={M} y={20} fontSize={16} fontWeight={700} fill={CRIMSON}>
+      <text x={M} y={22} fontSize={17} fontWeight={700} fill={CRIMSON}>
         이 도구 (TO-BE)
       </text>
-      <text x={M + 118} y={20} fontSize={12.5} fill={MUTED}>
-        브라우저에서 · 설치 없음 · 조건을 바꾸면 즉시 다시 편성
+      <text x={M + 128} y={22} fontSize={13} fill={MUTED}>
+        오갈 파일이 없습니다 · 한 화면 안에서 끝납니다
       </text>
 
-      {/* 변경 대응 — 되돌아가지 않고 그 자리에서 다시 돈다 */}
+      {/* 되돌아가는 거리가 한 칸뿐이다 — AS-IS 의 긴 화살표와 대비된다 */}
       <path
-        d={`M${cx(5)},${lane - 12} V38 H${cx(4)} V${boxY - 6}`}
-        fill="none" stroke={SUCCESS} strokeWidth={1.6} strokeDasharray="5 4" markerEnd="url(#tb-s)"
+        d={`M${cx(3)},${boxY - 10} V46 H${cx(2)} V${boxY - 6}`}
+        fill="none" stroke={SUCCESS} strokeWidth={1.8} strokeDasharray="5 4" markerEnd="url(#tb-s)"
       />
-      <text x={(cx(4) + cx(5)) / 2} y={32} fontSize={11.5} fill={SUCCESS} textAnchor="middle">
-        변동이 생겨도 앞으로 되돌아가지 않습니다
+      <text x={(cx(2) + cx(3)) / 2} y={40} fontSize={12} fontWeight={700} fill={SUCCESS} textAnchor="middle">
+        변동이 생기면 — 여기만 다시
       </text>
 
-      <rect x={M - 4} y={lane} width={W - 2 * M + 8} height={112} rx={10} fill="#ffffff" stroke={LINE} />
-      <text x={M + 6} y={lane + 18} fontSize={11.5} fontWeight={700} fill={MUTED}>
-        같은 앱 안에서 · 지원자 정보는 담당자 PC 를 벗어나지 않습니다
-      </text>
-
-      {/* ①②③④ 가 있던 자리에 포털 한 칸이 들어온다 */}
-      <Box
-        col={0} span={4} y={boxY}
-        title="B. 면접 신청 포털 — 팀이 직접 신청"
-        sub="지원자 검색 · 면접관 지정 · 취합까지 한 화면"
-        note="① ② ③ ④ 가 사라집니다"
-        fill={CRIMSON_SOFT} stroke={CRIMSON} strokeWidth={2}
+      {/* 앞의 두 칸이 한 칸으로 합쳐진다 */}
+      <Stage
+        col={0} span={2} y={boxY}
+        steps="① ② ③ ④ 가 사라집니다"
+        title="팀이 직접 신청한다"
+        sub="지원자 검색 · 면접관 지정 · 취합까지 한 화면에서"
+        fill={CRIMSON_SOFT} stroke={CRIMSON} strokeWidth={2} stepColor={CRIMSON}
       />
-      <Box
-        col={4} y={boxY}
-        title="A. 자동 편성"
-        sub="제약 ①② 위반 0건"
-        note="⑤ 를 초 단위로"
-        fill={CRIMSON_SOFT} stroke={CRIMSON} strokeWidth={2}
+      <Stage
+        col={2} y={boxY}
+        steps="⑤"
+        title="자동으로 편성된다"
+        sub="제약 ①② 위반 0건 · 초 단위"
+        fill={CRIMSON_SOFT} stroke={CRIMSON} strokeWidth={2} stepColor={CRIMSON}
       />
-      <Box
-        col={5} y={boxY}
-        title="역할별 자동 전달"
+      <Stage
+        col={3} y={boxY}
+        steps="결과"
+        title="역할별로 전달된다"
         sub="지원자 · 면접팀 · 면접관"
-        fill={SUCCESS_SOFT} stroke={SUCCESS} strokeWidth={2}
+        fill={SUCCESS_SOFT} stroke={SUCCESS} strokeWidth={2} stepColor={SUCCESS}
       />
 
-      <Arrow from={3} to={4} y={mid} tone={CRIMSON} marker="tb-c" />
-      <Arrow from={4} to={5} y={mid} tone={SUCCESS} marker="tb-s" />
+      <Arrow from={0} span={2} to={2} y={mid} marker="tb-c" tone={CRIMSON} />
+      <Arrow from={2} to={3} y={mid} marker="tb-s" tone={SUCCESS} />
 
-      {/* 사라진 것 */}
-      <g>
-        <rect x={M - 4} y={196} width={W - 2 * M + 8} height={30} rx={8} fill={SUCCESS_SOFT} stroke={SUCCESS} strokeWidth={1.4} />
-        <text x={M + 14} y={216} fontSize={12.5} fill={INK}>
-          <tspan fontWeight={700} fill={SUCCESS}>사라진 것</tspan>
-          <tspan dx="8">엑셀 왕복 · 메일 회신 대기 · 수기 판단 · 전체 재편성</tspan>
-          <tspan dx="26" fontWeight={700} fill={SUCCESS}>남는 것</tspan>
-          <tspan dx="8">담당자가 조건을 정하고 결과를 확인하는 일</tspan>
-        </text>
-      </g>
+      <Tag col={0} span={2} y={190} text="회신을 기다릴 일이 없습니다" tone={SUCCESS} />
+      <Tag col={2} y={190} text="사람이 판단하지 않습니다" tone={SUCCESS} />
+      <Tag col={3} y={190} text="다시 가공하지 않습니다" tone={SUCCESS} />
+
+      <line x1={M} y1={206} x2={W - M} y2={206} stroke={LINE} />
+      <text x={M} y={222} fontSize={12} fill={MUTED}>
+        같은 앱 안에서 끝납니다 — 지원자 정보가 담당자 PC 를 벗어나지 않습니다.
+      </text>
     </svg>
   )
 }
-
-/* ────────────────────────── 묶음 ────────────────────────── */
 
 export function ProcessMap() {
   return (
     <div className="space-y-3">
       <div className="portal-panel overflow-x-auto px-4 py-4">
-        <div className="min-w-[860px]">
+        <div className="min-w-[820px]">
           <AsIs />
         </div>
       </div>
-
       <div className="portal-panel overflow-x-auto border-crimson px-4 py-4">
-        <div className="min-w-[860px]">
+        <div className="min-w-[820px]">
           <ToBe />
         </div>
       </div>
