@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="지원자 검색부터 팀별 면접 신청, HR 취합까지 한 화면에서 확인하는 독립 데모"
+    />
+    <title>지원자 면접 신청 포털</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="styles.css?v=2" />
+    <script src="core.js?v=2" defer></script>
+    <script src="storage.js?v=2" defer></script>
+    <script src="app.js?v=4" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="app-header">
+        <a class="brand-mark" href="./" aria-label="지원자 면접 신청 포털 홈">
+          <!-- 브랜드 자산은 저장소에 넣지 않는다 — 배포 시 brand/ 에 넣으면 뜬다 -->
+          <img src="../brand/lg-ci-lockup.jpg" alt="LG" onerror="this.style.visibility='hidden'" />
+        </a>
+        <div class="product-title">
+          <strong>지원자 면접 신청 포털</strong>
+          <span>Candidate Selection Demo</span>
+        </div>
+        <div class="role-tabs" role="tablist" aria-label="사용자 화면 전환">
+          <button
+            class="role-tab"
+            type="button"
+            role="tab"
+            data-role="team"
+            aria-controls="app"
+          >
+            팀 화면
+          </button>
+          <button
+            class="role-tab"
+            type="button"
+            role="tab"
+            data-role="hr"
+            aria-controls="app"
+          >
+            HR 화면
+          </button>
+        </div>
+        <div class="header-context" id="team-context">
+          <label class="sr-only" for="team-select">현재 팀</label>
+          <select id="team-select" class="select"></select>
+        </div>
+      </header>
+
+      <main class="app-body" id="app" tabindex="-1">
+        <div class="loading-state" role="status">지원자 데이터를 불러오는 중입니다.</div>
+      </main>
+    </div>
+
+    <dialog class="drawer" id="candidate-dialog" aria-labelledby="dialog-title">
+      <form class="drawer-shell" id="request-form">
+        <div class="drawer-head">
+          <h2 id="dialog-title" tabindex="-1">지원자 상세 및 면접 신청</h2>
+          <button
+            class="drawer-close"
+            id="dialog-close"
+            type="button"
+            aria-label="상세 닫기"
+          >
+            ×
+          </button>
+        </div>
+        <div class="drawer-body">
+          <div id="candidate-detail"></div>
+          <div class="request-box">
+            <div>
+              <strong id="request-team-name"></strong>
+              <div class="field-help">선택한 팀의 신청만 저장·수정됩니다.</div>
+            </div>
+            <div class="field">
+              <label for="interviewers">면접관</label>
+              <input
+                class="input"
+                id="interviewers"
+                name="interviewers"
+                autocomplete="off"
+                placeholder="예: 김면접, 이면접"
+              />
+              <div class="field-help">여러 명이면 쉼표로 구분해 주세요.</div>
+              <div class="field-error" id="interviewer-error" hidden></div>
+            </div>
+          </div>
+        </div>
+        <div class="drawer-foot">
+          <button
+            class="button button-danger"
+            id="request-cancel"
+            type="button"
+            hidden
+          >
+            신청 취소
+          </button>
+          <button class="button button-secondary" id="dialog-dismiss" type="button">
+            닫기
+          </button>
+          <button class="button button-primary" id="request-save" type="submit">
+            면접 신청 저장
+          </button>
+        </div>
+      </form>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" hidden></div>
+  </body>
+</html>

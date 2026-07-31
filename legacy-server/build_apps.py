@@ -165,4 +165,6 @@ if __name__ == '__main__':
         print('  경고', w)
     for f in m['failed_files']:
         print('  실패', f)
-    json.dump(res, open('applicants.json', 'w'), ensure_ascii=False)
+    # encoding 을 명시하지 않으면 Windows 가 cp949 로 쓴다 — Node 가 UTF-8 로 읽어 한글이 깨진다
+    with open('applicants.json', 'w', encoding='utf-8') as f:
+        json.dump(res, f, ensure_ascii=False)

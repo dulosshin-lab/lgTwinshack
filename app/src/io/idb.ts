@@ -1,0 +1,76 @@
+/* IndexedDB 얇은 감싸개. 다른 io 모듈이 공유한다.
+   외부 라이브러리를 쓰지 않는다 — 이 프로젝트는 의존성을 늘리지 않는 쪽을 택해 왔다. */
+
+const DB_NAME = 'interview-scheduler'
+const DB_VERSION = 1
+
+/** 저장소 정의 — 서버 시절 sqlite 테이블과 1:1 로 대응한다 */
+export const STORES = {
+  /** data/ 폴더를 대신한다. 엑셀 원본 바이트를 들고 있어 새로고침해도 남는다 */
+  files: { keyPath: 'name' },
+  /** store.py 의 memo 테이블 — 키는 (지원자, 심사위원) */
+  memo: { keyPath: 'key' },
+  /** store.py 의 questions 테이블 */
+  questions: { keyPath: 'applicant_id' },
+  /** store.py 의 move_log 테이블 */
+  move_log: { keyPath: 'id', autoIncrement: true },
+  /** store.py 의 version 테이블 */
+  version: { keyPath: 'id', autoIncrement: true },
+  /** ④ 신청 포털의 면접 신청 (public/portal/storage.js 가 여기에 쓴다) */
+  requests: { keyPath: 'key' },
+  /** 팀이 보내온 제출 파일(.json) 원본 — PC 가 다를 때의 취합 경로 */
+  submissions: { keyPath: 'name' },
+} as const
+
+export type StoreName = keyof typeof STORES
+
+let cached: Promise<IDBDatabase> | null = null
+
+function open(): Promise<IDBDatabase> {
+  if (cached) return cached
+  cached = new Promise<IDBDatabase>((resolve, reject) => {
+    const req = indexedDB.open(DB_NAME, DB_VERSION)
+    req.onerror = () => reject(req.error ?? new Error('IndexedDB 를 열지 못했습니다'))
+    req.onupgradeneeded = () => {
+      const db = req.result
+      for (const [name, opts] of Object.entries(STORES))
+        if (!db.objectStoreNames.contains(name)) db.createObjectStore(name, opts)
+    }
+    req.onsuccess = () => resolve(req.result)
+  })
+  /* 실패한 약속을 캐시에 남기면 이후 호출이 전부 같은 오류를 돌려준다 —
+     브라우저가 사생활 보호 모드에서 일시적으로 막는 경우가 있어 다시 시도할 수 있게 비운다. */
+  cached.catch(() => { cached = null })
+  return cached
+}
+
+function run<T>(store: StoreName, mode: IDBTransactionMode, op: (s: IDBObjectStore) => IDBRequest<T>): Promise<T> {
+  return open().then(db => new Promise<T>((resolve, reject) => {
+    const tx = db.transaction(store, mode)
+    const req = op(tx.objectStore(store))
+    req.onsuccess = () => resolve(req.result)
+    req.onerror = () => reject(req.error)
+    tx.onerror = () => reject(tx.error)
+    tx.onabort = () => reject(tx.error ?? new Error('저장이 중단되었습니다'))
+  }))
+}
+
+export const getAll = <T>(store: StoreName) => run<T[]>(store, 'readonly', s => s.getAll() as IDBRequest<T[]>)
+export const get = <T>(store: StoreName, key: IDBValidKey) =>
+  run<T | undefined>(store, 'readonly', s => s.get(key) as IDBRequest<T | undefined>)
+export const put = <T>(store: StoreName, value: T) =>
+  run<IDBValidKey>(store, 'readwrite', s => s.put(value as unknown as Record<string, unknown>))
+export const del = (store: StoreName, key: IDBValidKey) =>
+  run<undefined>(store, 'readwrite', s => s.delete(key) as IDBRequest<undefined>)
+export const clear = (store: StoreName) =>
+  run<undefined>(store, 'readwrite', s => s.clear() as IDBRequest<undefined>)
+
+/** 브라우저가 IndexedDB 를 쓸 수 있는가 — file:// 로 열면 막히는 브라우저가 있다 */
+export async function available(): Promise<boolean> {
+  try {
+    await open()
+    return true
+  } catch {
+    return false
+  }
+}

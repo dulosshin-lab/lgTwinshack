@@ -1,17 +1,24 @@
 node_modules/
-web/dist/assets/*.map
 *.tsbuildinfo
 .DS_Store
 __pycache__/
 
-# 자격증명 — 절대 커밋하지 않는다. store.py 가 환경변수 → 이 파일 순으로 읽는다
-server/secrets_local.py
+# 빌드 산출물 — npm run build 로 언제든 다시 만든다
+app/dist/
+
+# 끝단 검증 스크린샷 (e2e 실행 때마다 새로 찍힌다)
+tests/screenshots/
+
+# 자격증명 — 절대 커밋하지 않는다.
+#  · legacy-server 는 환경변수 → 이 파일 순으로 읽었다
+#  · 새 앱은 app/public/config.js 를 쓴다. 배포 파일이라 커밋하되 키는 비워 둔다
+legacy-server/secrets_local.py
 
 # 파서 산출물 — data/ 의 엑셀에서 매번 다시 만든다
-server/applicants.json
+legacy-server/applicants.json
 
-# 심사위원 메모·질문지·편성 버전·이동 로그. 데모 기록을 남기려면 이 줄을 빼고 커밋한다
-server/memo.db
+# 심사위원 메모·질문지·편성 버전·이동 로그 (레거시 sqlite)
+legacy-server/memo.db
 
 # 툴링 상태 (프로젝트 파일 아님)
 .superpowers/
