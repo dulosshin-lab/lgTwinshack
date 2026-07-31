@@ -13,6 +13,7 @@
     <script src="core.js?v=2" defer></script>
     <script src="storage.js?v=2" defer></script>
     <script src="app.js?v=4" defer></script>
+    <script src="tour.js?v=1" defer></script>
   </head>
   <body>
     <div class="app-shell">
@@ -56,6 +57,9 @@
             HR 화면
           </button>
         </div>
+        <button class="tour-open" type="button" data-tour-open aria-label="이 화면 안내 다시 보기">
+          <span aria-hidden="true">?</span> 안내
+        </button>
         <div class="header-context" id="team-context">
           <label class="sr-only" for="team-select">현재 팀</label>
           <select id="team-select" class="select"></select>

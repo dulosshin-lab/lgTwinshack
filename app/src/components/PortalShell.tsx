@@ -9,6 +9,8 @@ interface PortalShellProps {
   readonly description: string
   readonly context?: ReactNode
   readonly actions?: ReactNode
+  /** 「안내」 버튼 — 이동줄 바로 옆에 둔다. 한 번 닫아도 다시 볼 수 있어야 한다 */
+  readonly help?: ReactNode
   readonly onNavigate: (route: RouteKey) => void
   readonly children: ReactNode
 }
@@ -115,6 +117,7 @@ export function PortalShell({
   description,
   context,
   actions,
+  help,
   onNavigate,
   children,
 }: PortalShellProps) {
@@ -167,6 +170,7 @@ export function PortalShell({
             </div>
           </nav>
 
+          {help}
           {context && <div className="ml-auto min-w-0 text-[12px] text-muted">{context}</div>}
         </div>
       </header>

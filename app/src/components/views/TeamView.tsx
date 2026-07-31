@@ -25,7 +25,7 @@ export function TeamView({ state, result, links, masked }: TeamViewProps) {
 
   return (
     <div className="space-y-5">
-      <section className="portal-panel p-4">
+      <section data-tour="team-pick" className="portal-panel p-4">
         <div className="mb-3 flex items-center gap-2">
           <UsersRound aria-hidden="true" size={18} className="text-crimson" />
           <h2 className="text-[15px] font-bold">데모 팀 선택</h2>
@@ -47,7 +47,7 @@ export function TeamView({ state, result, links, masked }: TeamViewProps) {
         </div>
       </section>
 
-      <section className="grid grid-cols-2 gap-3 lg:grid-cols-4" aria-label={`${team} 면접 요약`}>
+      <section data-tour="team-summary" className="grid grid-cols-2 gap-3 lg:grid-cols-4" aria-label={`${team} 면접 요약`}>
         <div className="portal-metric">
           <div className="text-[12px] font-semibold text-muted">전체 면접</div>
           <div className="portal-metric-value">{meetings.length}</div>
@@ -77,7 +77,7 @@ export function TeamView({ state, result, links, masked }: TeamViewProps) {
         </span>
       </section>
 
-      <section className="portal-panel overflow-hidden">
+      <section data-tour="team-block" className="portal-panel overflow-hidden">
         <div className="border-b border-line px-4 py-3">
           <h2 className="text-[16px] font-bold">입장 블록</h2>
           <p className="portal-copy mt-0.5 text-[11px] text-muted">한 블록 동안 같은 면접방에 계속 머물 수 있습니다.</p>
@@ -107,7 +107,7 @@ export function TeamView({ state, result, links, masked }: TeamViewProps) {
         </div>
       </section>
 
-      <section>
+      <section data-tour="team-grid">
         <div className="mb-3">
           <h2 className="portal-section-title">{team} 전체 시간표</h2>
           <p className="portal-copy mt-1 text-[12px] text-muted">선택 팀이 참여하지 않는 일정은 흐리게 표시됩니다.</p>

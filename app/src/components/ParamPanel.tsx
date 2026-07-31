@@ -34,14 +34,15 @@ function Section({
   hint,
   className,
   children,
+  ...rest
 }: {
   title: string
   hint?: string
   className?: string
   children: React.ReactNode
-}) {
+} & React.HTMLAttributes<HTMLElement>) {
   return (
-    <section className={cn('rounded-lg border border-line bg-white p-4', className)}>
+    <section {...rest} className={cn('rounded-lg border border-line bg-white p-4', className)}>
       <div className="mb-1 flex items-center text-[13px] font-bold text-ink">
         {title}
         {hint && <HelpTip id={`section-${title}`} label={title}>{hint}</HelpTip>}
@@ -105,6 +106,7 @@ export function ParamPanel({ cfg, set, min, rooms, links, onLink, onReset }: Pro
       </Section>
 
       <Section
+        data-tour="size"
         title="표 크기"
         hint="하루에 몇 세션 × 몇 조로 운영하는가. 누르면 그 자리에서 다시 편성됩니다."
       >

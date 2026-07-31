@@ -19,6 +19,7 @@ import { ManualBar } from '@/components/ManualBar'
 import { ChangeBar } from '@/components/ChangeBar'
 import { NotifyPanel } from '@/components/NotifyPanel'
 import { BackupBar } from '@/components/BackupBar'
+import { Tour, TourButton, useTour } from '@/components/Tour'
 import { nameOf } from '@/lib/mask'
 import { exportBlocks, exportSchedule } from '@/lib/csv'
 import { getLinks, setLink } from '@/lib/webex'
@@ -105,6 +106,7 @@ export default function App() {
     const by = new Map(state.result?.placed.map(p => [p.app.id, p]) ?? [])
     return m.movedIds.map(id => nameOf(by.get(id)?.app.name, masked))
   }, [m.movedIds, state.result, masked])
+  const tour = useTour(route)
   const set = (patch: Partial<Cfg>) => setCfg(c => ({ ...c, ...patch }))
   const onLink = (room: number, url: string) => setLinks(setLink(room, url))
 
@@ -121,8 +123,20 @@ export default function App() {
         description="하나의 편성 결과를 네 역할의 실제 업무 흐름에 맞춰 분리했습니다."
         context="Demo mode"
         onNavigate={navigate}
+        help={<TourButton ctl={tour} />}
       >
-        <HomeView onNavigate={navigate} status={status} />
+        <HomeView
+          onNavigate={navigate}
+          status={status}
+          measured={{
+            ms: state.result ? state.ms : null,
+            applicants: state.result?.placed.length ?? null,
+            days: state.result?.totalDays ?? null,
+            hard: state.validation ? state.validation.r1.length + state.validation.r2.length : null,
+            rooms: state.result?.cfg.rooms ?? null,
+          }}
+        />
+        <Tour ctl={tour} />
       </PortalShell>
     )
   }
@@ -148,7 +162,7 @@ export default function App() {
 
   const adminActions =
     route === 'admin' ? (
-      <>
+      <span data-tour="export" className="flex flex-wrap items-center gap-2">
         <label className="flex min-h-10 cursor-pointer items-center gap-2 rounded-md border border-line bg-white px-3 text-[12px] font-semibold">
           <Switch checked={masked} onCheckedChange={setMasked} />
           개인정보 마스킹
@@ -171,7 +185,7 @@ export default function App() {
         >
           블록 CSV
         </Button>
-      </>
+      </span>
     ) : undefined
 
   return (
@@ -190,7 +204,9 @@ export default function App() {
       }
       actions={adminActions}
       onNavigate={navigate}
+      help={<TourButton ctl={tour} />}
     >
+      <Tour ctl={tour} />
       {loadError && (
         <div className="portal-panel mb-4 border-error bg-error-soft px-4 py-3 text-[13px]">
           <span className="font-semibold text-error">데이터를 읽지 못했습니다</span>

@@ -6,7 +6,10 @@
      저장소 목록은 app/src/io/idb.ts 의 STORES 와 맞춰 둔다. 어느 쪽이 먼저 열려도
      같은 스키마가 만들어져야 한다 (한쪽만 만들면 다른 쪽이 없는 저장소를 찾게 된다). */
   const databaseName = "interview-scheduler";
-  const databaseVersion = 1;
+  /* ⚠️ app/src/io/idb.ts 의 DB_VERSION 과 **반드시 같아야 한다.**
+     여기가 낮으면 편성 앱이 먼저 열린 브라우저에서 이 포털이 VersionError 로 통째로 죽는다
+     (실제로 그랬다 — 앱을 v2 로 올리고 여기를 1로 두었더니 "데모를 시작하지 못했습니다"). */
+  const databaseVersion = 2;
   const storeName = "requests";
   const stores = {
     files: { keyPath: "name" },
@@ -16,11 +19,14 @@
     version: { keyPath: "id", autoIncrement: true },
     requests: { keyPath: "key" },
     submissions: { keyPath: "name" },
+    change: { keyPath: "key" },
   };
 
-  function openDatabase() {
+  function openAt(version) {
     return new Promise((resolve, reject) => {
-      const request = indexedDB.open(databaseName, databaseVersion);
+      const request = version === undefined
+        ? indexedDB.open(databaseName)          // 이미 있는 버전 그대로 연다
+        : indexedDB.open(databaseName, version);
       request.onerror = () => reject(request.error);
       request.onupgradeneeded = () => {
         const db = request.result;
@@ -29,6 +35,17 @@
       };
       request.onsuccess = () => resolve(request.result);
     });
+  }
+
+  /* 버전이 어긋나도 포털이 죽지는 않게 한다 — 앱이 우리보다 앞서 있으면 저장소는 이미 다 있다.
+     숫자를 맞추는 것이 원칙이고, 이건 그 원칙이 깨졌을 때의 그물이다. */
+  async function openDatabase() {
+    try {
+      return await openAt(databaseVersion);
+    } catch (error) {
+      if (error && error.name === "VersionError") return openAt(undefined);
+      throw error;
+    }
   }
 
   async function useStore(mode, operation) {

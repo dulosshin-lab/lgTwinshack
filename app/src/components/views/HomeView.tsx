@@ -7,10 +7,19 @@ import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import type { RouteKey } from '@/lib/route'
 import { ProcessMap } from '@/components/views/ProcessMap'
+import { ImpactBoard } from '@/components/views/ImpactBoard'
 
 interface HomeViewProps {
   readonly onNavigate: (route: RouteKey) => void
   readonly status: string
+  /** 지금 데이터로 실제 잰 값 — 없으면 그 자리를 비운다 */
+  readonly measured: {
+    readonly ms: number | null
+    readonly applicants: number | null
+    readonly days: number | null
+    readonly hard: number | null
+    readonly rooms: number | null
+  }
 }
 
 /* 카드에 담는 것 — 화면 소개 + '자세히 보기' 로 펼쳐지는 기능 목록.
@@ -42,6 +51,7 @@ const SCREENS: readonly Screen[] = [
       '같은 브라우저면 편성 화면이 신청을 바로 읽습니다 (파일 전달 불필요)',
       '팀별 PC가 다르면 .json 으로 내려받아 HR 간사 화면에 끌어다 놓으면 병합',
       '헤더의 「← 편성 화면으로」 로 다음 단계에 바로 이어집니다',
+      '처음 들어오면 이 화면이 무엇인지 알려주고, 「둘러보기」 로 UI 를 순서대로 짚어 줍니다',
     ],
   },
   {
@@ -72,6 +82,7 @@ const SCREENS: readonly Screen[] = [
       '일정 CSV · 블록 CSV 내보내기 (엑셀에서 한글 안 깨짐)',
       '개인정보 마스킹 토글',
       '전체 백업 내보내기 / 가져오기',
+      '처음 들어오면 진입 안내가 뜨고, 「둘러보기」 가 9단계로 화면을 순서대로 짚어 줍니다',
     ],
   },
   {
@@ -87,6 +98,7 @@ const SCREENS: readonly Screen[] = [
       'Webex 입장 링크',
       '면접 전 확인 사항 (카메라·마이크 점검, 10분 전 입장)',
       '모바일 우선 레이아웃',
+      '진입 안내와 3단계 둘러보기',
     ],
   },
   {
@@ -101,6 +113,7 @@ const SCREENS: readonly Screen[] = [
       '연속 입장 블록 — 한 블록 동안 같은 면접방에 머물러 Webex 입·퇴장을 한 번만',
       '팀이 참여하지 않는 일정은 흐리게 표시',
       '블록 CSV 로 면접위원에게 그대로 전달',
+      '진입 안내와 4단계 둘러보기',
     ],
   },
   {
@@ -117,6 +130,7 @@ const SCREENS: readonly Screen[] = [
       '면접관별 메모 저장 — 다른 면접관의 메모와 섞이지 않습니다',
       'Webex 입장번호·비밀번호·링크 상태',
       '개인정보 마스킹',
+      '진입 안내와 3단계 둘러보기',
     ],
   },
 ]
@@ -186,7 +200,7 @@ const TRACKS = [
   },
 ] as const
 
-export function HomeView({ onNavigate, status }: HomeViewProps) {
+export function HomeView({ onNavigate, status, measured }: HomeViewProps) {
   const open = (screen: Screen) => {
     if (screen.route === 'portal') window.location.href = 'portal/index.html'
     else onNavigate(screen.route)
@@ -224,8 +238,10 @@ export function HomeView({ onNavigate, status }: HomeViewProps) {
         </div>
       </section>
 
+      <ImpactBoard {...measured} />
+
       {/* 업무 흐름 지도 — 현행 5단계 중 어디를 맡고, 그 구간이 어느 화면인가 */}
-      <section aria-labelledby="flow-heading">
+      <section data-tour="home-map" aria-labelledby="flow-heading">
         <div className="mb-3">
           <h2 id="flow-heading" className="portal-section-title">
             현행 5단계 중 어디를 맡습니까
@@ -268,7 +284,7 @@ export function HomeView({ onNavigate, status }: HomeViewProps) {
         </div>
       </section>
 
-      <section aria-labelledby="role-heading">
+      <section data-tour="home-cards" aria-labelledby="role-heading">
         <div className="mb-3 flex items-end justify-between gap-4">
           <div>
             <h2 id="role-heading" className="portal-section-title">

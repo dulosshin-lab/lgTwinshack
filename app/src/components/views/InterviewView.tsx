@@ -43,7 +43,7 @@ export function InterviewView({ result, links, masked }: InterviewViewProps) {
 
   return (
     <div className="space-y-4">
-      <section className="portal-panel flex flex-wrap items-end gap-4 p-4">
+      <section data-tour="iv-pick" className="portal-panel flex flex-wrap items-end gap-4 p-4">
         <div className="min-w-[220px] flex-1">
           <label htmlFor="demo-panelist" className="text-[12px] font-semibold">
             데모 면접관 선택
@@ -64,8 +64,8 @@ export function InterviewView({ result, links, masked }: InterviewViewProps) {
         </Select>
       </section>
 
-      <div className="grid min-w-0 gap-4 min-[900px]:grid-cols-[300px_minmax(0,1fr)]">
-        <aside className="portal-panel min-w-0 self-start overflow-hidden min-[900px]:sticky min-[900px]:top-4">
+      <div data-tour="iv-work" className="grid min-w-0 gap-4 min-[900px]:grid-cols-[300px_minmax(0,1fr)]">
+        <aside data-tour="iv-today" className="portal-panel min-w-0 self-start overflow-hidden min-[900px]:sticky min-[900px]:top-4">
           <div className="border-b border-line px-4 py-3">
             <h2 className="text-[16px] font-bold">오늘의 면접</h2>
             <p className="mt-0.5 text-[11px] text-muted">

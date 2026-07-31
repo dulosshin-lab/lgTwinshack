@@ -13,7 +13,7 @@ const RULES = [
 export function ConstraintCards({ validation }: { validation: Validation }) {
   const [open, setOpen] = useState<string | null>(null)
   return (
-    <section
+    <section data-tour="constraints"
       data-admin-conditions
       aria-label="편성 조건 검증"
       className="grid grid-cols-2 gap-2 xl:grid-cols-4"

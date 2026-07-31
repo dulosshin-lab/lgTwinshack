@@ -14,7 +14,7 @@ export function ManualBar({ m, movedNames }: { m: M; movedNames: string[] }) {
   const [label, setLabel] = useState('')
 
   return (
-    <div className="portal-panel overflow-hidden">
+    <div className="portal-panel overflow-hidden" data-tour="manual">
       <div className="flex flex-wrap items-center gap-2 px-4 py-3">
         <span className="text-[12px] font-bold">수동 재배치</span>
 

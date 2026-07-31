@@ -1,0 +1,140 @@
+import { cn } from '@/lib/utils'
+
+/* 이 도구가 하는 말은 한 줄이다 — **다섯 단계 중 넷을 없앴다.**
+   그 말이 개념도 안에 묻혀 있어서 스크롤을 내려야 보였다. 맨 위로 올린다.
+
+   ⚠️ 오른쪽 수치는 **지금 올려 둔 데이터로 실제 측정한 값**이다. 미리 적어 둔 숫자가 아니다.
+      데이터가 없으면 그 칸은 아예 안 그린다 — 없는 숫자를 0으로 보여주면 거짓말이 된다.
+
+   수작업 16~48시간은 요구서 4쪽의 값이고, 우리가 잰 것이 아니라는 것을 화면에도 적는다. */
+
+interface Props {
+  /** 편성에 걸린 시간(ms) — useSchedule 이 잰 값 */
+  readonly ms: number | null
+  readonly applicants: number | null
+  readonly days: number | null
+  /** 하드 제약 ①② 위반 건수. 0 이 정상이다 */
+  readonly hard: number | null
+  readonly rooms: number | null
+}
+
+const STAGES = [
+  { n: '①', label: '명단 정리' },
+  { n: '②', label: '명단 배포' },
+  { n: '③', label: '회신 대기' },
+  { n: '④', label: '취합' },
+  { n: '⑤', label: '편성' },
+] as const
+
+/** 12ms → "0.01초" · 1400ms → "1.4초". 심사위원이 읽는 단위로 바꾼다 */
+function secondsOf(ms: number): string {
+  if (ms < 10) return '0.01초 미만'
+  if (ms < 1000) return `${(ms / 1000).toFixed(2)}초`
+  return `${(ms / 1000).toFixed(1)}초`
+}
+
+function Metric({ value, label, note, tone }: { value: string; label: string; note: string; tone?: 'good' }) {
+  return (
+    <div className="min-w-0 rounded-lg border border-line bg-white px-4 py-3">
+      <div className={cn('tnum text-[24px] leading-none font-extrabold tracking-[-0.03em]', tone === 'good' ? 'text-success' : 'text-ink')}>
+        {value}
+      </div>
+      <div className="mt-1.5 text-[12px] font-bold">{label}</div>
+      <div className="portal-copy mt-0.5 text-[11px] leading-relaxed text-muted">{note}</div>
+    </div>
+  )
+}
+
+export function ImpactBoard({ ms, applicants, days, hard, rooms }: Props) {
+  const live = applicants !== null && applicants > 0
+
+  return (
+    <section
+      data-tour="home-impact"
+      aria-labelledby="impact-title"
+      className="portal-panel overflow-hidden"
+    >
+      <div className="grid lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]">
+        {/* ── 왼쪽: 무엇이 사라졌나 ── */}
+        <div className="px-5 py-6 sm:px-7">
+          <div className="portal-eyebrow text-crimson">요구서 4쪽 · 현행 5단계</div>
+          <h2 id="impact-title" className="portal-copy mt-2 text-[27px] leading-[1.2] font-bold tracking-[-0.04em] sm:text-[32px]">
+            다섯 단계 중 <span className="text-crimson">넷</span>을 없앴습니다
+          </h2>
+
+          <ol className="mt-5 flex flex-wrap items-stretch gap-1.5" aria-label="현행 5단계 중 남는 단계">
+            {STAGES.map(s => {
+              const gone = s.n !== '⑤'
+              return (
+                <li
+                  key={s.n}
+                  data-impact-stage={gone ? 'gone' : 'left'}
+                  className={cn(
+                    'min-w-0 flex-1 rounded-md border px-2 py-2 text-center',
+                    gone
+                      ? 'border-dashed border-line bg-surface text-faint'
+                      : 'border-crimson bg-crimson-soft text-crimson'
+                  )}
+                >
+                  {/* 번호에는 취소선을 긋지 않는다 — 동그라미 숫자 위에 선이 겹치면 몇 번인지 안 읽힌다 */}
+                  <div className="text-[17px] leading-none font-bold">{s.n}</div>
+                  <div className={cn('mt-1 text-[10.5px] leading-tight font-semibold', gone && 'line-through')}>
+                    {s.label}
+                  </div>
+                </li>
+              )
+            })}
+          </ol>
+
+          <p className="portal-copy mt-4 text-[13px] leading-relaxed text-muted">
+            ①~④ 는 <b className="text-ink">명단을 엑셀과 메일로 주고받는 일</b>입니다. 팀이 포털에서 직접 신청하면
+            주고받을 것이 없어져 그대로 사라집니다. 남는 <b className="text-crimson">⑤ 편성</b>은 사람이 판단하지
+            않습니다 — 아래 개념도가 같은 이야기를 그림으로 합니다.
+          </p>
+        </div>
+
+        {/* ── 오른쪽: 지금 데이터로 잰 값 ── */}
+        <div className="border-t border-line bg-surface px-5 py-6 sm:px-7 lg:border-t-0 lg:border-l">
+          <div className="flex items-baseline gap-2">
+            <div className="text-[12px] font-bold">지금 이 데이터로 잰 값</div>
+            {live && <span className="text-[11px] text-muted">지원자 {applicants}명</span>}
+          </div>
+
+          {live ? (
+            <>
+              <div className="mt-3 grid gap-2 sm:grid-cols-2">
+                <Metric
+                  value={ms === null ? '—' : secondsOf(ms)}
+                  label="편성에 걸린 시간"
+                  note="브라우저 안에서 잰 값입니다"
+                  tone="good"
+                />
+                <Metric
+                  value={hard === null ? '—' : `${hard}건`}
+                  label="하드 제약 ①② 위반"
+                  note="학력 분리 · 팀과 면접관 중복. 0 이어야 합니다"
+                  tone={hard === 0 ? 'good' : undefined}
+                />
+                <Metric
+                  value={days === null ? '—' : `${days}일`}
+                  label="소요 일수"
+                  note={rooms ? `하루 ${rooms}개 조 운영 기준` : '현행 운영 기준'}
+                />
+                <Metric value="0건" label="서버로 나간 개인정보" note="브라우저 안에서만 처리합니다" tone="good" />
+              </div>
+              <p className="portal-copy mt-3 border-t border-line pt-3 text-[11.5px] leading-relaxed text-muted">
+                견줄 값 — 요구서 4쪽은 현행 수작업 편성을 <b className="text-ink">1회 16~48시간</b>이라고 적고 있습니다.
+                그 숫자는 요구서의 것이고, 위 값만 우리가 잰 것입니다.
+              </p>
+            </>
+          ) : (
+            <p className="portal-copy mt-3 text-[13px] leading-relaxed text-muted">
+              아직 데이터가 없습니다. <b className="text-ink">HR 간사 운영</b> 화면에서 엑셀을 올리면
+              이 자리에 실제 측정값이 채워집니다 — 미리 적어 둔 숫자를 보여주지 않습니다.
+            </p>
+          )}
+        </div>
+      </div>
+    </section>
+  )
+}

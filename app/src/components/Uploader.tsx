@@ -96,6 +96,7 @@ export function Uploader({ files, onDone }: Props) {
         setOver(false)
         void take(e.dataTransfer.files)
       }}
+      data-tour="upload"
       className={cn('portal-panel border-dashed p-4', over ? 'border-crimson bg-crimson-soft' : 'border-line')}
     >
       <div className="flex flex-wrap items-center gap-3">

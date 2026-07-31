@@ -27,7 +27,7 @@ export function BackupBar({ onDone }: Props) {
   }
 
   return (
-    <div className="portal-panel p-4">
+    <div data-tour="backup" className="portal-panel p-4">
       <div className="text-[13px] font-semibold leading-tight">
         백업
         <div className="portal-copy mt-1 text-[11px] font-normal text-muted">

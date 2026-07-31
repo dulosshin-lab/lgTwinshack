@@ -22,6 +22,15 @@ const check = (name, ok, detail = '') => {
 const browser = await chromium.launch()
 const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } })
 
+/* 화면 안내(진입 팝업)는 처음 한 번 뜬다. 아래 검사들이 그 팝업에 가려지지 않도록
+   '이미 봤음' 으로 시작한다 — 안내 자체는 9절에서 새 컨텍스트로 따로 본다. */
+const TOUR_KEYS = ['home', 'admin', 'applicant', 'team', 'interview']
+const seenTours = target =>
+  target.addInitScript(keys => {
+    for (const k of keys) localStorage.setItem(`tour.seen.${k}`, '1')
+  }, TOUR_KEYS)
+await seenTours(page)
+
 /* 브랜드 자산(로고)은 공개 저장소에 없다 — 배포할 때 brand/ 에 넣는다.
    없으면 화면이 조용히 숨기도록 되어 있으므로 이 404 는 오류가 아니다. */
 const EXPECTED_404 = /\/brand\/|favicon/
@@ -182,7 +191,13 @@ check('전부 되돌리면 원래 편성으로 돌아온다',
 // ---------- 7. 신청 포털 ----------
 await page.goto(`${BASE}/portal/index.html`, { waitUntil: 'networkidle' })
 await page.waitForTimeout(1000)
-check('신청 포털이 뜬다', (await page.locator('body').innerText()).includes('지원자'))
+/* 포털은 편성 앱과 **같은 IndexedDB** 를 쓴다. 앱 쪽 DB 버전을 올리고 포털을 안 맞추면
+   앱이 먼저 열린 브라우저에서 포털이 VersionError 로 통째로 죽는다 — 실제로 그런 적이 있다.
+   그래서 "글자가 보인다" 가 아니라 **화면이 실제로 그려졌는가** 를 본다. */
+await page.waitForTimeout(1200)
+const portalBody = await page.locator('#app').innerText()
+check('신청 포털이 뜬다', (await page.locator('#app .page').count()) === 1, portalBody.slice(0, 60))
+check('포털이 앱과 같은 저장소를 문제없이 연다', !portalBody.includes('데모를 시작하지 못했습니다'))
 await page.screenshot({ path: path.join(SHOTS, '4-portal.png'), fullPage: true })
 
 // ---------- 7-b. 상단 이동줄 — 업무 순서대로인가 ----------
@@ -208,6 +223,7 @@ check('신청 포털에서 편성 화면으로 돌아올 수 있다',
    저장소가 비어 있어야 하므로 새 컨텍스트에서 본다. */
 {
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 1000 } })
+  await seenTours(ctx)
   const p2 = await ctx.newPage()
   const teamOnly = xlsx.filter(n => /^희망지원자_.+\.xlsx$/.test(n.normalize('NFC')))
   const master = xlsx.filter(n => !/^희망지원자_/.test(n.normalize('NFC')))
@@ -231,6 +247,58 @@ check('신청 포털에서 편성 화면으로 돌아올 수 있다',
     `${await p2.locator('[data-admin-slot-card]').count()}명`)
   check('취합파일 없이 읽고 있다는 것을 알려준다',
     (await p2.locator('[data-uploader-hint="info"]').innerText()).includes('취합파일 없이'))
+  await ctx.close()
+}
+
+// ---------- 9. 화면 안내 — 진입 팝업과 순서 안내 ----------
+/* 처음 들어온 사람이 "여기가 어디고 무엇부터 보면 되는지" 를 아는가.
+   안내는 화면당 한 번만 뜨므로 기록이 없는 새 컨텍스트에서 본다. */
+{
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 1000 } })
+  const p3 = await ctx.newPage()
+  await p3.goto(`${BASE}/#/admin`, { waitUntil: 'networkidle' })
+  await p3.locator('input[type=file][accept=".xlsx,.json"]').setInputFiles(xlsx.map(n => path.join(DATA, n)))
+  await p3.waitForSelector('[data-admin-slot-card]', { timeout: 120_000 })
+
+  await p3.waitForSelector('[data-tour-intro]', { timeout: 10_000 })
+  const intro = await p3.locator('[data-tour-intro]').innerText()
+  check('화면에 들어오면 무슨 화면인지 알려준다', intro.includes('HR 간사 운영'),
+    intro.replace(/\s+/g, ' ').slice(0, 60))
+  check('이 화면에서 볼 것을 짚어 준다', intro.includes('격자'))
+
+  await p3.locator('[data-tour-start]').click()
+  await p3.waitForSelector('[data-tour-bubble]')
+  check('둘러보기가 UI 를 가리킨다', (await p3.locator('[data-tour-ring]').count()) === 1)
+  const first = await p3.locator('[data-tour-bubble]').innerText()
+  check('첫 단계는 엑셀 투입이다', first.includes('엑셀'), first.replace(/\s+/g, ' ').slice(0, 40))
+
+  await p3.locator('[data-tour-next]').click()
+  await p3.waitForTimeout(700)
+  check('다음 단계로 넘어간다', (await p3.locator('[data-tour-bubble]').innerText()).includes('2 /'))
+
+  await p3.keyboard.press('Escape')
+  await p3.waitForTimeout(300)
+  check('Esc 로 닫힌다', (await p3.locator('[data-tour-bubble]').count()) === 0)
+
+  await p3.reload({ waitUntil: 'networkidle' })
+  await p3.waitForSelector('[data-admin-slot-card]', { timeout: 120_000 })
+  await p3.waitForTimeout(900)
+  check('한 번 본 안내는 다시 안 뜬다', (await p3.locator('[data-tour-intro]').count()) === 0)
+
+  await p3.locator('[data-tour-open]').click()
+  await p3.waitForSelector('[data-tour-intro]')
+  check('「안내」 로 언제든 다시 볼 수 있다', (await p3.locator('[data-tour-intro]').count()) === 1)
+  await p3.screenshot({ path: path.join(SHOTS, '6-tour.png'), fullPage: false })
+
+  // 신청 포털은 별도 정적 페이지라 안내도 따로 만들었다 — 같은 규칙으로 도는지 본다
+  await p3.goto(`${BASE}/portal/index.html`, { waitUntil: 'networkidle' })
+  await p3.waitForSelector('.tour-intro', { timeout: 20_000 })
+  check('신청 포털에도 진입 안내가 뜬다',
+    (await p3.locator('.tour-intro').innerText()).includes('여기서 시작합니다'))
+  await p3.locator('[data-tour-start]').click()
+  await p3.waitForSelector('.tour-bubble')
+  check('포털 안내도 UI 를 가리킨다', (await p3.locator('.tour-ring').count()) === 1)
+  await p3.screenshot({ path: path.join(SHOTS, '7-portal-tour.png'), fullPage: false })
   await ctx.close()
 }
 

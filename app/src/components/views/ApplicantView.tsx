@@ -38,7 +38,7 @@ export function ApplicantView({ result, blocks, links, masked }: ApplicantViewPr
 
   return (
     <div className="mx-auto max-w-[980px] space-y-4">
-      <section className="portal-panel flex flex-wrap items-end gap-4 p-4 sm:p-5">
+      <section data-tour="my-pick" className="portal-panel flex flex-wrap items-end gap-4 p-4 sm:p-5">
         <div className="min-w-[220px] flex-1">
           <label htmlFor="demo-applicant" className="text-[12px] font-semibold">
             데모 지원자 선택
@@ -59,7 +59,7 @@ export function ApplicantView({ result, blocks, links, masked }: ApplicantViewPr
         </Select>
       </section>
 
-      <section className="portal-panel overflow-hidden">
+      <section data-tour="my-when" className="portal-panel overflow-hidden">
         <div className="border-b border-line bg-crimson-soft px-5 py-4 sm:px-7">
           <div className="flex flex-wrap items-center gap-2">
             <Badge>면접 일정 확정</Badge>
@@ -133,7 +133,7 @@ export function ApplicantView({ result, blocks, links, masked }: ApplicantViewPr
         </div>
       </section>
 
-      <section className="portal-panel p-5 sm:p-6">
+      <section data-tour="my-check" className="portal-panel p-5 sm:p-6">
         <h2 className="text-[16px] font-bold">면접 전 확인</h2>
         <ul className="portal-copy mt-3 grid gap-3 text-[13px] text-muted sm:grid-cols-3">
           {['카메라와 마이크를 미리 확인합니다.', '조용하고 밝은 장소에서 접속합니다.', '면접 시작 10분 전에 입장합니다.'].map(item => (
