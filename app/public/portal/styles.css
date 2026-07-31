@@ -1,3 +1,7 @@
+/* LG CI 지정색 — www.lg.co.kr/about/ci/element 의 공식값
+     LG Red   Pantone +207C · CMYK C0 M100 Y62 K22 · RGB 165 0 52   → #a50034 (--accent)
+     LG Gray                  CMYK C0 M0   Y0  K70 · RGB 107 107 107 → #6b6b6b (--ink-muted)
+   로고는 변형·재조합이 불가하므로 그리지 않는다. 공식 파일을 ../brand/ 에 넣어 쓴다. */
 :root {
   color-scheme: light;
   --canvas: #f6f6f6;
@@ -128,9 +132,31 @@ select:focus-visible,
   block-size: auto;
 }
 
+/* 편성 화면으로 돌아가기 — 별도 페이지라 이 링크가 없으면 뒤로가기 말고는 길이 없다 */
+.back-to-admin {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 6px;
+  min-block-size: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.back-to-admin:hover {
+  border-color: var(--border-strong);
+  background: var(--surface-soft);
+}
+
 .product-title {
   min-inline-size: 0;
-  margin-inline-start: calc(-1 * var(--space-3));
 }
 
 .product-title strong,

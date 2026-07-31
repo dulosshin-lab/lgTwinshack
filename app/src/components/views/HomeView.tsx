@@ -41,6 +41,7 @@ const SCREENS: readonly Screen[] = [
       '팀별 신청 현황과 복수 팀 중복 신청 확인',
       '같은 브라우저면 편성 화면이 신청을 바로 읽습니다 (파일 전달 불필요)',
       '팀별 PC가 다르면 .json 으로 내려받아 HR 간사 화면에 끌어다 놓으면 병합',
+      '헤더의 「← 편성 화면으로」 로 다음 단계에 바로 이어집니다',
     ],
   },
   {
@@ -206,7 +207,8 @@ export function HomeView({ onNavigate, status }: HomeViewProps) {
             </h2>
             <p className="portal-copy mt-4 max-w-[640px] text-[15px] leading-relaxed text-muted">
               같은 편성 결과를 지원자, 면접팀, 실제 면접관, HR 간사가 필요한 범위만 보도록 나눈 데모입니다.
-              화면 상단에서 언제든 역할을 바꿀 수 있습니다.
+              화면 상단의 ①~⑤ 는 실제 업무 순서입니다 — 신청·페어링에서 시작해 면접 진행으로 끝납니다.
+              순서와 상관없이 아무 단계나 바로 열 수 있습니다.
             </p>
           </div>
           <div className="flex flex-col justify-between border-t border-line bg-surface px-5 py-6 lg:border-t-0 lg:border-l lg:px-8">

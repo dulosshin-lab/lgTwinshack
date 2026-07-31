@@ -185,6 +185,23 @@ await page.waitForTimeout(1000)
 check('신청 포털이 뜬다', (await page.locator('body').innerText()).includes('지원자'))
 await page.screenshot({ path: path.join(SHOTS, '4-portal.png'), fullPage: true })
 
+// ---------- 7-b. 상단 이동줄 — 업무 순서대로인가 ----------
+await page.goto(`${BASE}/#/admin`, { waitUntil: 'networkidle' })
+await page.waitForSelector('nav[aria-label="업무 순서"]')
+const navText = (await page.locator('nav[aria-label="업무 순서"]').innerText()).replace(/\s+/g, ' ').trim()
+check('상단 이동줄이 업무 순서다', navText === '홈 1 신청·페어링 ↗ 2 편성 3 지원자 일정 4 면접팀 일정 5 면접 진행', navText)
+check('만드는 구간과 전달 구간 사이에 경계가 있다',
+  (await page.locator('[data-nav-phase-break]').count()) === 1)
+check('① 은 신청 포털로 나간다', (await page.locator('[data-nav-step="1"]').getAttribute('href')) === 'portal/index.html')
+/* 로고 파일이 없으면 자리를 접는다 — visibility 로 숨기면 86px 짜리 구멍이 남는다 */
+check('로고가 없으면 마크 자리를 접는다 (가짜 마크를 그리지 않는다)',
+  (await page.locator('[data-brand-lockup]').getAttribute('data-brand-lockup')) === 'text')
+
+await page.goto(`${BASE}/portal/index.html`, { waitUntil: 'networkidle' })
+await page.waitForTimeout(600)
+check('신청 포털에서 편성 화면으로 돌아올 수 있다',
+  (await page.locator('.back-to-admin').getAttribute('href')) === '../#/admin')
+
 // ---------- 8. 파일 조합 — 무엇이 있어야 편성이 되나 ----------
 /* 두 파일이 하는 일이 다르다. 회신 파일은 "누가·어느 팀이·누가 면접관인가"(편성의 짝),
    취합파일은 "그 사람이 누구인가"(성명·학력). 짝이 없으면 편성 자체가 성립하지 않는다.

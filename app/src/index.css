@@ -1,11 +1,26 @@
 @import 'tailwindcss';
 
+/* LG CI — 지정색은 www.lg.co.kr/about/ci/element 의 공식값을 그대로 쓴다.
+   ────────────────────────────────────────────────────────────────────────
+     LG Red    Pantone +207C · CMYK C0 M100 Y62 K22 · RGB 165 0 52   → #a50034
+     LG Gray                    CMYK C0 M0   Y0  K70 · RGB 107 107 107 → #6b6b6b
+   ────────────────────────────────────────────────────────────────────────
+   crimson / muted 라는 이름은 화면 코드가 오래 써 온 것이라 그대로 둔다.
+   아래 별칭은 "이 값이 어디서 왔는가" 를 코드에서 잃지 않으려는 것이다 —
+   CI 가 바뀌면 두 줄만 고치면 된다.
+
+   ⚠ 로고는 심벌마크와 로고타이프가 조합된 형태이며 **어떠한 경우에도 변형·재조합이 불가**하다.
+      그래서 이 프로젝트는 로고를 그리지 않는다. 공식 파일을 public/brand/ 에 넣어 쓴다
+      (public/brand/README.txt). 파일이 없으면 마크 없이 제품명만 세운다. */
 @theme {
-  --color-crimson: #a50034;
+  --color-lg-red: #a50034;
+  --color-lg-gray: #6b6b6b;
+
+  --color-crimson: var(--color-lg-red);
   --color-crimson-hover: #87002a;
   --color-crimson-soft: #fff1f5;
   --color-ink: #1a1a1a;
-  --color-muted: #6b6b6b;
+  --color-muted: var(--color-lg-gray);
   --color-faint: #929292;
   --color-line: #dddddd;
   --color-line-strong: #bbbbbb;
