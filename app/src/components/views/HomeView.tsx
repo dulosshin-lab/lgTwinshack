@@ -6,6 +6,7 @@ import {
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import type { RouteKey } from '@/lib/route'
+import { ProcessMap } from '@/components/views/ProcessMap'
 
 interface HomeViewProps {
   readonly onNavigate: (route: RouteKey) => void
@@ -109,84 +110,6 @@ const SCREENS: readonly Screen[] = [
   },
 ]
 
-/* 요구서의 현행 5단계와, 각 구간을 어느 화면이 맡는가 */
-const FLOW = [
-  {
-    key: 'collect' as const,
-    badge: 'B',
-    steps: ['① 지원자 엑셀 정리', '② 각 조직에 전달', '③ 면접 담당자 선별', '④ 희망자 취합'],
-    title: '이 네 단계를 없앱니다',
-    body: '팀이 포털에서 직접 신청하면 엑셀을 돌리고 회신을 기다리는 구간 자체가 사라집니다.',
-    solves: ['지연 — 조직 회신 대기', '관리 — 취합 혼선·버전 혼선'],
-    screen: '면접 신청 포털',
-  },
-  {
-    key: 'schedule' as const,
-    badge: 'A',
-    steps: ['⑤ 면접 일정 분배'],
-    title: '수작업을 초 단위로',
-    body: '지금 쓰시는 엑셀을 그대로 넣습니다. 업무 방식을 바꾸지 않고 가장 아픈 단계만 자동화합니다.',
-    solves: ['오류 — 제약 위반 배정', '재작업 — 전체 일정 재편성'],
-    screen: 'HR 간사 운영',
-  },
-  {
-    key: 'deliver' as const,
-    badge: null,
-    steps: ['지원자에게 — 본인 일정과 입장 정보', '면접팀에게 — 연속 입장 블록', '면접관에게 — 당일 진행 화면'],
-    title: '같은 결과를 역할별로',
-    body: '한 번 만든 편성 결과를 각자 필요한 범위만 봅니다. 명단을 다시 가공해 돌리지 않습니다.',
-    solves: ['관리 — 담당자 경험에 의존하던 안내 작업'],
-    screen: '지원자 · 면접관팀 · 실제 면접 진행',
-  },
-]
-
-function FlowCard({ item }: { item: (typeof FLOW)[number] }) {
-  return (
-    <div className="portal-panel flex min-w-0 flex-col p-4">
-      <div className="flex items-center gap-2">
-        {item.badge ? (
-          <span className="flex size-6 shrink-0 items-center justify-center rounded-md bg-crimson text-[12px] font-bold text-white">
-            {item.badge}
-          </span>
-        ) : (
-          <span className="flex size-6 shrink-0 items-center justify-center rounded-md bg-surface text-[11px] font-bold text-muted">
-            ✓
-          </span>
-        )}
-        <h3 className="text-[15px] font-bold tracking-[-0.02em]">{item.title}</h3>
-      </div>
-
-      <ul className="mt-3 space-y-1">
-        {item.steps.map(s => (
-          <li key={s} className="rounded-sm bg-surface px-2 py-1 text-[11px] font-semibold">
-            {s}
-          </li>
-        ))}
-      </ul>
-
-      <p className="portal-copy mt-3 text-[12px] leading-relaxed text-muted">{item.body}</p>
-
-      {item.solves.length > 0 && (
-        <div className="mt-3 border-t border-line pt-2">
-          <div className="text-[10px] font-semibold tracking-wider text-muted uppercase">해결하는 문제</div>
-          <ul className="mt-1 space-y-0.5">
-            {item.solves.map(s => (
-              <li key={s} className="portal-copy text-[11px] text-ink">
-                · {s}
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
-
-      <div className="mt-auto border-t border-line pt-2 text-[11px]">
-        <span className="text-muted">화면 </span>
-        <span className="font-semibold text-crimson">{item.screen}</span>
-      </div>
-    </div>
-  )
-}
-
 function ScreenCard({ screen, onOpen }: { screen: Screen; onOpen: () => void }) {
   const [open, setOpen] = useState(false)
   const { Icon } = screen
@@ -236,6 +159,22 @@ function ScreenCard({ screen, onOpen }: { screen: Screen; onOpen: () => void }) 
   )
 }
 
+/* 위 그림의 붉은 상자(현행 문제)를 어느 트랙이 맡는가 — 문구는 요구서 4쪽 그대로 */
+const TRACKS = [
+  {
+    badge: 'B',
+    solves: ['지연 — 조직 회신 대기', '취합 혼선 · 속인화'],
+    screen: '면접 신청 포털',
+    note: '팀이 직접 신청하면 ①~④ 구간 자체가 사라집니다',
+  },
+  {
+    badge: 'A',
+    solves: ['오류 — 제약 위반 배정', '재작업 — 전체 재편성'],
+    screen: 'HR 간사 운영',
+    note: '지금 쓰시는 엑셀을 그대로 넣습니다',
+  },
+] as const
+
 export function HomeView({ onNavigate, status }: HomeViewProps) {
   const open = (screen: Screen) => {
     if (screen.route === 'portal') window.location.href = 'portal/index.html'
@@ -284,22 +223,36 @@ export function HomeView({ onNavigate, status }: HomeViewProps) {
           </p>
         </div>
 
-        <div className="grid gap-3 lg:grid-cols-3">
-          {FLOW.map(item => (
-            <FlowCard key={item.key} item={item} />
-          ))}
-        </div>
+        <ProcessMap />
 
-        <div className="portal-panel mt-3 bg-surface px-5 py-4">
+        {/* 위 그림의 붉은 상자(현행 문제)를 어느 트랙이 맡는지 — 요구서 4쪽 문구 그대로 */}
+        <div className="portal-panel mt-3 px-5 py-4">
           <p className="portal-copy text-[13px] leading-relaxed">
             <b className="text-crimson">A</b> 는 오늘 도입할 수 있고, <b className="text-crimson">B</b> 는 문제를
             애초에 없앱니다.
             <span className="text-muted">
               {' '}
               A는 업무 방식을 바꾸지 않아 장벽이 없고, B는 조직의 일하는 방식이 바뀌는 대신 앞의 네 단계가
-              사라집니다. 둘은 같은 앱이며 지금 둘 다 동작합니다 — 아래에서 바로 확인하실 수 있습니다.
+              사라집니다. 둘은 같은 앱이며 지금 둘 다 동작합니다.
             </span>
           </p>
+          <div className="mt-3 grid gap-2 border-t border-line pt-3 sm:grid-cols-2">
+            {TRACKS.map(t => (
+              <div key={t.badge} className="flex min-w-0 items-start gap-3 rounded-md bg-surface px-3 py-2">
+                <span className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-md bg-crimson text-[12px] font-bold text-white">
+                  {t.badge}
+                </span>
+                <div className="min-w-0">
+                  <div className="text-[12px] font-semibold">
+                    {t.solves.join(' · ')} <span className="font-normal text-muted">를 없앱니다</span>
+                  </div>
+                  <div className="portal-copy mt-0.5 text-[11px] text-muted">
+                    화면 <span className="font-semibold text-crimson">{t.screen}</span> · {t.note}
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
