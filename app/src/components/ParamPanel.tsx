@@ -55,10 +55,21 @@ const EDU_ORDER = ['학사', '석사', '박사'] as const
 /* 자동 산출이 이 데이터에서 뽑는 값 — 학력별 모드로 들어갈 때의 출발점 */
 const EDU_DEFAULT: Record<string, number> = { 학사: 3, 석사: 2, 박사: 1 }
 
+/* 표 크기 — 하루에 몇 세션 × 몇 조로 운영하는가. 간사가 제일 먼저 정하는 값이고
+   세션과 조를 따로 만지면 중간 상태(예: 1세션)로 한 번씩 다시 짜여 화면이 요동친다.
+   그래서 한 번에 바꾸는 프리셋을 둔다. 미세 조정은 아래 개별 항목에서 한다. */
+const SIZES = [
+  { key: 'current', label: '8×4', hint: '현행 운영', patch: { sessions: 8, amSessions: 4, rooms: 4 } },
+  { key: 'wide', label: '10×6', hint: '조를 늘려 하루 소화량 확대', patch: { sessions: 10, amSessions: 5, rooms: 6 } },
+  { key: 'full', label: '14×6', hint: '08:00~17:00 정원', patch: { sessions: 14, amSessions: 7, rooms: 6 } },
+] as const satisfies readonly { key: string; label: string; hint: string; patch: Partial<Cfg> }[]
+
 export function ParamPanel({ cfg, set, min, rooms, links, onLink, onReset }: Props) {
-  const preset = cfg.sessions === 14 && cfg.amSessions === 7 ? 'full' : cfg.sessions === 8 && cfg.amSessions === 4 ? 'current' : 'custom'
   const perEdu = typeof cfg.rooms === 'object' ? (cfg.rooms as Record<string, number>) : {}
   const roomMode = cfg.rooms === 'auto' ? 'auto' : typeof cfg.rooms === 'object' ? 'edu' : String(cfg.rooms)
+  const size = SIZES.find(
+    s => s.patch.sessions === cfg.sessions && s.patch.amSessions === cfg.amSessions && s.patch.rooms === cfg.rooms,
+  )
 
   return (
     <div className="grid min-w-0 gap-3">
@@ -93,23 +104,30 @@ export function ParamPanel({ cfg, set, min, rooms, links, onLink, onReset }: Pro
         </Row>
       </Section>
 
-      <Section title="세션">
+      <Section
+        title="표 크기"
+        hint="하루에 몇 세션 × 몇 조로 운영하는가. 누르면 그 자리에서 다시 편성됩니다."
+      >
         <div className="mb-1.5 flex gap-1">
-          {([
-            ['current', '현행 8', { sessions: 8, amSessions: 4 }],
-            ['full', '정원 14', { sessions: 14, amSessions: 7 }],
-          ] as const).map(([k, label, patch]) => (
+          {SIZES.map(s => (
             <Button
-              key={k}
+              key={s.key}
               size="sm"
-              variant={preset === k ? 'default' : 'outline'}
+              title={s.hint}
+              variant={size?.key === s.key ? 'default' : 'outline'}
               className="flex-1"
-              onClick={() => set(patch)}
+              data-param-size={s.key}
+              onClick={() => set(s.patch)}
             >
-              {label}
+              {s.label}
             </Button>
           ))}
         </div>
+        <p className="portal-copy mb-1 text-[10px] leading-relaxed text-muted">
+          {size ? `${size.label} — ${size.hint}` : '직접 지정한 크기입니다'}
+          {/* 조를 늘려도 이 값 밑으로는 안 내려간다는 것을 여기서 한 번 더 말한다 */}
+          {min !== 0 && ` · 소요일 하한 ${min.days}일 (${min.team} ${min.requests}건 ÷ ${min.sessions}세션)`}
+        </p>
         <Row label="1일 세션 수" hint="08:00~17:00 정원은 14">
           <Input
             type="number"
@@ -127,23 +145,6 @@ export function ParamPanel({ cfg, set, min, rooms, links, onLink, onReset }: Pro
             onChange={e => set({ amSessions: Math.min(cfg.sessions, Math.max(0, Number(e.target.value) || 0)) })}
           />
         </Row>
-        <Row label="면접 / 휴식 (분)">
-          <div className="flex gap-1">
-            <Input
-              type="number"
-              value={cfg.sessionMin}
-              onChange={e => set({ sessionMin: Math.max(5, Number(e.target.value) || 30) })}
-            />
-            <Input
-              type="number"
-              value={cfg.breakMin}
-              onChange={e => set({ breakMin: Math.max(0, Number(e.target.value) || 0) })}
-            />
-          </div>
-        </Row>
-      </Section>
-
-      <Section title="조 편성">
         <Row label="조 수" hint={`현재 피크 ${rooms}조`}>
           <Select
             value={roomMode}
@@ -190,6 +191,20 @@ export function ParamPanel({ cfg, set, min, rooms, links, onLink, onReset }: Pro
             ))}
           </div>
         )}
+        <Row label="면접 / 휴식 (분)">
+          <div className="flex gap-1">
+            <Input
+              type="number"
+              value={cfg.sessionMin}
+              onChange={e => set({ sessionMin: Math.max(5, Number(e.target.value) || 30) })}
+            />
+            <Input
+              type="number"
+              value={cfg.breakMin}
+              onChange={e => set({ breakMin: Math.max(0, Number(e.target.value) || 0) })}
+            />
+          </div>
+        </Row>
       </Section>
 
       <Section title="제약">

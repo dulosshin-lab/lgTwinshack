@@ -26,7 +26,11 @@ import { useRoute } from '@/lib/route'
 import { listFiles } from '@/io/files'
 import { loadPayload } from '@/io/dataset'
 
-const DEFAULTS: Cfg = { ...Sched.DEFAULT_CFG, rooms: 'auto', days: 0, sessions: 8, amSessions: 4 }
+/* 화면 기본값은 **현행 운영 그대로** 다 — 하루 8세션 · 4조.
+   엔진 기본값(14세션·자동 산출)은 정원 기준이라 담당자가 처음 보는 표와 다르다.
+   여기서 4조를 고정으로 두는 것은 실측 결과다: 8세션 4조 → 3일 · 미배정 0 · 하드 위반 0 으로
+   자동 산출(6조)과 소요일이 같으면서 회의실을 둘 덜 쓴다. 조 수는 화면에서 언제든 바꾼다. */
+const DEFAULTS: Cfg = { ...Sched.DEFAULT_CFG, rooms: 4, days: 0, sessions: 8, amSessions: 4 }
 
 /** 간사 화면에서 아직 데이터가 없을 때. 왼쪽 업로더는 그대로 보인다 */
 function EmptyState() {
