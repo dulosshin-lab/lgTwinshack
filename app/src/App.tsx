@@ -13,7 +13,11 @@ import { HomeView } from '@/components/views/HomeView'
 import { PortalShell } from '@/components/PortalShell'
 import { useSchedule, type ScheduleState } from '@/lib/useSchedule'
 import { useManual } from '@/lib/useManual'
+import { useChange } from '@/lib/useChange'
+import { diffOf } from '@/core/change'
 import { ManualBar } from '@/components/ManualBar'
+import { ChangeBar } from '@/components/ChangeBar'
+import { NotifyPanel } from '@/components/NotifyPanel'
 import { BackupBar } from '@/components/BackupBar'
 import { nameOf } from '@/lib/mask'
 import { exportBlocks, exportSchedule } from '@/lib/csv'
@@ -69,8 +73,15 @@ export default function App() {
     void load()
   }, [load])
 
-  const auto = useSchedule(payload?.apps ?? [], cfg)
-  const m = useManual(payload?.apps ?? [], cfg, auto.result)
+  /* A절 변경 대응 — 확정 통보분과 취소·추가·교체를 여기서 정하고,
+     그 결과(대상 명단 · 고정 좌표)를 그대로 편성에 넘긴다. 엔진은 손대지 않는다. */
+  const ch = useChange(payload, cfg)
+  const cfgPinned = useMemo<Cfg>(
+    () => ({ ...cfg, pinned: ch.pins.length ? ch.pins : null }),
+    [cfg, ch.pins],
+  )
+  const auto = useSchedule(ch.apps, cfgPinned)
+  const m = useManual(ch.apps, cfgPinned, auto.result)
 
   /* 수동 편집 중이면 그 격자를 기준으로 검증·블록을 다시 계산한다.
      뷰는 자동/수동을 구분하지 않는다 — state.result 하나만 본다. */
@@ -80,6 +91,11 @@ export default function App() {
         ? { ...auto, result: m.edited, validation: Sched.validate(m.edited), blocks: Sched.blocksOf(m.edited.placed) }
         : auto,
     [auto, m.edited]
+  )
+  /* 통보 기준 대비 무엇이 바뀌었나 — A-6. 확정을 한 번도 안 눌렀으면 기준이 없어 비어 있다 */
+  const diff = useMemo(
+    () => diffOf(ch.baseline, state.result, ch.names),
+    [ch.baseline, ch.names, state.result],
   )
   const movedNames = useMemo(() => {
     const by = new Map(state.result?.placed.map(p => [p.app.id, p]) ?? [])
@@ -201,7 +217,7 @@ export default function App() {
             </div>
             <div className="max-h-[352px] space-y-3 overflow-y-auto bg-surface p-3 xl:max-h-[calc(100dvh-13.75rem)]">
               <Uploader files={files} onDone={() => void load()} />
-              {state.result && (
+              {state.result && payload && (
                 <>
                   <ParamPanel
                     cfg={cfg}
@@ -212,6 +228,7 @@ export default function App() {
                     onLink={onLink}
                     onReset={() => setCfg(DEFAULTS)}
                   />
+                  <ChangeBar ch={ch} result={state.result} payload={payload} masked={masked} />
                   <ManualBar m={m} movedNames={movedNames} />
                 </>
               )}
@@ -222,10 +239,23 @@ export default function App() {
             {state.result && payload ? (
               <>
                 {state.validation && <ConstraintCards validation={state.validation} />}
+                {/* 변경이 실제로 생겼을 때만 뜬다 — 확정 전에는 화면이 지금 그대로다 */}
+                {ch.baseline && (diff.changes.length > 0 || ch.stuck.length > 0) && (
+                  <NotifyPanel
+                    result={state.result}
+                    diff={diff}
+                    baselineAt={ch.baseline.at}
+                    stuck={ch.stuck}
+                    links={links}
+                    masked={masked}
+                    onNotified={() => state.result && ch.markNotified(state.result)}
+                  />
+                )}
                 <AdminView
                   result={state.result}
                   links={links}
                   masked={masked}
+                  locked={ch.locked}
                   onMove={m.move}
                   hintsFor={m.hintsFor}
                 />

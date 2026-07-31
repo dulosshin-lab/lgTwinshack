@@ -35,6 +35,22 @@ function planOf(r: Result, rooms: Cfg['rooms']): Result['roomsPlan'] {
   }
 }
 
+/**
+ * 결과의 조 수를 실측 피크까지 넓힌다.
+ *
+ * `cfg.pinned` 가 배치를 결정하면 엔진이 고른 조 수 후보(`cfg.rooms`)가 실제 배치보다 좁을 수 있다.
+ * `scheduleAuto` 는 후보마다 돌려 보고 고르는데, 전원이 핀이면 어느 후보를 써도 배치가 같아
+ * **가장 좁은 후보**가 이긴다. 그런데 격자는 `cfg.rooms` 만큼만 열을 그린다 —
+ * 그대로 두면 배정이 된 사람이 화면에서 사라진다 (60명 중 25명이 사라지는 것을 실측했다).
+ *
+ * 엔진은 고치지 않는다. 결과의 폭만 실제 쓰인 만큼 넓혀 준다.
+ */
+export function widenRooms(r: Result): Result {
+  const peak = r.placed.length ? Math.max(...r.placed.map(p => p.room + 1)) : 0
+  if (peak > r.cfg.rooms) r.cfg = { ...r.cfg, rooms: peak }
+  return r
+}
+
 /** 파라미터 상태 → 엔진 호출 → 결과·검증. 편성 호출은 이 훅 한 곳에만 있다.
  *  격자 컴포넌트가 엔진을 직접 부르기 시작하면 파라미터 변경마다
  *  어디서 몇 번 재편성되는지 추적이 안 된다. */
@@ -62,6 +78,7 @@ export function useSchedule(apps: Applicant[], cfg: Partial<Cfg>): ScheduleState
          (전에는 항상 scheduleAuto 라서 조 수 드롭다운이 아무 효과가 없었다) */
       const rooms = cfg.rooms ?? 'auto'
       result = rooms === 'auto' ? Sched.scheduleAuto(apps, cfg) : Sched.schedule(apps, cfg)
+      if (result) result = widenRooms(result)
       if (result && rooms !== 'auto') result.roomsPlan = planOf(result, rooms)
     } catch (e) {
       error = e instanceof Error ? `${e.name}: ${e.message}` : String(e)

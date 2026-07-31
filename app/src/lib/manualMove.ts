@@ -1,4 +1,5 @@
 import { Sched, type Cfg, type Placed, type Result } from '@/core/schedule'
+import { widenRooms } from './useSchedule'
 
 export interface Pin {
   id: number
@@ -43,7 +44,8 @@ export function checkMove(
 ): MoveCheck {
   let result: Result
   try {
-    result = Sched.schedule(apps, { ...cfg, pinned: pins })
+    /* 여기는 전원 핀이라 조 수 후보가 배치보다 좁게 잡힐 수 있다 — 실측 폭으로 넓힌다 */
+    result = widenRooms(Sched.schedule(apps, { ...cfg, pinned: pins }))
   } catch (e) {
     return { ok: false, hard: [e instanceof Error ? e.message : String(e)], soft: [], result: null }
   }

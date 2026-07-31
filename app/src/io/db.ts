@@ -122,6 +122,24 @@ export async function saveVersion(
 
 export const deleteVersion = (id: number) => del('version', id)
 
+// ---------- 변경 대응 (A절) ----------
+
+/* 확정 통보 이력은 새로고침을 넘겨야 한다. "언제 무엇을 통보했나" 가 사라지면
+   확정이라는 말 자체가 뜻을 잃는다. 상태 전체를 행 하나로 넣고 통째로 읽는다 —
+   조각내어 관리할 만큼 크지 않고, 부분만 남아 어긋나는 쪽이 더 나쁘다. */
+const CHANGE_KEY = 'state'
+
+export async function getChange<T>(): Promise<T | null> {
+  const r = await get<{ key: string; state: T }>('change', CHANGE_KEY)
+  return r ? r.state : null
+}
+
+export async function saveChange<T>(state: T): Promise<void> {
+  await put('change', { key: CHANGE_KEY, state })
+}
+
+export const clearChange = () => del('change', CHANGE_KEY)
+
 // ---------- 질문지 ----------
 
 export async function getQuestions(applicantId: number): Promise<Questions | null> {

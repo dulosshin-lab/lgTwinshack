@@ -101,7 +101,85 @@ for (const [route, marker] of [['team', '면접관팀 일정'], ['applicant', '�
   await page.screenshot({ path: path.join(SHOTS, `3-${route}.png`), fullPage: true })
 }
 
-// ---------- 6. 신청 포털 ----------
+// ---------- 6. 변경 대응 (A절) ----------
+/* 이 절의 주장을 끝단에서 확인한다 — **이미 통보한 사람은 안 움직인다.**
+   엑셀 투입 → 편성 → 1일차 확정 → 지원자 취소 → 재편성 → 확정분이 그대로인가. */
+await page.goto(`${BASE}/#/admin`, { waitUntil: 'networkidle' })
+await page.waitForSelector('[data-admin-slot-card]', { timeout: 120_000 })
+
+/** 1일차 카드를 읽는 순서(세션 → 조)대로 늘어놓은 서명. 한 명이라도 자리가 바뀌면 달라진다 */
+const day1Sig = () =>
+  page.$eval('[data-admin-day]', sec =>
+    [...sec.querySelectorAll('[data-admin-slot-card]')].map(el => el.dataset.adminSlotCard).join(','))
+const placedCount = () => page.locator('[data-admin-slot-card]').count()
+
+const before = await day1Sig()
+const total0 = await placedCount()
+check('변경 대응 패널이 접힌 채로 있다', (await page.locator('[data-change-bar]').count()) === 1)
+check('확정 전에는 재통보 명단이 없다', (await page.locator('[data-notify-panel]').count()) === 0)
+
+// 1일차 확정
+await page.locator('[data-change-fold="confirm"]').click()
+await page.locator('[data-change-confirm="0"]').click()
+await page.waitForSelector('[data-admin-locked]')
+const locks = await page.locator('[data-admin-locked]').count()
+check('1일차를 확정하면 그 날 전원에 자물쇠가 붙는다',
+  locks > 0 && locks === before.split(',').length, `${locks}건`)
+
+// 뒤쪽 일자의 지원자 한 명을 취소한다
+await page.locator('[data-change-fold="cancel"]').click()
+const victim = await page.$$eval('[data-change-victim] option', opts => {
+  const late = opts.find(o => /^[23]일차/.test(o.textContent ?? ''))
+  return late ? { value: late.value, label: late.textContent } : null
+})
+check('취소할 지원자를 고를 수 있다', victim !== null)
+await page.selectOption('[data-change-victim]', victim.value)
+await page.waitForTimeout(400)
+const preview = await page.locator('[data-change-bar]').innerText()
+check('취소 전에 두 정책의 결과를 미리 보여준다',
+  preview.includes('비워두면 —') && preview.includes('당기면 —'),
+  preview.match(/비워두면[^\n]*/)?.[0] ?? '')
+
+await page.locator('[data-change-cancel]').click()
+await page.waitForSelector('[data-notify-panel]', { timeout: 30_000 })
+
+check('취소한 사람이 편성에서 빠진다', (await placedCount()) === total0 - 1, `${total0} → ${await placedCount()}`)
+check('확정한 1일차는 한 명도 안 움직인다', (await day1Sig()) === before)
+
+const notice = await page.locator('[data-notify-panel]').innerText()
+check('재통보 명단이 KPI 문장으로 뜬다', /\d+명 중 \d+명/.test(notice),
+  notice.split('\n').find(l => l.includes('명 중')) ?? '')
+check('취소가 지원자 명단에 잡힌다', notice.includes('취소'))
+
+const movedBefore = await page.locator('[data-notify-applicants] > li').count()
+
+// 면접관 한 명을 불가로 — 같은 팀 다른 면접관으로 교체된다
+await page.locator('[data-change-fold="block"]').click()
+const team = await page.$$eval('[data-change-ivteam] option', o => o[1]?.value ?? '')
+await page.selectOption('[data-change-ivteam]', team)
+await page.waitForTimeout(200)
+const iv = await page.$$eval('[data-change-ivname] option', o => o[1]?.value ?? '')
+await page.selectOption('[data-change-ivname]', iv)
+await page.waitForTimeout(200)
+await page.locator('[data-change-ivblock]').click()
+await page.waitForTimeout(600)
+
+check('확정분은 면접관을 바꿔도 자리가 그대로다', (await day1Sig()) === before)
+check('면접관만 바뀌면 지원자 재통보 대상이 늘지 않는다',
+  (await page.locator('[data-notify-applicants] > li').count()) === movedBefore,
+  `${movedBefore} → ${await page.locator('[data-notify-applicants] > li').count()}`)
+check('면접관 명단에는 잡힌다',
+  (await page.locator('[data-notify-panel]').innerText()).includes('면접관에게 알릴 것'))
+
+await page.screenshot({ path: path.join(SHOTS, '5-change.png'), fullPage: true })
+
+// 되돌린다 — 뒤에 오는 검사와 다음 실행이 원래 상태를 보게 한다
+await page.locator('[data-change-bar] button:has-text("전부 되돌리기")').click()
+await page.waitForTimeout(600)
+check('전부 되돌리면 원래 편성으로 돌아온다',
+  (await placedCount()) === total0 && (await day1Sig()) === before)
+
+// ---------- 7. 신청 포털 ----------
 await page.goto(`${BASE}/portal/index.html`, { waitUntil: 'networkidle' })
 await page.waitForTimeout(1000)
 check('신청 포털이 뜬다', (await page.locator('body').innerText()).includes('지원자'))

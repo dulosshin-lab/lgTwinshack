@@ -2,7 +2,8 @@
    여기서는 둘을 잇고 마스킹·Webex 링크 같은 화면 상태만 넘긴다. */
 import type { Block, Result } from '@/core/schedule'
 import {
-  blockFilename, blockRows, moveRows, scheduleFilename, scheduleRows, type ReportOptions,
+  applicantNoticeRows, blockFilename, blockRows, interviewerNoticeRows, moveRows,
+  noticeFilename, scheduleFilename, scheduleRows, type DiffLike, type ReportOptions,
 } from '@/core/report'
 import { downloadCsv } from '@/io/download'
 import { nameOf } from './mask'
@@ -28,4 +29,17 @@ export function exportBlocks(res: Result, blocks: Block[], links: WebexLinks, ma
 /** 수동 이동 로그 */
 export function exportMoves(moves: MoveRow[]) {
   downloadCsv('moves.csv', moveRows(moves))
+}
+
+/** 재통보 명단 — 메일에 그대로 붙일 수 있게 지원자용/면접관용을 나눠 낸다 (A-6) */
+export function exportNotice(
+  who: '지원자' | '면접관',
+  res: Result,
+  diff: DiffLike,
+  links: WebexLinks,
+  masked: boolean,
+) {
+  const o = opts(links, masked)
+  const rows = who === '지원자' ? applicantNoticeRows(res, diff, o) : interviewerNoticeRows(res, diff, o)
+  downloadCsv(noticeFilename(res, who), rows)
 }

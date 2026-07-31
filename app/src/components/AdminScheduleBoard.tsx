@@ -1,5 +1,5 @@
 import { Fragment, useMemo, useState } from 'react'
-import { GripVertical } from 'lucide-react'
+import { GripVertical, Lock } from 'lucide-react'
 import type { Placed, Result } from '@/core/schedule'
 import { MeetingDrawer } from '@/components/MeetingDrawer'
 import { cn } from '@/lib/utils'
@@ -11,6 +11,8 @@ interface AdminScheduleBoardProps {
   readonly result: Result
   readonly links: WebexLinks
   readonly masked: boolean
+  /** 확정 통보분 — 자물쇠를 그리고 드래그를 막는다 (A-1) */
+  readonly locked?: ReadonlySet<number>
   readonly onMove?: (mover: Placed, to: { day: number; slot: number; room: number }) => void
   readonly hintsFor?: (mover: Placed) => Set<string>
 }
@@ -23,6 +25,7 @@ export function AdminScheduleBoard({
   result,
   links,
   masked,
+  locked,
   onMove,
   hintsFor,
 }: AdminScheduleBoardProps) {
@@ -145,11 +148,15 @@ export function AdminScheduleBoard({
                               )
                             }
                             const active = mover?.app.id === placed.app.id
+                            /* 확정 통보분은 드래그도 막는다 — 재편성만 막고 손으로는 옮겨지면
+                               "확정" 이 지켜주는 것이 무엇인지 화면이 거짓말을 하게 된다 */
+                            const pinned = Boolean(locked?.has(placed.app.id))
                             return (
                               <td key={room} className="align-top">
                                 <article
-                                  draggable={Boolean(onMove)}
+                                  draggable={Boolean(onMove) && !pinned}
                                   data-admin-slot-card={placed.app.id}
+                                  data-admin-locked={pinned ? '1' : undefined}
                                   onDragStart={() => {
                                     setPicked(null)
                                     setDrag(placed)
@@ -159,10 +166,20 @@ export function AdminScheduleBoard({
                                     'grid min-h-10 w-full cursor-grab overflow-hidden rounded-md border border-line bg-white text-left transition-[border-color,box-shadow,transform] hover:-translate-y-0.5 hover:border-crimson hover:shadow-sm active:cursor-grabbing',
                                     onMove ? 'grid-cols-[40px_minmax(0,1fr)]' : 'grid-cols-1',
                                     active && 'border-crimson ring-2 ring-focus',
+                                    pinned && 'cursor-default border-line-strong bg-surface hover:translate-y-0 hover:border-line-strong hover:shadow-none',
                                     drag?.app.id === placed.app.id && 'opacity-45'
                                   )}
                                 >
-                                  {onMove && (
+                                  {onMove && pinned && (
+                                    <span
+                                      aria-label="확정 통보분 — 재편성에서 움직이지 않습니다"
+                                      title="확정 통보분 — 재편성에서 움직이지 않습니다"
+                                      className="flex min-h-10 min-w-10 items-center justify-center border-r border-line text-muted"
+                                    >
+                                      <Lock aria-hidden="true" size={13} />
+                                    </span>
+                                  )}
+                                  {onMove && !pinned && (
                                     <button
                                       type="button"
                                       data-admin-move-handle

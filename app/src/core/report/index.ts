@@ -88,6 +88,57 @@ export function moveRows(moves: MoveLike[]): unknown[][] {
   return rows
 }
 
+/* 재통보 명단 — 변경 뒤 "누구에게 다시 연락해야 하는가" 를 그대로 메일에 붙일 수 있게 낸다.
+   지원자용과 면접관용을 나누는 이유는 A절의 핵심과 같다:
+   면접관만 갈리고 시간이 그대로면 지원자는 연락받을 이유가 없다. */
+
+/** 일자를 붙여 읽게 만든다 — 격자의 "N일차" 만으로는 메일에 못 쓴다 */
+const when = (res: Result, day: number, slot: number) =>
+  `${res.dates[day]?.iso ?? `${day + 1}일차`}(${res.dates[day]?.wd ?? ''}) ${res.times[slot]?.label ?? `${slot + 1}세션`}`
+
+const spot = (res: Result, c: { day: number; slot: number; room: number } | null) =>
+  c ? `${when(res, c.day, c.slot)} ${c.room + 1}조` : '—'
+
+/** 지원자용 — 시간·조가 바뀐 사람만 */
+export function applicantNoticeRows(res: Result, diff: DiffLike, { nameOf, linkOf, masked }: ReportOptions): unknown[][] {
+  const rows: unknown[][] = [['구분', '지원자번호', '성명', '참여팀', '변경 전', '변경 후', 'Webex']]
+  diff.applicants.forEach(c =>
+    rows.push([
+      c.kind, masked ? '****' : c.id, nameOf(c.name), c.teams.join(' · '),
+      spot(res, c.before), spot(res, c.after), c.after ? linkOf(c.after.room) : '',
+    ])
+  )
+  return rows
+}
+
+/** 면접관용 — 자기가 보기로 한 면접이 달라진 사람 */
+export function interviewerNoticeRows(res: Result, diff: DiffLike, { nameOf, masked }: ReportOptions): unknown[][] {
+  const rows: unknown[][] = [['면접관', '구분', '지원자번호', '지원자', '변경 전', '변경 후', '비고']]
+  diff.interviewers.forEach(iv =>
+    iv.items.forEach(c =>
+      rows.push([
+        nameOf(iv.name), c.kind, masked ? '****' : c.id, nameOf(c.name),
+        spot(res, c.before), spot(res, c.after),
+        /* 시간이 그대로면 지원자에게는 알릴 것이 없다 — 그 사실을 명단에 적어 둔다 */
+        c.kind === '면접관' ? '지원자 재통보 불필요(시간 동일)' : '',
+      ])
+    )
+  )
+  return rows
+}
+
+/** report 는 core/change 를 몰라도 된다 — 필요한 모양만 여기서 말한다 */
+export interface DiffLike {
+  applicants: {
+    kind: string; id: number; name: string; teams: string[]
+    before: { day: number; slot: number; room: number } | null
+    after: { day: number; slot: number; room: number } | null
+  }[]
+  interviewers: { name: string; items: DiffLike['applicants'] }[]
+}
+
 /** 파일명 — 첫 면접일을 붙인다 */
 export const scheduleFilename = (res: Result) => `면접일정_${res.dates[0]?.iso ?? 'schedule'}.csv`
 export const blockFilename = (res: Result) => `면접블록_${res.dates[0]?.iso ?? 'blocks'}.csv`
+export const noticeFilename = (res: Result, who: '지원자' | '면접관') =>
+  `재통보_${who}_${res.dates[0]?.iso ?? 'notice'}.csv`

@@ -2,7 +2,8 @@
    외부 라이브러리를 쓰지 않는다 — 이 프로젝트는 의존성을 늘리지 않는 쪽을 택해 왔다. */
 
 const DB_NAME = 'interview-scheduler'
-const DB_VERSION = 1
+/* 2 — 변경 대응(change) 저장소를 더했다. 기존 저장소는 그대로 두고 없는 것만 만든다 */
+const DB_VERSION = 2
 
 /** 저장소 정의 — 서버 시절 sqlite 테이블과 1:1 로 대응한다 */
 export const STORES = {
@@ -20,6 +21,8 @@ export const STORES = {
   requests: { keyPath: 'key' },
   /** 팀이 보내온 제출 파일(.json) 원본 — PC 가 다를 때의 취합 경로 */
   submissions: { keyPath: 'name' },
+  /** 변경 대응(A절) — 확정 통보 이력·취소·추가·면접관 불가. 행 하나에 상태 전체를 담는다 */
+  change: { keyPath: 'key' },
 } as const
 
 export type StoreName = keyof typeof STORES
