@@ -39,8 +39,25 @@ fs.mkdirSync(SHOTS, { recursive: true })
 // ---------- 1. 첫 화면 ----------
 await page.goto(BASE, { waitUntil: 'networkidle' })
 check('홈 화면이 뜬다', await page.locator('text=한 번 만든 면접 일정을').isVisible())
-check('신청 포털 진입점이 있다', await page.locator('text=면접 신청 포털').isVisible())
+
+// 업무 흐름 지도 — 현행 5단계 중 어디를 맡는지, 두 트랙이 보이는가
+const flow = page.locator('section[aria-labelledby="flow-heading"]')
+const flowText = await flow.innerText()
+check('업무 흐름 지도가 보인다', await flow.isVisible())
+check('5단계가 모두 적혀 있다', ['① 지원자 엑셀 정리', '② 각 조직에 전달', '③ 면접 담당자 선별', '④ 희망자 취합', '⑤ 면접 일정 분배']
+  .every(s => flowText.includes(s)), flowText.replace(/\s+/g, ' ').slice(0, 90))
+check('두 트랙 메시지가 있다', flowText.includes('오늘 도입할 수 있고') && flowText.includes('문제를 애초에 없앱니다'))
+check('신청 포털 카드가 있다', (await page.locator('h3:has-text("면접 신청 포털")').count()) > 0)
+
+// 자세히 보기 — 화면마다 들어 있는 기능이 펼쳐진다
+const more = page.locator('button:has-text("자세히 보기")')
+check('화면 5개에 자세히 보기가 있다', (await more.count()) === 5, `${await more.count()}개`)
+await more.nth(1).click()                       // HR 간사 운영
+await page.waitForTimeout(300)
+check('자세히 보기를 누르면 기능 목록이 펼쳐진다',
+  (await page.locator('text=제약 ①②③④ 위반 건수와 상세').isVisible()))
 await page.screenshot({ path: path.join(SHOTS, '1-home.png'), fullPage: true })
+await more.nth(1).click()                       // 다시 접는다
 
 // ---------- 2. 엑셀 업로드 ----------
 await page.goto(`${BASE}/#/admin`, { waitUntil: 'networkidle' })
