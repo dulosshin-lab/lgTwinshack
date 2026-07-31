@@ -9,6 +9,9 @@ app/dist/
 # 끝단 검증 스크린샷 (e2e 실행 때마다 새로 찍힌다)
 tests/screenshots/
 
+# 규모 검증용 합성 엑셀 — scripts/make-large.mjs 로 언제든 다시 만든다 (수 MB)
+tests/large/
+
 # 자격증명 — 절대 커밋하지 않는다.
 #  · legacy-server 는 환경변수 → 이 파일 순으로 읽었다
 #  · 새 앱은 app/public/config.js 를 쓴다. 배포 파일이라 커밋하되 키는 비워 둔다

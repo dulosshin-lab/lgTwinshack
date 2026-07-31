@@ -126,6 +126,14 @@ export function ImpactBoard({ ms, applicants, days, hard, rooms }: Props) {
                 견줄 값 — 요구서 4쪽은 현행 수작업 편성을 <b className="text-ink">1회 16~48시간</b>이라고 적고 있습니다.
                 그 숫자는 요구서의 것이고, 위 값만 우리가 잰 것입니다.
               </p>
+              {/* 요구서는 500명+ 규모를 말한다. "이 데이터는 60명 아니냐" 는 질문에 먼저 답한다.
+                  수치의 출처는 scripts/bench-ui.mjs — 데이터를 바꾸면 다시 재야 한다 */}
+              <p data-impact-scale className="portal-copy mt-2 text-[11.5px] leading-relaxed text-muted">
+                규모 — 합성 <b className="text-ink">500명 · 20팀 · 엑셀 21개</b>로도 재 봤습니다.
+                투입부터 첫 격자까지 <b className="text-ink">1.4초</b>, 하드 제약 <b className="text-ink">0건</b>,
+                취소 한 건에 <b className="text-ink">468명 중 1명만 재통보</b>.
+                <span className="text-faint"> (app/scripts/bench-ui.mjs)</span>
+              </p>
             </>
           ) : (
             <p className="portal-copy mt-3 text-[13px] leading-relaxed text-muted">
