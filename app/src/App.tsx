@@ -20,6 +20,8 @@ import { ChangeBar } from '@/components/ChangeBar'
 import { NotifyPanel } from '@/components/NotifyPanel'
 import { BackupBar } from '@/components/BackupBar'
 import { Tour, TourButton, useTour } from '@/components/Tour'
+import { PrintSheets } from '@/components/PrintSheets'
+import { ROLE_HOME, getRole, setRole, type ViewRole } from '@/lib/role'
 import { nameOf } from '@/lib/mask'
 import { exportBlocks, exportSchedule } from '@/lib/csv'
 import { getLinks, setLink } from '@/lib/webex'
@@ -83,6 +85,22 @@ export default function App() {
   const [applied, setApplied] = useState<Cfg | null>(null)
   const [masked, setMasked] = useState(false)
   const [links, setLinks] = useState(getLinks)
+  /* 인쇄용 진행표 모드 — 격자 대신 A4 로 나갈 문서를 미리보기로 보여준다 */
+  const [sheets, setSheets] = useState(false)
+  /* 역할로 들어가기 — 고르면 이동줄이 그 역할의 단계만 남는다. 심사 기본값은 전체 보기(null) */
+  const [role, setRoleState] = useState<ViewRole | null>(getRole)
+  const pickRole = useCallback(
+    (r: ViewRole | null) => {
+      setRole(r)
+      setRoleState(r)
+      if (r) {
+        const home = ROLE_HOME[r]
+        if (home === 'portal') window.location.href = 'portal/index.html'
+        else navigate(home)
+      }
+    },
+    [navigate],
+  )
 
   /* 서버 시절에는 /api/applicants · /api/files 를 불렀다.
      이제 같은 일을 브라우저 안에서 한다 — 엑셀 원본은 IndexedDB 에 있다.
@@ -183,11 +201,14 @@ export default function App() {
         title="면접 일정 역할별 데모"
         description="하나의 편성 결과를 네 역할의 실제 업무 흐름에 맞춰 분리했습니다."
         context="Demo mode"
+        role={role}
+        onRoleChange={pickRole}
         onNavigate={navigate}
         help={<TourButton ctl={tour} />}
       >
         <HomeView
           onNavigate={navigate}
+          onPickRole={pickRole}
           status={status}
           measured={{
             ms: state.result ? state.ms : null,
@@ -234,6 +255,15 @@ export default function App() {
         <Button
           variant="outline"
           size="sm"
+          data-print-sheets-open
+          disabled={!state.result}
+          onClick={() => setSheets(v => !v)}
+        >
+          진행표 인쇄
+        </Button>
+        <Button
+          variant="outline"
+          size="sm"
           disabled={!state.result}
           onClick={() => state.result && exportSchedule(state.result, state.blocks, links, masked)}
         >
@@ -254,6 +284,8 @@ export default function App() {
       route={route}
       title={page.title}
       description={page.description}
+      role={role}
+      onRoleChange={pickRole}
       context={
         <span>
           {loading
@@ -281,7 +313,10 @@ export default function App() {
         </div>
       ) : /* 간사 화면은 데이터가 없어도 사이드바(업로드·백업)를 띄운다 —
              엑셀이 서버 폴더가 아니라 여기서만 들어오므로, 비었다고 감추면 올릴 방법이 없어진다 */
-      route === 'admin' ? (
+      route === 'admin' && sheets && state.result ? (
+        /* 진행표 모드 — 사이드바 없이 문서 전체 폭. 인쇄하면 이 미리보기가 그대로 나간다 */
+        <PrintSheets result={state.result} links={links} masked={masked} onClose={() => setSheets(false)} />
+      ) : route === 'admin' ? (
         <div className="grid min-w-0 gap-4 xl:grid-cols-[280px_minmax(0,1fr)] xl:items-start">
           <aside
             data-admin-settings-sidebar

@@ -61,6 +61,13 @@ check('되돌아가는 거리가 대비된다', flowText.includes('처음부터 
 check('두 트랙 메시지가 있다', flowText.includes('오늘 도입할 수 있고') && flowText.includes('문제를 애초에 없앱니다'))
 check('신청 포털 카드가 있다', (await page.locator('h3:has-text("면접 신청 포털")').count()) > 0)
 
+// 보안이 구조라는 것 — LG 심사에서 가장 먼저 나올 질문에 홈이 먼저 답한다
+const trust = page.locator('section[aria-labelledby="trust-heading"]')
+check('보안 섹션이 있다', await trust.isVisible())
+check('보안 카드 4장 — 무전송·오프라인·도입비용·검증', (await trust.locator('article').count()) === 4)
+check('개인정보 무전송을 명시한다', (await trust.innerText()).includes('PC 를 떠나지 않습니다'))
+check('역할로 들어가기 4개', (await page.locator('[data-role-pick]').count()) === 4)
+
 // 자세히 보기 — 화면마다 들어 있는 기능이 펼쳐진다
 const more = page.locator('button:has-text("자세히 보기")')
 check('화면 5개에 자세히 보기가 있다', (await more.count()) === 5, `${await more.count()}개`)
@@ -116,6 +123,16 @@ check('편성하기를 누르면 표가 생긴다 (60명)', (await page.locator(
    README 의 2일·피크 3조는 엔진 기본값(14세션) 기준이며 그쪽은 단위 검사가 지킨다. */
 check('최소 일수를 계산해 보여준다', side.includes('물리적 하한 3일'), side.match(/물리적 하한[^\n]*/)?.[0] ?? '')
 await page.screenshot({ path: path.join(SHOTS, '2-admin.png'), fullPage: true })
+
+// 인쇄용 진행표 — 방별 진행표 + 위원 개인표를 버튼 하나로. 보이는 미리보기가 그대로 A4 로 나간다
+await page.locator('[data-print-sheets-open]').click()
+await page.waitForSelector('[data-print-sheets]')
+const sheetsText = await page.locator('[data-print-sheets]').innerText()
+check('진행표 미리보기가 뜬다', sheetsText.includes('방별 진행표') && sheetsText.includes('면접위원 개인표'))
+check('진행표에 세션 시간이 나온다', /\d{2}:\d{2}\s?[–~-]\s?\d{2}:\d{2}/.test(sheetsText))
+await page.screenshot({ path: path.join(SHOTS, '8-print-sheets.png'), fullPage: false })
+await page.locator('[data-print-sheets] button:has-text("편성 화면으로")').click()
+await page.waitForSelector('[data-admin-slot-card]')
 
 // ---------- 4. 새로고침해도 남는가 (IndexedDB) ----------
 await page.reload({ waitUntil: 'networkidle' })
@@ -441,6 +458,22 @@ check('샘플 명단으로 되돌아온다', true)
   await p3.screenshot({ path: path.join(SHOTS, '7-portal-tour.png'), fullPage: false })
   await ctx.close()
 }
+
+// ---------- 10. 역할로 들어가기 ----------
+/* 역할을 고르면 이동줄이 그 역할의 단계만 남는다 — 제품의 문.
+   인증을 흉내 내지 않는다: 실배포에서 이 자리에 사내 SSO 가 붙는다는 안내가 함께 있다. */
+await page.goto(`${BASE}/#/`, { waitUntil: 'networkidle' })
+await page.locator('[data-role-pick="applicant"]').click()
+await page.waitForSelector('text=나의 면접 일정', { timeout: 30_000 })
+check('지원자 역할을 고르면 지원자 화면으로 들어간다', true)
+const navScoped = (await page.locator('nav[aria-label="업무 순서"]').innerText()).replace(/\s+/g, ' ').trim()
+check('이동줄이 지원자 단계만 남는다',
+  navScoped.includes('지원자 일정') && !navScoped.includes('편성'), navScoped)
+check('누구 화면인지 배지로 밝힌다', (await page.locator('[data-nav-role]').count()) === 1)
+await page.locator('[data-nav-role-clear]').click()
+await page.waitForTimeout(300)
+check('「전체 보기」로 모든 단계가 돌아온다',
+  (await page.locator('nav[aria-label="업무 순서"]').innerText()).includes('편성'))
 
 // ---------- 결과 ----------
 check('자바스크립트 오류가 없다', errors.length === 0, errors.slice(0, 3).join(' | '))

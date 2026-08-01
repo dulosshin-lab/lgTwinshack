@@ -1,7 +1,8 @@
 import { Fragment, useState, type ReactNode } from 'react'
-import { CalendarDays } from 'lucide-react'
+import { CalendarDays, UserRound } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { ROUTES, type RouteKey } from '@/lib/route'
+import { ROLE_LABEL, ROLE_STEPS, type ViewRole } from '@/lib/role'
 
 interface PortalShellProps {
   readonly route: RouteKey
@@ -11,6 +12,9 @@ interface PortalShellProps {
   readonly actions?: ReactNode
   /** 「안내」 버튼 — 이동줄 바로 옆에 둔다. 한 번 닫아도 다시 볼 수 있어야 한다 */
   readonly help?: ReactNode
+  /** 역할로 들어가기 — 고르면 이동줄이 그 역할의 단계만 남는다. null = 전체 보기(심사 기본값) */
+  readonly role?: ViewRole | null
+  readonly onRoleChange?: (role: ViewRole | null) => void
   readonly onNavigate: (route: RouteKey) => void
   readonly children: ReactNode
 }
@@ -118,9 +122,17 @@ export function PortalShell({
   context,
   actions,
   help,
+  role,
+  onRoleChange,
   onNavigate,
   children,
 }: PortalShellProps) {
+  /* 역할이 골라져 있으면 그 역할이 보는 단계만 남긴다. 번호는 그대로 둔다 —
+     "④⑤ 만 보인다" 가 곧 "당신은 전달 구간의 사람" 이라는 뜻이다 */
+  const visibleSteps = role
+    ? STEPS.filter(s => ROLE_STEPS[role].includes('route' in s ? s.route : 'portal'))
+    : STEPS
+
   return (
     <div className="min-h-[100dvh] bg-canvas">
       <a
@@ -150,10 +162,10 @@ export function PortalShell({
               </a>
               <span aria-hidden="true" className="my-1.5 w-px self-stretch bg-line-strong/70" />
 
-              {STEPS.map((step, i) => (
+              {visibleSteps.map((step, i) => (
                 <Fragment key={step.n}>
                   {/* 만드는 구간(①②) 과 전달 구간(③④⑤) 사이 — 점선 */}
-                  {step.phase === 'deliver' && STEPS[i - 1]?.phase === 'make' && (
+                  {step.phase === 'deliver' && visibleSteps[i - 1]?.phase === 'make' && (
                     <span
                       aria-hidden="true"
                       data-nav-phase-break
@@ -167,6 +179,26 @@ export function PortalShell({
                   />
                 </Fragment>
               ))}
+
+              {/* 역할로 들어와 있으면 누구 화면인지 밝히고, 「전체 보기」로 언제든 푼다 */}
+              {role && (
+                <span data-nav-role className="ml-1 flex items-center gap-1.5 border-l border-line-strong/70 pl-2">
+                  <span className="flex min-h-10 items-center gap-1.5 whitespace-nowrap px-1 text-[12px] font-semibold text-crimson">
+                    <UserRound aria-hidden="true" size={13} />
+                    {ROLE_LABEL[role]} 화면
+                  </span>
+                  {onRoleChange && (
+                    <button
+                      type="button"
+                      data-nav-role-clear
+                      className={cn(CHIP, 'text-muted hover:bg-white hover:text-ink')}
+                      onClick={() => onRoleChange(null)}
+                    >
+                      전체 보기
+                    </button>
+                  )}
+                </span>
+              )}
             </div>
           </nav>
 

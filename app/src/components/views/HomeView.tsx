@@ -1,16 +1,20 @@
 import { useState } from 'react'
 import type { LucideIcon } from 'lucide-react'
 import {
-  ArrowRight, BriefcaseBusiness, CalendarCheck, ChevronDown, ClipboardList, ClipboardPenLine, UsersRound,
+  ArrowRight, BadgeCheck, BriefcaseBusiness, CalendarCheck, ChevronDown, ClipboardList, ClipboardPenLine,
+  PackageCheck, ShieldCheck, UsersRound, WifiOff,
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import type { RouteKey } from '@/lib/route'
+import { ROLE_LABEL, type ViewRole } from '@/lib/role'
 import { ProcessMap } from '@/components/views/ProcessMap'
 import { ImpactBoard } from '@/components/views/ImpactBoard'
 
 interface HomeViewProps {
   readonly onNavigate: (route: RouteKey) => void
+  /** 역할로 들어가기 — 이동줄이 그 역할의 단계만 남는다 */
+  readonly onPickRole: (role: ViewRole | null) => void
   readonly status: string
   /** 지금 데이터로 실제 잰 값 — 없으면 그 자리를 비운다 */
   readonly measured: {
@@ -45,7 +49,9 @@ const SCREENS: readonly Screen[] = [
     Icon: ClipboardList,
     phase: 'collect',
     features: [
+      '명단 엑셀 업로드 — 취합파일.xlsx 를 그대로 넣으면 실제 명단 467명으로 갈아탑니다 (브라우저 안에서만 읽음)',
       '지원자 467명을 학력·직무·전공·수상 기준으로 검색·필터',
+      '엑셀 명부에서는 학점·어학 열이 생기고, 상세에 인적·지원·학력·어학·자격 전 항목이 정리됩니다',
       '지원자별로 면접관을 지정해 신청',
       '팀별 신청 현황과 복수 팀 중복 신청 확인',
       '같은 브라우저면 편성 화면이 신청을 바로 읽습니다 (파일 전달 불필요)',
@@ -62,11 +68,13 @@ const SCREENS: readonly Screen[] = [
     Icon: BriefcaseBusiness,
     phase: 'schedule',
     features: [
-      '엑셀을 끌어다 놓으면 즉시 편성 — 팀마다 컬럼 수(49·52·55)와 면접관 헤더가 달라도 그대로 읽습니다',
+      '엑셀 투입 → 운영 설정 확인 → 「편성하기」 — 팀마다 컬럼 수(49·52·55)와 면접관 헤더가 달라도 그대로 읽습니다',
       '취합파일이 아직 없어도 팀 회신 파일만으로 편성 — 회신이 먼저 오는 실무 순서 그대로',
+      '신청 포털을 쓰면 파일 없이도 신청 데이터를 그대로 이어받아 편성',
       '지금 올린 파일로 무엇이 되고 무엇이 모자란지 업로더가 한 줄로 알려줍니다',
       '표 크기 — 하루 8세션 4조(현행)가 기본이며 10×6 · 14×6 을 한 번에 바꿔 다시 편성',
-      '조건을 바꾸면 저장 없이 바로 다시 편성',
+      '설정을 바꾸면 버튼이 「변경한 설정으로 다시 편성」으로 바뀌어 반영 전 상태가 보입니다',
+      '인쇄용 진행표 — 방별 진행표와 면접위원 개인표를 버튼 하나로 A4 문서로',
       '제약 ①②③④ 위반 건수와 상세 — 하드 제약 ①② 는 항상 0건',
       '최소 소요일의 근거 표시 (예: 미래혁신팀 17건 ÷ 8세션 = 3일)',
       '전체 시간표 격자에서 드래그로 수동 재배치 — 옮기는 즉시 위반 검증',
@@ -200,7 +208,48 @@ const TRACKS = [
   },
 ] as const
 
-export function HomeView({ onNavigate, status, measured }: HomeViewProps) {
+/* LG 가 가장 민감한 것부터 — 지원자 개인정보와 도입 부담. 홈 첫 화면에서 바로 답한다.
+   ⚠️ 전부 사실이어야 한다. 질문 초안 생성만 외부로 나가는 예외까지 그대로 적는다. */
+const TRUST = [
+  {
+    Icon: ShieldCheck,
+    title: '개인정보가 PC 를 떠나지 않습니다',
+    body:
+      '지원자 엑셀·명부·편성 결과가 전부 이 브라우저 안에서만 처리됩니다. 서버가 없어 전송할 곳 자체가 없습니다. ' +
+      '유일한 예외는 질문 초안 생성뿐이며, 그때도 이름·생년월일·학교명은 보내지 않습니다.',
+  },
+  {
+    Icon: WifiOff,
+    title: '오프라인에서도 돕니다',
+    body:
+      '정적 파일이라 한 번 열리면 인터넷이 끊겨도 편성·조정·내보내기가 전부 동작합니다. ' +
+      '망분리·외부망 차단 환경 그대로 쓸 수 있습니다.',
+  },
+  {
+    Icon: PackageCheck,
+    title: '도입 비용이 0에 가깝습니다',
+    body:
+      '서버·DB·설치·계정 발급이 없습니다. 사내 파일서버나 SharePoint 에 폴더째 올리면 배포가 끝나고, ' +
+      '보안 검토 대상도 정적 파일 한 묶음뿐입니다.',
+  },
+  {
+    Icon: BadgeCheck,
+    title: '검증된 상태로 드립니다',
+    body:
+      '하드 제약(학력 분리·면접관 중복) 위반 0건을 화면에서 바로 확인할 수 있고, ' +
+      '단위 검사 127건과 브라우저 끝단 검사가 저장소에 함께 있습니다. 500명 규모 1.5초 실측.',
+  },
+] as const
+
+/** 역할로 들어가기 — 실제 배포에서는 이 문이 사내 SSO·본인 인증 뒤에 붙는다 */
+const ROLES: readonly { role: ViewRole; desc: string }[] = [
+  { role: 'hr', desc: '엑셀 투입 · 편성 · 변경 대응' },
+  { role: 'lead', desc: '지원자 검색 · 면접관 지정' },
+  { role: 'interviewer', desc: '내 일정 · 면접 진행' },
+  { role: 'applicant', desc: '내 면접 일시 · 입장 정보' },
+]
+
+export function HomeView({ onNavigate, onPickRole, status, measured }: HomeViewProps) {
   const open = (screen: Screen) => {
     if (screen.route === 'portal') window.location.href = 'portal/index.html'
     else onNavigate(screen.route)
@@ -212,7 +261,7 @@ export function HomeView({ onNavigate, status, measured }: HomeViewProps) {
         <div className="grid lg:grid-cols-[1.2fr_0.8fr]">
           <div className="px-5 py-7 sm:px-8 sm:py-10">
             <span className="inline-flex rounded-full bg-crimson-soft px-3 py-1 text-[12px] font-semibold text-crimson">
-              역할별 데모
+              서버 없음 · 개인정보 무전송 · 오프라인 동작
             </span>
             <h2 className="portal-copy mt-4 max-w-[650px] text-[30px] leading-[1.25] font-bold tracking-[-0.045em] sm:text-[38px]">
               한 번 만든 면접 일정을
@@ -220,10 +269,35 @@ export function HomeView({ onNavigate, status, measured }: HomeViewProps) {
               각 역할에 맞게 전달합니다
             </h2>
             <p className="portal-copy mt-4 max-w-[640px] text-[15px] leading-relaxed text-muted">
-              같은 편성 결과를 지원자, 면접팀, 실제 면접관, HR 간사가 필요한 범위만 보도록 나눈 데모입니다.
+              같은 편성 결과를 지원자, 면접팀, 실제 면접관, HR 간사가 필요한 범위만 보도록 나눴습니다.
               화면 상단의 ①~⑤ 는 실제 업무 순서입니다 — 팀이 면접관을 지정하는 데서 시작해 면접 진행으로 끝납니다.
-              순서와 상관없이 아무 단계나 바로 열 수 있습니다.
             </p>
+
+            {/* 역할로 들어가기 — 제품의 문. 심사용 전체 보기는 그대로 열려 있다 */}
+            <div data-role-entry className="mt-6">
+              <div className="text-[12px] font-semibold text-muted">역할로 들어가기</div>
+              <div className="mt-2 flex flex-wrap gap-2">
+                {ROLES.map(({ role, desc }) => (
+                  <button
+                    key={role}
+                    type="button"
+                    data-role-pick={role}
+                    onClick={() => onPickRole(role)}
+                    className="group flex min-w-[150px] flex-1 flex-col rounded-md border border-line bg-white px-3 py-2.5 text-left transition-colors hover:border-crimson hover:bg-crimson-soft sm:flex-none"
+                  >
+                    <span className="flex items-center gap-1.5 text-[13px] font-bold group-hover:text-crimson">
+                      {ROLE_LABEL[role]}
+                      <ArrowRight aria-hidden="true" size={13} className="opacity-0 transition-opacity group-hover:opacity-100" />
+                    </span>
+                    <span className="portal-copy mt-0.5 text-[11px] text-muted">{desc}</span>
+                  </button>
+                ))}
+              </div>
+              <p className="portal-copy mt-2 text-[11px] text-muted">
+                역할을 고르면 상단 이동줄이 그 역할이 보는 단계만 남습니다. 실제 배포에서는 이 자리가 사내
+                SSO·지원자 본인 인증 뒤에 붙고, 심사용으로는 「전체 보기」로 언제든 모든 화면을 열 수 있습니다.
+              </p>
+            </div>
           </div>
           <div className="flex flex-col justify-between border-t border-line bg-surface px-5 py-6 lg:border-t-0 lg:border-l lg:px-8">
             <div>
@@ -231,14 +305,36 @@ export function HomeView({ onNavigate, status, measured }: HomeViewProps) {
               <div className="portal-copy mt-2 text-[18px] font-bold">{status}</div>
             </div>
             <p className="portal-copy mt-8 text-[12px] leading-relaxed text-muted">
-              이 화면의 역할 선택기는 데모용입니다. 실제 서비스에서는 사내 계정과 지원자 본인 인증으로 권한을
-              분리합니다.
+              이 데이터도 이 브라우저에만 있습니다 — 새 지원자 엑셀을 넣는 순간부터 반출되는 것이 없습니다.
             </p>
           </div>
         </div>
       </section>
 
       <ImpactBoard {...measured} />
+
+      {/* 왜 이 방식인가 — 채용 데이터는 보안이 먼저다 */}
+      <section data-tour="home-trust" aria-labelledby="trust-heading">
+        <div className="mb-3">
+          <h2 id="trust-heading" className="portal-section-title">
+            채용 데이터라서, 보안이 구조입니다
+          </h2>
+          <p className="portal-copy mt-1 text-[13px] text-muted">
+            기능을 보태서 지킨 것이 아니라 <b>서버를 없애서</b> 지켰습니다 — 새어 나갈 경로 자체가 없습니다.
+          </p>
+        </div>
+        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+          {TRUST.map(({ Icon, title, body }) => (
+            <article key={title} className="portal-panel min-w-0 p-4">
+              <span className="flex size-9 items-center justify-center rounded-md bg-crimson-soft text-crimson">
+                <Icon aria-hidden="true" size={18} strokeWidth={1.9} />
+              </span>
+              <h3 className="mt-3 text-[14px] font-bold leading-snug">{title}</h3>
+              <p className="portal-copy mt-1.5 text-[12px] leading-relaxed text-muted">{body}</p>
+            </article>
+          ))}
+        </div>
+      </section>
 
       {/* 업무 흐름 지도 — 현행 5단계 중 어디를 맡고, 그 구간이 어느 화면인가 */}
       <section data-tour="home-map" aria-labelledby="flow-heading">
