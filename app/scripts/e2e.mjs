@@ -24,7 +24,7 @@ const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } })
 
 /* 화면 안내(진입 팝업)는 처음 한 번 뜬다. 아래 검사들이 그 팝업에 가려지지 않도록
    '이미 봤음' 으로 시작한다 — 안내 자체는 9절에서 새 컨텍스트로 따로 본다. */
-const TOUR_KEYS = ['home', 'admin', 'applicant', 'team', 'interview']
+const TOUR_KEYS = ['home', 'admin', 'applicant', 'team', 'interview', 'portal']
 const seenTours = target =>
   target.addInitScript(keys => {
     for (const k of keys) localStorage.setItem(`tour.seen.${k}`, '1')
@@ -222,6 +222,18 @@ check('포털에서 ② 편성으로 갈 수 있다',
   (await page.locator('.step-chip[href="../#/admin"]').count()) === 1)
 check('포털에서는 ① 이 현재 단계다',
   (await page.locator('.step-chip.is-on').getAttribute('aria-current')) === 'page')
+
+/* HR 화면에서 팀 화면으로 돌아올 수 있는가.
+   app.js 가 HR 화면에서 #team-context 를 통째로 숨긴다(팀 선택은 팀 화면 전용) —
+   역할 탭을 그 안에 두면 돌아올 길이 사라진다. 실제로 한 번 그렇게 만들었다. */
+await page.locator('.role-tab[data-role="hr"]').click()
+await page.waitForTimeout(600)
+check('HR 화면이 열린다', (await page.locator('#app').innerText()).includes('면접 신청 취합 현황'))
+check('HR 화면에서도 역할 탭이 보인다 — 팀 화면으로 돌아올 수 있다',
+  await page.locator('.role-tab[data-role="team"]').isVisible())
+await page.locator('.role-tab[data-role="team"]').click()
+await page.waitForTimeout(600)
+check('팀 화면으로 돌아온다', (await page.locator('#app').innerText()).includes('면접 희망 지원자 찾기'))
 
 /* 넓은 모니터에서 본문이 쪼그라들지 않는가.
    .page 에 폭 제한과 (100vw-1600)/2 패딩이 **둘 다** 걸려 있으면 정렬이 두 번 먹는다 —

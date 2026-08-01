@@ -226,6 +226,8 @@ select:focus-visible,
 .role-tabs {
   display: inline-flex;
   flex: 0 0 auto;
+  /* 오른쪽으로 미는 것은 여기다 — team-context 는 HR 화면에서 사라지므로 기준이 될 수 없다 */
+  margin-inline-start: auto;
   gap: var(--space-1);
   padding: var(--space-1);
   background: var(--surface-soft);
@@ -255,7 +257,6 @@ select:focus-visible,
   flex: 0 0 auto;
   align-items: center;
   gap: var(--space-2);
-  margin-inline-start: auto;
 }
 
 .header-context select {
