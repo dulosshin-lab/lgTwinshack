@@ -235,6 +235,20 @@ await page.locator('.role-tab[data-role="team"]').click()
 await page.waitForTimeout(600)
 check('팀 화면으로 돌아온다', (await page.locator('#app').innerText()).includes('면접 희망 지원자 찾기'))
 
+/* 검색창에 한글이 제대로 들어가는가.
+   예전에는 글자마다 페이지 전체를 innerHTML 로 다시 그려서 **입력 중인 노드가 사라졌다** —
+   한글은 음절이 끝날 때마다 compositionend 가 나므로 조합하던 자모가 날아갔다.
+   진짜 IME 는 흉내낼 수 없으니, 그 원인인 "입력 노드가 살아남는가" 를 직접 본다. */
+await page.evaluate(() => { document.querySelector('#candidate-search').dataset.alive = '1' })
+await page.locator('#candidate-search').fill('컴퓨터')
+await page.waitForTimeout(500)
+check('검색해도 입력 노드가 안 사라진다',
+  (await page.locator('#candidate-search').getAttribute('data-alive')) === '1')
+check('검색어가 그대로 남는다', (await page.locator('#candidate-search').inputValue()) === '컴퓨터')
+check('목록은 걸러진다',
+  Number((await page.locator('.filter-count').innerText()).replace(/[^0-9]/g, '')) < 467,
+  await page.locator('.filter-count').innerText())
+
 /* 넓은 모니터에서 본문이 쪼그라들지 않는가.
    .page 에 폭 제한과 (100vw-1600)/2 패딩이 **둘 다** 걸려 있으면 정렬이 두 번 먹는다 —
    2560px 에서 1600 − 480×2 = 640px 로 무너졌었다. 헤더와 본문의 왼쪽 선도 맞아야 한다. */

@@ -166,7 +166,18 @@
               <button class="button button-secondary" type="button" data-action="reset-filters">필터 초기화</button>
             </div>
           </aside>
-          <section class="panel" aria-labelledby="candidate-list-title">
+          ${candidatePanel(team, filtered, visible, start, totalPages)}
+        </div>
+      </section>`;
+  }
+
+  /* 목록 패널만 따로 만든다 — 검색·필터·페이지 이동은 **이 부분만** 다시 그린다.
+     예전에는 페이지 전체를 innerHTML 로 갈아끼웠는데, 그러면 입력 중인 <input> 노드가
+     통째로 사라진다. 한글은 음절이 끝날 때마다 compositionend 가 나므로 조합 중이던
+     자모가 날아가 "이상하게" 입력됐다. 노드를 살려 두면 IME 가 알아서 맞는다. */
+  function candidatePanel(team, filtered, visible, start, totalPages) {
+    return `
+          <section class="panel" id="candidate-panel" aria-labelledby="candidate-list-title">
             <div class="panel-head">
               <div>
                 <h2 id="candidate-list-title">지원자 목록</h2>
@@ -193,9 +204,28 @@
                   </div>`
                 : ""
             }
-          </section>
-        </div>
-      </section>`;
+          </section>`;
+  }
+
+  /* 목록만 다시 그린다. 필터 칸(검색 input 포함)은 건드리지 않는다 */
+  function renderCandidates() {
+    const team = currentTeam();
+    const filtered = PortalCore.filterCandidates(state.candidates, state.requests, {
+      ...state.filters,
+      teamId: team.id,
+    });
+    const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
+    state.page = Math.min(Math.max(1, state.page), totalPages);
+    const start = (state.page - 1) * pageSize;
+    const visible = filtered.slice(start, start + pageSize);
+
+    const panel = document.querySelector("#candidate-panel");
+    if (!panel) { renderTeam(); return; }
+    panel.outerHTML = candidatePanel(team, filtered, visible, start, totalPages);
+
+    // 필터 칸의 인원수만 따로 맞춘다 (칸 자체는 다시 그리지 않는다)
+    const count = document.querySelector(".filter-count");
+    if (count) count.textContent = `${filtered.length.toLocaleString("ko-KR")}명`;
   }
 
   function candidateTable(candidates) {
@@ -525,8 +555,7 @@
   function applySearch(value) {
     state.filters.query = value;
     state.page = 1;
-    renderTeam();
-    document.querySelector("#candidate-search")?.focus();
+    renderCandidates();
   }
 
   document.querySelectorAll("[data-role]").forEach((button) => {
@@ -580,7 +609,8 @@
     if (!event.target.matches("select[data-filter]")) return;
     state.filters[event.target.dataset.filter] = event.target.value;
     state.page = 1;
-    renderTeam();
+    // 목록만 다시 그린다 — 옆에서 검색어를 치던 중이어도 그 입력이 안 끊긴다
+    renderCandidates();
   });
 
   app.addEventListener("click", (event) => {
@@ -592,11 +622,11 @@
     }
     if (action.dataset.action === "previous-page") {
       state.page -= 1;
-      renderTeam();
+      renderCandidates();
     }
     if (action.dataset.action === "next-page") {
       state.page += 1;
-      renderTeam();
+      renderCandidates();
     }
     if (action.dataset.action === "download-json") downloadJson();
   });

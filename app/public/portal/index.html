@@ -9,11 +9,15 @@
     />
     <title>지원자 면접 신청 포털</title>
     <link rel="icon" href="data:," />
-    <link rel="stylesheet" href="styles.css?v=2" />
-    <script src="core.js?v=2" defer></script>
-    <script src="storage.js?v=2" defer></script>
-    <script src="app.js?v=4" defer></script>
-    <script src="tour.js?v=1" defer></script>
+    <!-- ⚠️ 아래 ?v= 는 캐시 무효화용이다. **파일을 고치면 그 파일의 숫자를 올린다.**
+         안 올리면 담당자 브라우저가 옛 파일을 계속 쓴다 — 실제로 styles.css 를 크게 고치고
+         v 를 안 올려서, 새로 빌드했는데도 헤더가 옛 모양으로 보이는 일이 있었다.
+         storage.js 는 더 위험하다: 옛 버전은 IndexedDB 를 v1 로 열어 포털이 통째로 죽는다. -->
+    <link rel="stylesheet" href="styles.css?v=26dd41c4" />
+    <script src="core.js?v=229c301b" defer></script>
+    <script src="storage.js?v=239d223e" defer></script>
+    <script src="app.js?v=5947dcef" defer></script>
+    <script src="tour.js?v=51894a8c" defer></script>
   </head>
   <body>
     <div class="app-shell">
