@@ -223,6 +223,29 @@ check('포털에서 ② 편성으로 갈 수 있다',
 check('포털에서는 ① 이 현재 단계다',
   (await page.locator('.step-chip.is-on').getAttribute('aria-current')) === 'page')
 
+/* 넓은 모니터에서 본문이 쪼그라들지 않는가.
+   .page 에 폭 제한과 (100vw-1600)/2 패딩이 **둘 다** 걸려 있으면 정렬이 두 번 먹는다 —
+   2560px 에서 1600 − 480×2 = 640px 로 무너졌었다. 헤더와 본문의 왼쪽 선도 맞아야 한다. */
+{
+  const wide = await browser.newContext({ viewport: { width: 2560, height: 900 } })
+  await seenTours(wide)
+  const pw = await wide.newPage()
+  await pw.goto(`${BASE}/portal/index.html`, { waitUntil: 'networkidle' })
+  await pw.waitForSelector('.data-table', { timeout: 60_000 })
+  const box = await pw.evaluate(() => {
+    const page = document.querySelector('.page')
+    const cs = getComputedStyle(page)
+    return {
+      inner: Math.round(page.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)),
+      bodyLeft: Math.round(document.querySelector('.filter-rail').getBoundingClientRect().left),
+      headLeft: Math.round(document.querySelector('.app-header .product-title').getBoundingClientRect().left),
+    }
+  })
+  check('넓은 화면에서 포털 본문이 안 쪼그라든다', box.inner >= 1500, `본문 ${box.inner}px`)
+  check('헤더와 본문의 왼쪽 선이 맞는다', box.bodyLeft === box.headLeft, `${box.headLeft} / ${box.bodyLeft}`)
+  await wide.close()
+}
+
 // ---------- 8. 파일 조합 — 무엇이 있어야 편성이 되나 ----------
 /* 두 파일이 하는 일이 다르다. 회신 파일은 "누가·어느 팀이·누가 면접관인가"(편성의 짝),
    취합파일은 "그 사람이 누구인가"(성명·학력). 짝이 없으면 편성 자체가 성립하지 않는다.
