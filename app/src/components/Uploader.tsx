@@ -97,20 +97,20 @@ export function Uploader({ files, onDone }: Props) {
         void take(e.dataTransfer.files)
       }}
       data-tour="upload"
-      className={cn('portal-panel border-dashed p-4', over ? 'border-crimson bg-crimson-soft' : 'border-line')}
+      className={cn('portal-panel border-dashed p-3', over ? 'border-crimson bg-crimson-soft' : 'border-line')}
     >
-      <div className="flex flex-wrap items-center gap-3">
-        <span className="flex size-10 shrink-0 items-center justify-center rounded-md bg-crimson-soft text-crimson">
-          <UploadCloud aria-hidden="true" size={19} />
+      <div className="flex flex-wrap items-center gap-2">
+        <span className="flex size-8 shrink-0 items-center justify-center rounded-md bg-crimson-soft text-crimson">
+          <UploadCloud aria-hidden="true" size={16} />
         </span>
-        <div className="min-w-0 flex-1 text-[13px] font-semibold leading-tight">
+        <div className="min-w-0 flex-1 text-[12px] font-semibold leading-tight">
           엑셀 파일
-          <div className="portal-copy mt-1 text-[11px] font-normal text-muted">취합파일과 희망지원자 파일을 놓으세요.</div>
+          <div className="portal-copy mt-0.5 text-[11px] font-normal text-muted">취합파일과 희망지원자 파일을 놓으세요.</div>
         </div>
         <Button
           variant="outline"
           size="sm"
-          className="shrink-0"
+          className="h-8 min-h-0 shrink-0"
           disabled={busy}
           onClick={() => input.current?.click()}
         >
@@ -141,16 +141,17 @@ export function Uploader({ files, onDone }: Props) {
         </div>
       )}
       {files.length > 0 && (
-        <div className="mt-3 max-h-48 space-y-1 overflow-y-auto border-t border-line pt-3">
+        /* 파일이 많아도 사이드바를 다 먹지 않는다 — 목록만 안에서 스크롤된다 */
+        <div className="mt-2 max-h-16 space-y-0.5 overflow-y-auto border-t border-line pt-2">
           {files.map(f => (
-            <span key={f} className="group flex min-h-8 items-center gap-2 rounded-sm bg-surface px-2 text-[10px]">
+            <span key={f} className="group flex min-h-6 items-center gap-2 rounded-sm bg-surface px-2 text-[10px]">
               <span className="min-w-0 flex-1 truncate" title={f}>{f}</span>
               <button
-                className="flex size-7 shrink-0 items-center justify-center rounded-sm text-muted transition-colors hover:bg-white hover:text-crimson"
+                className="flex size-6 shrink-0 items-center justify-center rounded-sm text-muted transition-colors hover:bg-white hover:text-crimson"
                 aria-label={`${f} 삭제`}
                 onClick={() => void remove(f)}
               >
-                <X aria-hidden="true" size={13} />
+                <X aria-hidden="true" size={12} />
               </button>
             </span>
           ))}

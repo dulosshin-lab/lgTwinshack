@@ -33,6 +33,10 @@ import { loadPayload } from '@/io/dataset'
    자동 산출(6조)과 소요일이 같으면서 회의실을 둘 덜 쓴다. 조 수는 화면에서 언제든 바꾼다. */
 const DEFAULTS: Cfg = { ...Sched.DEFAULT_CFG, rooms: 4, days: 0, sessions: 8, amSessions: 4 }
 
+/* 「편성하기」를 누르기 전에는 엔진에 아무도 넘기지 않는다.
+   참조가 매번 새로 만들어지면 useSchedule 이 헛도니 모듈 상수로 고정한다. */
+const NO_APPS: never[] = []
+
 /** 간사 화면에서 아직 데이터가 없을 때. 왼쪽 업로더는 그대로 보인다 */
 function EmptyState() {
   return (
@@ -41,8 +45,27 @@ function EmptyState() {
       <p className="portal-copy mt-2 text-[13px] text-muted">
         왼쪽에 취합파일과 희망지원자 엑셀을 끌어다 놓으세요.
         <br />
-        신청 포털을 쓰신다면 포털에서 받은 .json 을 놓아도 됩니다.
+        신청 포털을 쓰신다면 포털에서 신청을 받거나 내보낸 .json 을 놓아도 됩니다.
       </p>
+    </div>
+  )
+}
+
+/** 데이터는 읽었고 아직 편성 전 — 운영 설정을 확인하고 「편성하기」를 누르는 자리 */
+function ReadyState({ payload, onRun }: { payload: Payload; onRun: () => void }) {
+  return (
+    <div data-admin-ready className="portal-panel px-5 py-12 text-center">
+      <div className="portal-eyebrow">편성 대기</div>
+      <div className="mt-2 text-[17px] font-bold">
+        지원자 {payload.apps.length}명 · 신청 {payload.meta.requests_matched}건을 읽었습니다
+      </div>
+      <p className="portal-copy mt-2 text-[13px] text-muted">
+        왼쪽 <strong>운영 설정</strong>(시작일 · 표 크기 · 제약)을 확인한 뒤{' '}
+        <strong>편성하기</strong>를 누르면 표가 만들어집니다.
+      </p>
+      <Button className="mt-5" size="lg" onClick={onRun}>
+        편성하기
+      </Button>
     </div>
   )
 }
@@ -54,18 +77,34 @@ export default function App() {
   const [loading, setLoading] = useState(true)
   const [loadError, setLoadError] = useState<string | null>(null)
   const [cfg, setCfg] = useState<Cfg>(DEFAULTS)
+  /* 「편성하기」를 눌렀을 때의 설정 스냅샷. null 이면 아직 편성 전이다.
+     엑셀을 올리면 null 로 돌아간다 — 담당자가 운영 설정을 확인하고 버튼을 눌러야 표가 생긴다.
+     이미 데이터가 있던 브라우저에서는 처음 열 때 기본값으로 바로 편성한다 (아래 load). */
+  const [applied, setApplied] = useState<Cfg | null>(null)
   const [masked, setMasked] = useState(false)
   const [links, setLinks] = useState(getLinks)
 
   /* 서버 시절에는 /api/applicants · /api/files 를 불렀다.
-     이제 같은 일을 브라우저 안에서 한다 — 엑셀 원본은 IndexedDB 에 있다. */
-  const load = useCallback(async () => {
+     이제 같은 일을 브라우저 안에서 한다 — 엑셀 원본은 IndexedDB 에 있다.
+     autoRun — 첫 진입에서 데이터가 이미 있으면 버튼 없이 바로 편성한다
+     (새로고침할 때마다 편성하기를 다시 누르게 하지 않는다). */
+  const load = useCallback(async (opts?: { autoRun?: boolean }) => {
     setLoading(true)
     setLoadError(null)
     try {
       const names = await listFiles()
       setFiles(names)
-      setPayload(names.length ? await loadPayload() : null)
+      /* 엑셀이 없어도 신청 포털 데이터가 있을 수 있다 — 항상 파이프라인에 물어본다.
+         (전에는 파일 0개면 바로 null 이라, 같은 PC 의 포털 신청이 화면에 안 잡혔다) */
+      let p: Payload | null = null
+      try {
+        p = await loadPayload()
+      } catch (e) {
+        if (names.length) throw e            // 파일이 있는데 못 읽었다 — 진짜 오류다
+        p = null                             // 파일도 신청도 없다 — 빈 화면이 맞다
+      }
+      setPayload(p)
+      if (opts?.autoRun && p) setApplied(a => a ?? { ...DEFAULTS })
     } catch (e) {
       setLoadError(e instanceof Error ? e.message : String(e))
       setPayload(null)
@@ -75,18 +114,40 @@ export default function App() {
   }, [])
 
   useEffect(() => {
+    void load({ autoRun: true })
+  }, [load])
+
+  /* 데이터가 바뀌었다(업로드·삭제·백업 복원) — 표를 접고 편성하기를 다시 거치게 한다 */
+  const onDataChanged = useCallback(() => {
+    setApplied(null)
     void load()
   }, [load])
 
+  /** 지금 화면의 운영 설정으로 편성한다 — 왼쪽 하단 「편성하기」가 부른다 */
+  const runSchedule = useCallback(() => {
+    setApplied(structuredClone(cfg))
+  }, [cfg])
+
+  /* 편성에 실제로 쓰는 설정 — 편성 전에는 화면 편집값을 그대로 미리보기(하한 계산 등)에 쓴다 */
+  const cfgRun = applied ?? cfg
+  /* 편성하기를 누른 뒤 설정을 바꾸면 표와 어긋난다 — 버튼이 「다시 편성」으로 바뀐다 */
+  const dirty = useMemo(
+    () => applied !== null && JSON.stringify(applied) !== JSON.stringify(cfg),
+    [applied, cfg],
+  )
+
   /* A절 변경 대응 — 확정 통보분과 취소·추가·교체를 여기서 정하고,
      그 결과(대상 명단 · 고정 좌표)를 그대로 편성에 넘긴다. 엔진은 손대지 않는다. */
-  const ch = useChange(payload, cfg)
+  const ch = useChange(payload, cfgRun)
   const cfgPinned = useMemo<Cfg>(
-    () => ({ ...cfg, pinned: ch.pins.length ? ch.pins : null }),
-    [cfg, ch.pins],
+    () => ({ ...cfgRun, pinned: ch.pins.length ? ch.pins : null }),
+    [cfgRun, ch.pins],
   )
-  const auto = useSchedule(ch.apps, cfgPinned)
+  /* 편성 전에는 엔진에 빈 명단을 넘긴다 — 표도 검증도 만들지 않는다 */
+  const auto = useSchedule(applied ? ch.apps : NO_APPS, cfgPinned)
   const m = useManual(ch.apps, cfgPinned, auto.result)
+  /* 소요일 하한은 편성 전에도 보여준다 — 설정을 확인하는 단계에서 필요한 숫자다 */
+  const minPreview = useMemo(() => Sched.minDays(ch.apps, cfgRun), [ch.apps, cfgRun])
 
   /* 수동 편집 중이면 그 격자를 기준으로 검증·블록을 다시 계산한다.
      뷰는 자동/수동을 구분하지 않는다 — state.result 하나만 본다. */
@@ -225,34 +286,55 @@ export default function App() {
           <aside
             data-admin-settings-sidebar
             aria-label="운영 설정"
-            className="portal-panel no-print max-h-[420px] overflow-hidden xl:sticky xl:top-4 xl:max-h-[calc(100dvh-9.5rem)]"
+            className="portal-panel no-print flex max-h-[560px] flex-col overflow-hidden xl:sticky xl:top-4 xl:max-h-[calc(100dvh-9.5rem)]"
           >
-            <div className="border-b border-line px-4 py-3">
+            <div className="border-b border-line px-4 py-2.5">
               <h2 className="text-[15px] font-bold">운영 설정</h2>
-              <p className="portal-copy mt-1 text-[11px] text-muted">
+              <p className="portal-copy mt-0.5 text-[11px] text-muted">
                 {state.result
-                  ? `${cfg.startDate} · ${cfg.sessions}세션 · ${state.result.cfg.rooms}조`
-                  : '엑셀을 올리면 편성이 시작됩니다'}
+                  ? `${cfgRun.startDate} · ${cfgRun.sessions}세션 · ${state.result.cfg.rooms}조`
+                  : payload
+                    ? '설정을 확인한 뒤 아래 「편성하기」를 누르세요'
+                    : '엑셀을 올리면 편성을 시작할 수 있습니다'}
               </p>
             </div>
-            <div className="max-h-[352px] space-y-3 overflow-y-auto bg-surface p-3 xl:max-h-[calc(100dvh-13.75rem)]">
-              <Uploader files={files} onDone={() => void load()} />
+            <div className="min-h-0 flex-1 space-y-2 overflow-y-auto bg-surface p-2">
+              <Uploader files={files} onDone={onDataChanged} />
+              {payload && (
+                <ParamPanel
+                  cfg={cfg}
+                  set={set}
+                  min={minPreview}
+                  rooms={state.result?.cfg.rooms ?? (typeof cfgRun.rooms === 'number' ? cfgRun.rooms : 4)}
+                  links={links}
+                  onLink={onLink}
+                  onReset={() => setCfg(DEFAULTS)}
+                />
+              )}
               {state.result && payload && (
                 <>
-                  <ParamPanel
-                    cfg={cfg}
-                    set={set}
-                    min={state.min}
-                    rooms={state.result.cfg.rooms}
-                    links={links}
-                    onLink={onLink}
-                    onReset={() => setCfg(DEFAULTS)}
-                  />
                   <ChangeBar ch={ch} result={state.result} payload={payload} masked={masked} />
                   <ManualBar m={m} movedNames={movedNames} />
                 </>
               )}
-              <BackupBar onDone={() => void load()} />
+              <BackupBar onDone={onDataChanged} />
+            </div>
+            {/* 왼쪽 하단 고정 — 엑셀 투입 → 설정 확인 → 편성하기. 표는 이 버튼이 만든다 */}
+            <div className="border-t border-line bg-white p-3">
+              {dirty && (
+                <p className="portal-copy mb-2 rounded-md bg-warning-soft px-3 py-2 text-[11px] leading-snug text-warning">
+                  설정이 바뀌었습니다 — 다시 편성해야 표에 반영됩니다.
+                </p>
+              )}
+              <Button
+                data-run-schedule
+                className="w-full"
+                size="lg"
+                disabled={!payload}
+                onClick={runSchedule}
+              >
+                {applied ? (dirty ? '변경한 설정으로 다시 편성' : '다시 편성하기') : '편성하기'}
+              </Button>
             </div>
           </aside>
           <main className="min-w-0 space-y-3">
@@ -280,6 +362,8 @@ export default function App() {
                   hintsFor={m.hintsFor}
                 />
               </>
+            ) : payload && !applied ? (
+              <ReadyState payload={payload} onRun={runSchedule} />
             ) : (
               !state.blocked && <EmptyState />
             )}
@@ -296,9 +380,13 @@ export default function App() {
       ) : (
         !state.blocked && (
           <div className="portal-panel px-5 py-12 text-center">
-            <div className="text-[15px] font-semibold">편성할 일정 데이터가 없습니다</div>
+            <div className="text-[15px] font-semibold">
+              {payload ? '아직 편성 전입니다' : '편성할 일정 데이터가 없습니다'}
+            </div>
             <p className="portal-copy mt-2 text-[13px] text-muted">
-              HR 간사 화면에서 엑셀을 올리거나 신청 포털에서 신청을 받으세요.
+              {payload
+                ? 'HR 간사 화면에서 운영 설정을 확인하고 「편성하기」를 누르면 여기에 일정이 나타납니다.'
+                : 'HR 간사 화면에서 엑셀을 올리거나 신청 포털에서 신청을 받으세요.'}
             </p>
             <Button className="mt-4" onClick={() => navigate('admin')}>
               HR 간사 화면 열기

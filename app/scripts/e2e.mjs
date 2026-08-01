@@ -74,10 +74,14 @@ await more.nth(1).click()                       // 다시 접는다
 // ---------- 2. 엑셀 업로드 ----------
 await page.goto(`${BASE}/#/admin`, { waitUntil: 'networkidle' })
 check('데이터가 없어도 업로더가 보인다', await page.locator('text=취합파일과 희망지원자 파일을 놓으세요').isVisible())
-check('데이터가 없어도 백업 패널이 보인다', await page.locator('text=정기적으로 내려받아').isVisible())
+/* 백업은 접힌 요약줄로 보인다 — 펼치면 안내와 버튼이 나온다 */
+check('데이터가 없어도 백업 패널이 보인다', await page.locator('[data-tour="backup"]').isVisible())
+await page.locator('[data-tour="backup"] summary').click()
+check('백업을 펼치면 내려받기 안내가 보인다', await page.locator('text=정기적으로 내려받아').isVisible())
+await page.locator('[data-tour="backup"] summary').click()
 
 await page.locator('input[type=file][accept=".xlsx,.json"]').setInputFiles(xlsx.map(n => path.join(DATA, n)))
-// 편성 완료까지 기다린다 (상단 요약 문자열이 채워진다)
+// 읽기 완료까지 기다린다 (상단 요약 문자열이 채워진다)
 await page.waitForSelector('text=/대상 \\d+명/', { timeout: 120_000 })
 
 const side = await page.locator('aside').innerText()
@@ -90,6 +94,22 @@ check('파일 8개', summary.includes('파일 8개'), summary)
 check('요청 109건', summary.includes('요청 109건'))
 check('매칭 69건', summary.includes('매칭 69건'))
 check('대상 60명', summary.includes('대상 60명'))
+
+/* 새 흐름 — 엑셀을 올려도 표는 아직 없다. 운영 설정을 확인하고
+   왼쪽 하단 「편성하기」를 눌러야 표가 만들어진다. */
+check('업로드 직후에는 편성 대기다', (await page.locator('[data-admin-ready]').count()) === 1)
+check('업로드 직후에는 표가 없다', (await page.locator('[data-admin-slot-card]').count()) === 0)
+/* 운영 설정이 스크롤 없이 다 보이는가 — 접이식(제약·Webex·백업)과 압축 배치의 목적이다 */
+{
+  const sb = await page.evaluate(() => {
+    const el = document.querySelector('[data-admin-settings-sidebar] .overflow-y-auto')
+    return { scroll: el.scrollHeight, client: el.clientHeight }
+  })
+  check('운영 설정이 스크롤 없이 보인다', sb.scroll <= sb.client + 2, `${sb.scroll}px / ${sb.client}px`)
+}
+await page.locator('aside [data-run-schedule]').click()
+await page.waitForSelector('[data-admin-slot-card]', { timeout: 120_000 })
+check('편성하기를 누르면 표가 생긴다 (60명)', (await page.locator('[data-admin-slot-card]').count()) === 60)
 
 // ---------- 3. 편성 결과 ----------
 /* 화면 기본값은 1일 8세션(현행 운영)이라 하한이 3일이다.
@@ -249,6 +269,30 @@ check('목록은 걸러진다',
   Number((await page.locator('.filter-count').innerText()).replace(/[^0-9]/g, '')) < 467,
   await page.locator('.filter-count').innerText())
 
+/* 명단 엑셀 업로드 — ① 화면이 취합파일(54컬럼)을 브라우저 안에서 직접 읽는다.
+   zip 해제(DecompressionStream)와 XML 해석(DOMParser)은 브라우저 전용이라 여기서만 검증된다. */
+await page.setInputFiles('input[type=file][accept=".xlsx"]', path.join(DATA, '취합파일.xlsx'))
+await page.waitForFunction(
+  () => document.querySelector('.page-actions')?.innerText.includes('취합파일.xlsx'), null, { timeout: 60_000 })
+check('취합파일을 올리면 실제 명부 467명으로 갈아탄다',
+  (await page.locator('.page-actions').innerText()).includes('467'))
+const rosterHeads = (await page.locator('.data-table thead').innerText()).replace(/\s+/g, ' ')
+check('엑셀 명부에서는 학점·어학 열이 생긴다',
+  rosterHeads.includes('학점') && rosterHeads.includes('어학'), rosterHeads)
+
+await page.locator('[data-action="open-candidate"]').first().click()
+await page.waitForSelector('#candidate-detail .detail-section')
+const rosterDetail = await page.locator('#candidate-detail').innerText()
+check('상세에 인적·학력·어학 항목이 묶여 나온다',
+  rosterDetail.includes('생년월일') && rosterDetail.includes('환산 학점') && rosterDetail.includes('어학'))
+check('엑셀 날짜가 일련값이 아니라 날짜로 보인다', /\d{4}-\d{2}-\d{2}/.test(rosterDetail))
+await page.locator('#dialog-dismiss').click()
+
+await page.locator('[data-action="reset-roster"]').click()
+await page.waitForFunction(
+  () => document.querySelector('.page-actions')?.innerText.includes('샘플 명단'), null, { timeout: 60_000 })
+check('샘플 명단으로 되돌아온다', true)
+
 /* 넓은 모니터에서 본문이 쪼그라들지 않는가.
    .page 에 폭 제한과 (100vw-1600)/2 패딩이 **둘 다** 걸려 있으면 정렬이 두 번 먹는다 —
    2560px 에서 1600 − 480×2 = 640px 로 무너졌었다. 헤더와 본문의 왼쪽 선도 맞아야 한다. */
@@ -291,17 +335,51 @@ check('목록은 걸러진다',
   check('취합파일만으로는 편성되지 않는다', (await p2.locator('[data-admin-slot-card]').count()) === 0)
 
   await p2.locator('input[type=file][accept=".xlsx,.json"]').setInputFiles(teamOnly.map(n => path.join(DATA, n)))
-  await p2.waitForSelector('[data-admin-slot-card]', { timeout: 60_000 })
+  /* 취합파일만 있던 상태도 '편성 대기' 라서, 회신 파일 파싱이 끝난 것은 요약 숫자로 확인한다 */
+  await p2.waitForSelector('text=대상 60명', { timeout: 60_000 })
   check('둘 다 있으면 대상 60명', (await p2.locator('header').first().innerText()).includes('대상 60명'))
+  await p2.locator('aside [data-run-schedule]').click()
+  await p2.waitForSelector('[data-admin-slot-card]', { timeout: 60_000 })
 
-  // 이제 취합파일만 뺀다 — 회신 파일이 지원자 정보를 이고 있어 편성이 유지되어야 한다
+  // 이제 취합파일만 뺀다 — 회신 파일이 지원자 정보를 이고 있어 편성이 유지되어야 한다.
+  // 파일이 바뀌었으므로 표가 접히고, 편성하기를 다시 눌러 같은 60명이 나와야 한다.
   await p2.locator(`[aria-label="${master[0]} 삭제"]`).click()
-  await p2.waitForTimeout(1500)
+  await p2.waitForSelector('[data-admin-ready]', { timeout: 60_000 })
+  await p2.locator('aside [data-run-schedule]').click()
+  await p2.waitForSelector('[data-admin-slot-card]', { timeout: 60_000 })
   check('취합파일이 없어도 회신 파일만으로 편성된다',
     (await p2.locator('[data-admin-slot-card]').count()) === 60,
     `${await p2.locator('[data-admin-slot-card]').count()}명`)
   check('취합파일 없이 읽고 있다는 것을 알려준다',
     (await p2.locator('[data-uploader-hint="info"]').innerText()).includes('취합파일 없이'))
+  await ctx.close()
+}
+
+// ---------- 8-b. ① 포털 → ② 편성 — 파일 없이 이어진다 ----------
+/* 같은 브라우저에서 포털이 명부·신청을 IndexedDB 에 두므로, 편성 화면은 엑셀 없이 그것을 읽는다.
+   (전에는 파일 0개면 신청 경로를 시도조차 안 해서 이 흐름이 끊겨 있었다) */
+{
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 1000 } })
+  await seenTours(ctx)
+  const p4 = await ctx.newPage()
+  await p4.goto(`${BASE}/portal/index.html`, { waitUntil: 'networkidle' })
+  await p4.waitForSelector('.data-table', { timeout: 60_000 })
+  await p4.setInputFiles('input[type=file][accept=".xlsx"]', path.join(DATA, '취합파일.xlsx'))
+  await p4.waitForFunction(
+    () => document.querySelector('.page-actions')?.innerText.includes('467'), null, { timeout: 60_000 })
+  await p4.locator('[data-action="open-candidate"]').first().click()
+  await p4.waitForSelector('#candidate-detail .detail-section')
+  await p4.locator('#interviewers').fill('정면접, 오면접')
+  await p4.locator('#request-save').click()
+  await p4.waitForTimeout(600)
+
+  await p4.goto(`${BASE}/#/admin`, { waitUntil: 'networkidle' })
+  await p4.waitForSelector('[data-admin-ready], [data-admin-slot-card]', { timeout: 60_000 })
+  check('포털 신청이 엑셀 없이 편성 대상으로 잡힌다',
+    /대상 \d+명/.test(await p4.locator('header').first().innerText()))
+  if (await p4.locator('[data-admin-ready]').count()) await p4.locator('aside [data-run-schedule]').click()
+  await p4.waitForSelector('[data-admin-slot-card]', { timeout: 60_000 })
+  check('포털 신청만으로 표가 만들어진다', (await p4.locator('[data-admin-slot-card]').count()) >= 1)
   await ctx.close()
 }
 
@@ -312,8 +390,8 @@ check('목록은 걸러진다',
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 1000 } })
   const p3 = await ctx.newPage()
   await p3.goto(`${BASE}/#/admin`, { waitUntil: 'networkidle' })
+  /* 파일 넣기는 팝업이 떠 있어도 된다 — input 은 포인터를 안 쓴다 */
   await p3.locator('input[type=file][accept=".xlsx,.json"]').setInputFiles(xlsx.map(n => path.join(DATA, n)))
-  await p3.waitForSelector('[data-admin-slot-card]', { timeout: 120_000 })
 
   await p3.waitForSelector('[data-tour-intro]', { timeout: 10_000 })
   const intro = await p3.locator('[data-tour-intro]').innerText()
@@ -321,6 +399,9 @@ check('목록은 걸러진다',
     intro.replace(/\s+/g, ' ').slice(0, 60))
   check('이 화면에서 볼 것을 짚어 준다', intro.includes('격자'))
 
+  /* 엑셀 파싱이 끝나 사이드바(업로드·표 크기·편성하기)가 그려진 뒤에 둘러보기를 시작한다 —
+     파싱 중에는 그 대상들이 없어 안내가 뒷 단계로 건너뛴다 */
+  await p3.waitForSelector('[data-admin-ready]', { timeout: 120_000 })
   await p3.locator('[data-tour-start]').click()
   await p3.waitForSelector('[data-tour-bubble]')
   check('둘러보기가 UI 를 가리킨다', (await p3.locator('[data-tour-ring]').count()) === 1)
@@ -334,6 +415,10 @@ check('목록은 걸러진다',
   await p3.keyboard.press('Escape')
   await p3.waitForTimeout(300)
   check('Esc 로 닫힌다', (await p3.locator('[data-tour-bubble]').count()) === 0)
+
+  /* 안내를 닫았으니 이제 편성한다 — 새로고침 후에는 자동으로 다시 편성되는 것도 본다 */
+  await p3.locator('aside [data-run-schedule]').click()
+  await p3.waitForSelector('[data-admin-slot-card]', { timeout: 120_000 })
 
   await p3.reload({ waitUntil: 'networkidle' })
   await p3.waitForSelector('[data-admin-slot-card]', { timeout: 120_000 })

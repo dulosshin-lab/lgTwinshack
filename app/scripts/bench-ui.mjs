@@ -46,9 +46,11 @@ console.log(`\n  화면 규모 측정 — 합성 ${N}명 · 엑셀 ${xlsx.length
 
 await page.goto(`${BASE}/#/admin`, { waitUntil: 'networkidle' })
 
-// ① 엑셀 투입 → 첫 격자
+// ① 엑셀 투입 → 편성하기 → 첫 격자 (표는 왼쪽 하단 「편성하기」가 만든다)
 let t0 = Date.now()
 await page.locator('input[type=file][accept=".xlsx,.json"]').setInputFiles(xlsx.map(n => path.join(DIR, n)))
+await page.waitForSelector('[data-admin-ready]', { timeout: 300_000 })
+await page.locator('aside [data-run-schedule]').click()
 await page.waitForSelector('[data-admin-slot-card]', { timeout: 300_000 })
 const tLoad = Date.now() - t0
 
@@ -68,17 +70,19 @@ console.log(
   (width.scroll > width.client ? '  → 가로 스크롤 필요' : '  → 한 화면에 들어감'),
 )
 
-// ③ 파라미터 변경 → 다시 그리기 (표 크기 10×6)
-t0 = Date.now()
+// ③ 파라미터 변경 → 다시 편성 (표 크기 10×6 → 편성하기)
 await page.locator('[data-param-size="wide"]').click()
+t0 = Date.now()
+await page.locator('aside [data-run-schedule]').click()
 await page.waitForFunction(
   () => document.querySelectorAll('[data-admin-slot-card]').length > 0 &&
-        document.querySelector('aside').innerText.includes('10세션'),
+        document.querySelector('[data-admin-settings-sidebar]').innerText.includes('10세션'),
   null, { timeout: 120_000 },
 ).catch(() => {})
 await page.waitForTimeout(200)
 t('표 크기 변경 → 다시 편성', Date.now() - t0, `${await page.locator('[data-admin-day]').count()}일치`)
 await page.locator('[data-param-size="current"]').click()
+await page.locator('aside [data-run-schedule]').click()
 await page.waitForTimeout(600)
 
 // ④ A절 — 1일차 확정 → 지원자 취소 → 재편성

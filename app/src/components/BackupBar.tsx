@@ -26,15 +26,19 @@ export function BackupBar({ onDone }: Props) {
     }
   }
 
+  /* 자주 안 쓰는 패널이라 접어 둔다 — 요약줄만으로 "브라우저에만 있다" 는 경고가 보인다 */
   return (
-    <div data-tour="backup" className="portal-panel p-4">
-      <div className="text-[13px] font-semibold leading-tight">
+    <details data-tour="backup" className="group portal-panel">
+      <summary className="flex min-h-8 cursor-pointer list-none items-center gap-2 px-3 text-[12px] font-bold [&::-webkit-details-marker]:hidden">
+        <span aria-hidden="true" className="text-[9px] text-muted transition-transform group-open:rotate-90">▶</span>
         백업
-        <div className="portal-copy mt-1 text-[11px] font-normal text-muted">
+        <span className="ml-auto min-w-0 truncate text-[10px] font-normal text-muted">이 브라우저에만 저장됩니다</span>
+      </summary>
+      <div className="border-t border-line px-3 pb-3">
+        <p className="portal-copy mt-2 text-[11px] text-muted">
           엑셀·메모·버전이 이 브라우저에만 있습니다. 정기적으로 내려받아 두세요.
-        </div>
-      </div>
-      <div className="mt-3 flex flex-wrap gap-2">
+        </p>
+        <div className="mt-2 flex flex-wrap gap-2">
         <Button
           variant="outline"
           size="sm"
@@ -83,8 +87,9 @@ export function BackupBar({ onDone }: Props) {
         >
           비우기
         </Button>
+        </div>
+        {msg && <div className="portal-copy mt-3 rounded-md bg-surface px-3 py-2 text-[11px] text-muted">{msg}</div>}
       </div>
-      {msg && <div className="portal-copy mt-3 rounded-md bg-surface px-3 py-2 text-[11px] text-muted">{msg}</div>}
-    </div>
+    </details>
   )
 }
