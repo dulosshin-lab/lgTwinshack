@@ -221,7 +221,7 @@ export function HomeView({ onNavigate, status, measured }: HomeViewProps) {
             </h2>
             <p className="portal-copy mt-4 max-w-[640px] text-[15px] leading-relaxed text-muted">
               같은 편성 결과를 지원자, 면접팀, 실제 면접관, HR 간사가 필요한 범위만 보도록 나눈 데모입니다.
-              화면 상단의 ①~⑤ 는 실제 업무 순서입니다 — 신청·페어링에서 시작해 면접 진행으로 끝납니다.
+              화면 상단의 ①~⑤ 는 실제 업무 순서입니다 — 팀이 면접관을 지정하는 데서 시작해 면접 진행으로 끝납니다.
               순서와 상관없이 아무 단계나 바로 열 수 있습니다.
             </p>
           </div>

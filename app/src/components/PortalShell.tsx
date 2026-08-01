@@ -18,7 +18,7 @@ interface PortalShellProps {
 /* 상단 이동줄은 **업무 순서**다 — 역할 목록이 아니다.
    순서만 바꾸면 여전히 역할 목록으로 읽히므로 번호를 붙였다.
 
-     ①②  일정을 만든다   (신청·페어링 → 편성)
+     ①②  일정을 만든다   (팀이 면접관을 지정 → 편성)
      ③④⑤ 각자에게 전달한다 (지원자 · 면접팀 · 면접 진행)
 
    HomeView 의 collect / schedule / deliver 와 같은 구분이고, 그 경계에 점선을 둔다.
@@ -31,7 +31,7 @@ type Step =
   | { n: number; label: string; href: string; phase: 'make' }
 
 const STEPS: readonly Step[] = [
-  { n: 1, label: '신청·페어링', href: 'portal/index.html', phase: 'make' },
+  { n: 1, label: '면접관 지정', href: 'portal/index.html', phase: 'make' },
   { n: 2, label: '편성', route: 'admin', phase: 'make' },
   { n: 3, label: '지원자 일정', route: 'applicant', phase: 'deliver' },
   { n: 4, label: '면접팀 일정', route: 'team', phase: 'deliver' },

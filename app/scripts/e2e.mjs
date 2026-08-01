@@ -204,7 +204,7 @@ await page.screenshot({ path: path.join(SHOTS, '4-portal.png'), fullPage: true }
 await page.goto(`${BASE}/#/admin`, { waitUntil: 'networkidle' })
 await page.waitForSelector('nav[aria-label="업무 순서"]')
 const navText = (await page.locator('nav[aria-label="업무 순서"]').innerText()).replace(/\s+/g, ' ').trim()
-check('상단 이동줄이 업무 순서다', navText === '홈 1 신청·페어링 ↗ 2 편성 3 지원자 일정 4 면접팀 일정 5 면접 진행', navText)
+check('상단 이동줄이 업무 순서다', navText === '홈 1 면접관 지정 ↗ 2 편성 3 지원자 일정 4 면접팀 일정 5 면접 진행', navText)
 check('만드는 구간과 전달 구간 사이에 경계가 있다',
   (await page.locator('[data-nav-phase-break]').count()) === 1)
 check('① 은 신청 포털로 나간다', (await page.locator('[data-nav-step="1"]').getAttribute('href')) === 'portal/index.html')
