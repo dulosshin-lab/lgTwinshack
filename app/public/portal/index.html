@@ -28,39 +28,53 @@
             onerror="this.closest('.brand-mark').hidden = true"
           />
         </a>
-        <!-- 이 포털은 편성 앱과 별도 페이지(빌드 없는 HTML/JS)라, 한 번 들어오면 뒤로가기 말고는
-             돌아갈 길이 없었다. 신청을 받은 다음 단계가 편성이므로 홈이 아니라 편성 화면으로 보낸다. -->
-        <a class="back-to-admin" href="../#/admin">
-          <span aria-hidden="true">←</span> 편성 화면으로
-        </a>
+        <!-- 제품명은 편성 앱과 **같은 것**을 쓴다. 이 포털은 별도 데모가 아니라 같은 앱의 ① 단계다 —
+             이름이 다르면 다른 제품처럼 읽힌다. 이 화면이 무엇인지는 아래 페이지 제목이 말한다. -->
         <div class="product-title">
-          <strong>지원자 면접 신청 포털</strong>
-          <span>Candidate Selection Demo</span>
+          <strong>면접 일정 포털</strong>
+          <span>Interview Schedule Demo</span>
         </div>
-        <div class="role-tabs" role="tablist" aria-label="사용자 화면 전환">
-          <button
-            class="role-tab"
-            type="button"
-            role="tab"
-            data-role="team"
-            aria-controls="app"
-          >
-            팀 화면
-          </button>
-          <button
-            class="role-tab"
-            type="button"
-            role="tab"
-            data-role="hr"
-            aria-controls="app"
-          >
-            HR 화면
-          </button>
-        </div>
+
+        <!-- 편성 앱(PortalShell.tsx)과 **같은 이동줄**이다. 이 포털만 구조가 달라 한 번 들어오면
+             다른 단계로 갈 길이 없었다. 여기만 React 라우트가 아니므로 ①은 현재 페이지이고
+             나머지는 ../#/... 로 나간다. 마크업이 갈라져 있으니 한쪽을 고치면 다른 쪽도 고친다. -->
+        <nav class="step-nav" aria-label="업무 순서">
+          <div class="step-rail">
+            <a class="step-chip" href="../#/">홈</a>
+            <span class="step-sep" aria-hidden="true"></span>
+            <a class="step-chip is-on" href="./" aria-current="page" aria-label="1단계 신청·페어링">
+              <span class="step-n" aria-hidden="true">1</span>신청·페어링
+              <span class="step-ext" aria-hidden="true">↗</span>
+            </a>
+            <a class="step-chip" href="../#/admin" aria-label="2단계 편성">
+              <span class="step-n" aria-hidden="true">2</span>편성
+            </a>
+            <span class="step-sep step-sep-dot" aria-hidden="true" data-nav-phase-break></span>
+            <a class="step-chip" href="../#/applicant" aria-label="3단계 지원자 일정">
+              <span class="step-n" aria-hidden="true">3</span>지원자 일정
+            </a>
+            <a class="step-chip" href="../#/team" aria-label="4단계 면접팀 일정">
+              <span class="step-n" aria-hidden="true">4</span>면접팀 일정
+            </a>
+            <a class="step-chip" href="../#/interview" aria-label="5단계 면접 진행">
+              <span class="step-n" aria-hidden="true">5</span>면접 진행
+            </a>
+          </div>
+        </nav>
+
         <button class="tour-open" type="button" data-tour-open aria-label="이 화면 안내 다시 보기">
           <span aria-hidden="true">?</span> 안내
         </button>
+
         <div class="header-context" id="team-context">
+          <div class="role-tabs" role="tablist" aria-label="사용자 화면 전환">
+            <button class="role-tab" type="button" role="tab" data-role="team" aria-controls="app">
+              팀 화면
+            </button>
+            <button class="role-tab" type="button" role="tab" data-role="hr" aria-controls="app">
+              HR 화면
+            </button>
+          </div>
           <label class="sr-only" for="team-select">현재 팀</label>
           <select id="team-select" class="select"></select>
         </div>

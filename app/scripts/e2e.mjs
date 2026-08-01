@@ -214,8 +214,14 @@ check('로고가 없으면 마크 자리를 접는다 (가짜 마크를 그리�
 
 await page.goto(`${BASE}/portal/index.html`, { waitUntil: 'networkidle' })
 await page.waitForTimeout(600)
-check('신청 포털에서 편성 화면으로 돌아올 수 있다',
-  (await page.locator('.back-to-admin').getAttribute('href')) === '../#/admin')
+/* 포털만 헤더가 달라 한 번 들어오면 다른 단계로 갈 길이 없었다. 두 화면의 이동줄이 같아야 한다 —
+   마크업이 React 와 정적 HTML 로 갈라져 있어서, 한쪽만 고치면 여기가 깨진다. */
+const portalNav = (await page.locator('.step-rail').innerText()).replace(/\s+/g, ' ').trim()
+check('포털 이동줄이 편성 앱과 같다', portalNav === navText, portalNav)
+check('포털에서 ② 편성으로 갈 수 있다',
+  (await page.locator('.step-chip[href="../#/admin"]').count()) === 1)
+check('포털에서는 ① 이 현재 단계다',
+  (await page.locator('.step-chip.is-on').getAttribute('aria-current')) === 'page')
 
 // ---------- 8. 파일 조합 — 무엇이 있어야 편성이 되나 ----------
 /* 두 파일이 하는 일이 다르다. 회신 파일은 "누가·어느 팀이·누가 면접관인가"(편성의 짝),

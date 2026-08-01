@@ -110,9 +110,10 @@ select:focus-visible,
 .app-header {
   z-index: 10;
   display: flex;
+  flex-wrap: wrap;
   min-block-size: 72px;
   align-items: center;
-  gap: var(--space-6);
+  gap: var(--space-3) var(--space-5);
   padding: 0 max(var(--space-5), calc((100vw - 1600px) / 2));
   background: var(--surface);
   border-block-end: 1px solid var(--border);
@@ -132,27 +133,75 @@ select:focus-visible,
   block-size: auto;
 }
 
-/* 편성 화면으로 돌아가기 — 별도 페이지라 이 링크가 없으면 뒤로가기 말고는 길이 없다 */
-.back-to-admin {
-  display: inline-flex;
-  flex: 0 0 auto;
-  align-items: center;
-  gap: 6px;
-  min-block-size: 36px;
-  padding: 0 12px;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  background: #fff;
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--ink);
-  text-decoration: none;
-  white-space: nowrap;
+/* ─────────────── 업무 순서 이동줄 ───────────────
+   편성 앱 PortalShell.tsx 의 칩과 **같은 치수·같은 색**이다. 이 포털만 헤더가 달라
+   한 번 들어오면 다른 단계로 갈 길이 없었다 — 두 화면이 같은 앱임이 보여야 한다.
+
+   ⚠️ 마크업이 React 와 여기로 갈라져 있다. 한쪽을 고치면 다른 쪽도 같이 고친다. */
+.step-nav {
+  min-inline-size: 0;
+  overflow-x: auto;
 }
 
-.back-to-admin:hover {
-  border-color: var(--border-strong);
+.step-rail {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  inline-size: max-content;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
   background: var(--surface-soft);
+}
+
+.step-chip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-block-size: 40px;
+  padding: 0 12px;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-muted);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 120ms ease-out, color 120ms ease-out;
+}
+
+.step-chip:hover { background: var(--surface); color: var(--ink); }
+.step-chip.is-on { background: var(--accent); color: #fff; }
+
+.step-n {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 16px;
+  block-size: 16px;
+  border-radius: 4px;
+  background: var(--border);
+  color: var(--ink-muted);
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.step-chip.is-on .step-n { background: rgba(255, 255, 255, 0.25); color: #fff; }
+.step-ext { font-size: 10px; opacity: 0.75; }
+
+/* 홈(순서 밖) 경계는 진한 선, 만드는 구간(①②)과 전달 구간(③④⑤) 경계는 점선 */
+.step-sep {
+  align-self: stretch;
+  inline-size: 1px;
+  margin-block: 6px;
+  background: var(--border-strong);
+  opacity: 0.7;
+}
+
+.step-sep-dot {
+  inline-size: 0;
+  background: none;
+  border-inline-start: 1px dotted var(--border-strong);
 }
 
 .product-title {
@@ -176,9 +225,9 @@ select:focus-visible,
 
 .role-tabs {
   display: inline-flex;
+  flex: 0 0 auto;
   gap: var(--space-1);
   padding: var(--space-1);
-  margin-inline-start: auto;
   background: var(--surface-soft);
   border: 1px solid var(--border);
   border-radius: 10px;
@@ -192,6 +241,8 @@ select:focus-visible,
   border-radius: var(--radius-sm);
   color: var(--ink-muted);
   font-weight: 650;
+  /* 이동줄이 헤더에 들어오면서 자리가 좁아졌다 — 줄바꿈되면 "팀/화/면" 으로 세로로 눌린다 */
+  white-space: nowrap;
 }
 
 .role-tab[aria-selected="true"] {
@@ -201,8 +252,10 @@ select:focus-visible,
 
 .header-context {
   display: flex;
+  flex: 0 0 auto;
   align-items: center;
   gap: var(--space-2);
+  margin-inline-start: auto;
 }
 
 .header-context select {
@@ -873,6 +926,15 @@ select:focus-visible,
   }
 }
 
+/* 이동줄 여섯 칸이 헤더에 들어오면서 1280px 아래에서는 한 줄에 안 들어간다.
+   통째로 아랫줄로 내린다 — 편성 앱이 lg 미만에서 하는 것과 같은 처리다. */
+@media (max-width: 1280px) {
+  .step-nav {
+    order: 3;
+    inline-size: 100%;
+  }
+}
+
 @media (max-width: 1000px) {
   .app-header {
     gap: var(--space-3);
@@ -916,17 +978,8 @@ select:focus-visible,
     inline-size: 64px;
   }
 
-  .role-tabs {
-    order: 3;
-    inline-size: 100%;
-  }
-
   .role-tab {
     flex: 1;
-  }
-
-  .header-context {
-    margin-inline-start: auto;
   }
 
   .header-context select {
