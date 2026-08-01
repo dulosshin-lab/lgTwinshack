@@ -8,9 +8,9 @@
   const databaseName = "interview-scheduler";
   /* ⚠️ app/src/io/idb.ts 의 DB_VERSION 과 **반드시 같아야 한다.**
      여기가 낮으면 편성 앱이 먼저 열린 브라우저에서 이 포털이 VersionError 로 통째로 죽는다
-     (실제로 그랬다 — 앱을 v2 로 올리고 여기를 1로 두었더니 "데모를 시작하지 못했습니다"). */
-  const databaseVersion = 2;
-  const storeName = "requests";
+     (실제로 그랬다 — 앱을 v2 로 올리고 여기를 1로 두었더니 "데모를 시작하지 못했습니다").
+     3 — 엑셀로 올린 지원자 명부(candidates) 저장소를 더했다. */
+  const databaseVersion = 3;
   const stores = {
     files: { keyPath: "name" },
     memo: { keyPath: "key" },
@@ -20,6 +20,7 @@
     requests: { keyPath: "key" },
     submissions: { keyPath: "name" },
     change: { keyPath: "key" },
+    candidates: { keyPath: "id" },
   };
 
   function openAt(version) {
@@ -33,7 +34,11 @@
         for (const [name, options] of Object.entries(stores))
           if (!db.objectStoreNames.contains(name)) db.createObjectStore(name, options);
       };
-      request.onsuccess = () => resolve(request.result);
+      request.onsuccess = () => {
+        /* 다른 탭(편성 앱)이 더 높은 버전으로 열려고 하면 이 연결이 업그레이드를 막는다 — 비켜 준다 */
+        request.result.onversionchange = () => request.result.close();
+        resolve(request.result);
+      };
     });
   }
 
@@ -48,11 +53,11 @@
     }
   }
 
-  async function useStore(mode, operation) {
+  async function useStore(name, mode, operation) {
     const database = await openDatabase();
     return new Promise((resolve, reject) => {
-      const transaction = database.transaction(storeName, mode);
-      const store = transaction.objectStore(storeName);
+      const transaction = database.transaction(name, mode);
+      const store = transaction.objectStore(name);
       const request = operation(store);
 
       request.onsuccess = () => resolve(request.result);
@@ -63,12 +68,12 @@
   }
 
   async function listRequests() {
-    const records = await useStore("readonly", (store) => store.getAll());
+    const records = await useStore("requests", "readonly", (store) => store.getAll());
     return records.map(({ key, ...request }) => request);
   }
 
   function putRequest(request) {
-    return useStore("readwrite", (store) =>
+    return useStore("requests", "readwrite", (store) =>
       store.put({
         ...request,
         key: `${request.candidateId}::${request.teamId}`,
@@ -77,14 +82,43 @@
   }
 
   function deleteRequest(candidateId, teamId) {
-    return useStore("readwrite", (store) =>
+    return useStore("requests", "readwrite", (store) =>
       store.delete(`${candidateId}::${teamId}`),
     );
+  }
+
+  // ---------- 지원자 명부 (엑셀 업로드분) ----------
+  /* 편성 앱도 같은 저장소를 읽는다(app/src/io/submissions.ts loadCandidates) —
+     여기에 명부를 올리면 ② 편성의 신청 경로가 파일 없이 그대로 이어받는다. */
+
+  function listCandidates() {
+    return useStore("candidates", "readonly", (store) => store.getAll());
+  }
+
+  /** 명부를 통째로 바꾼다 — 한 트랜잭션으로 비우고 다시 채운다 */
+  async function replaceCandidates(candidates) {
+    const database = await openDatabase();
+    return new Promise((resolve, reject) => {
+      const transaction = database.transaction("candidates", "readwrite");
+      const store = transaction.objectStore("candidates");
+      store.clear();
+      for (const candidate of candidates) store.put(candidate);
+      transaction.oncomplete = () => { database.close(); resolve(candidates.length); };
+      transaction.onerror = () => reject(transaction.error);
+      transaction.onabort = () => reject(transaction.error || new Error("저장이 중단되었습니다"));
+    });
+  }
+
+  function clearCandidates() {
+    return useStore("candidates", "readwrite", (store) => store.clear());
   }
 
   root.PortalStorage = {
     listRequests,
     putRequest,
     deleteRequest,
+    listCandidates,
+    replaceCandidates,
+    clearCandidates,
   };
 })(globalThis);

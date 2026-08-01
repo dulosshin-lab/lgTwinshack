@@ -303,6 +303,15 @@ select:focus-visible,
   word-break: keep-all;
 }
 
+/* 제목줄 오른쪽 — 명부 출처 배지와 명단 엑셀 업로드 버튼 */
+.page-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+
 .button {
   display: inline-flex;
   min-block-size: 40px;
@@ -842,6 +851,27 @@ select:focus-visible,
   gap: var(--space-4);
   grid-template-columns: repeat(2, minmax(0, 1fr));
   padding-block: var(--space-5);
+}
+
+/* 상세 드로어 — 항목이 많은 엑셀 명부는 묶음(기본·지원·학력·어학)으로 나눠 보인다 */
+.detail-section {
+  border-block-end: 1px solid var(--border);
+}
+
+.detail-section:last-of-type {
+  border-block-end: 0;
+}
+
+.detail-section-title {
+  margin: var(--space-4) 0 0;
+  font: var(--type-label);
+  color: var(--ink-muted);
+  letter-spacing: 0.04em;
+}
+
+.detail-section .detail-grid {
+  padding-block: var(--space-3) var(--space-4);
+  gap: var(--space-3) var(--space-4);
 }
 
 .detail-item dt {

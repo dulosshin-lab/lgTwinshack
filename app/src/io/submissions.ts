@@ -53,8 +53,16 @@ export async function importSubmission(text: string, filename: string, now: stri
   return submission.requests.length
 }
 
-/** 지원자 명부 — 포털이 함께 배포하는 data/candidates.json */
+/** 지원자 명부.
+    포털에서 엑셀로 올린 명부(IndexedDB 'candidates')가 있으면 그것을 쓰고,
+    없으면 함께 배포하는 샘플 data/candidates.json 을 쓴다 — 포털 화면과 같은 규칙이다. */
 export async function loadCandidates(): Promise<Candidate[]> {
+  try {
+    const uploaded = await getAll<Candidate>('candidates')
+    if (uploaded.length) return uploaded
+  } catch {
+    /* 저장소를 못 열어도 샘플로 계속 간다 */
+  }
   try {
     const res = await fetch('portal/data/candidates.json')
     if (!res.ok) return []

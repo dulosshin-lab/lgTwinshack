@@ -24,9 +24,14 @@
   const toast = document.querySelector("#toast");
   let toastTimer;
 
+  /** 엑셀로 올린 명부의 출처 표시 — 지우면 샘플 명단(data/candidates.json)으로 돌아간다 */
+  const ROSTER_META_KEY = "candidate-portal-roster";
+
   const state = {
     candidates: [],
     requests: [],
+    /** { file, count, at } — 엑셀 명부를 쓰는 중일 때만. null 이면 샘플 명단 */
+    roster: null,
     role: localStorage.getItem("candidate-portal-role") === "hr" ? "hr" : "team",
     teamId: localStorage.getItem("candidate-portal-team") || teams[0].id,
     selectedCandidateId: null,
@@ -68,6 +73,45 @@
 
   function currentTeam() {
     return teams.find(({ id }) => id === state.teamId) || teams[0];
+  }
+
+  // ---------- 지원자 속성 읽기 도우미 ----------
+  /* 명부가 둘이다 — 샘플(data/candidates.json)과 엑셀 업로드분(취합파일 54컬럼).
+     attributes 에서 안전하게 꺼내고, 그 컬럼이 아예 없는 명부에서는 열 자체를 접는다. */
+
+  function attrOf(candidate, name) {
+    const value = candidate.attributes?.[name];
+    return value === null || value === undefined || String(value).trim() === "" ? null : value;
+  }
+
+  /** 환산학점 — "3.97 / 전공 3.41" */
+  function gpaOf(candidate) {
+    const total = attrOf(candidate, "최종학력_환산학점");
+    if (total === null) return null;
+    const major = attrOf(candidate, "최종학력_전공환산학점");
+    return { total: String(total), major: major === null ? null : String(major) };
+  }
+
+  /** 공인어학성적 n — "시험S 급수4(140p)" */
+  function langOf(candidate, n) {
+    const exam = attrOf(candidate, `공인어학성적${n}_시험명`);
+    const score = attrOf(candidate, `공인어학성적${n}_점수/등급`);
+    if (exam === null && score === null) return null;
+    return [exam, score].filter(Boolean).join(" ");
+  }
+
+  /** 명부에 학점·어학 컬럼이 하나라도 있는가 — 있을 때만 표에 열을 편다 */
+  function rosterExtras() {
+    return {
+      gpa: state.candidates.some((c) => gpaOf(c) !== null),
+      lang: state.candidates.some((c) => langOf(c, 1) !== null),
+    };
+  }
+
+  function rosterBadge() {
+    return state.roster
+      ? `${escapeHtml(state.roster.file)} · ${state.candidates.length.toLocaleString("ko-KR")}명`
+      : `익명 지원자 ${state.candidates.length.toLocaleString("ko-KR")}명 · 샘플 명단`;
   }
 
   function currentRequest(candidateId) {
@@ -116,7 +160,13 @@
             <h1 id="team-page-title">면접 희망 지원자 찾기</h1>
             <p>${escapeHtml(team.name)} 기준으로 검색하고 면접관과 함께 신청하세요.</p>
           </div>
-          <span class="badge badge-neutral">익명 지원자 ${state.candidates.length.toLocaleString("ko-KR")}명</span>
+          <div class="page-actions">
+            <span class="badge badge-neutral">${rosterBadge()}</span>
+            <button class="button button-secondary button-small" type="button" data-action="upload-roster" data-roster-upload>
+              명단 엑셀 업로드
+            </button>
+            ${state.roster ? `<button class="button button-secondary button-small" type="button" data-action="reset-roster">샘플 명단으로</button>` : ""}
+          </div>
         </div>
         <div class="team-layout">
           <aside class="filter-rail" aria-labelledby="filter-title">
@@ -229,28 +279,35 @@
   }
 
   function candidateTable(candidates) {
+    const extras = rosterExtras();
+    /* 학점·어학은 엑셀 명부에만 있다 — 없는 명부에서는 빈 열을 늘어놓지 않고 접는다 */
+    const heads = [
+      ["지원자", extras.gpa || extras.lang ? "22%" : "25%"],
+      ["학력·전공", "14%"],
+      ["지원 분야", extras.gpa || extras.lang ? "12%" : "16%"],
+      ...(extras.gpa ? [["학점", "9%"]] : []),
+      ...(extras.lang ? [["어학", "12%"]] : []),
+      ["수상·자격증", extras.gpa || extras.lang ? "13%" : "19%"],
+      ["신청 상태", extras.gpa || extras.lang ? "9%" : "12%"],
+      ["작업", extras.gpa || extras.lang ? "9%" : "14%"],
+    ];
     return `
       <div class="table-wrap">
         <table class="data-table">
           <caption class="sr-only">검색 및 필터 결과 지원자 목록</caption>
           <thead>
             <tr>
-              <th style="width: 25%">지원자</th>
-              <th style="width: 14%">학력·전공</th>
-              <th style="width: 16%">지원 분야</th>
-              <th style="width: 19%">수상</th>
-              <th style="width: 12%">신청 상태</th>
-              <th style="width: 14%">작업</th>
+              ${heads.map(([label, width]) => `<th style="width: ${width}">${label}</th>`).join("")}
             </tr>
           </thead>
           <tbody>
-            ${candidates.map(candidateRow).join("")}
+            ${candidates.map((candidate) => candidateRow(candidate, extras)).join("")}
           </tbody>
         </table>
       </div>`;
   }
 
-  function candidateRow(candidate) {
+  function candidateRow(candidate, extras) {
     const mine = currentRequest(candidate.id);
     const otherTeams = new Set(
       state.requests
@@ -268,6 +325,15 @@
     const awards = candidate.awards.length
       ? `<strong>${escapeHtml(candidate.awards[0])}</strong>${candidate.awards.length > 1 ? `<div class="cell-secondary">외 ${candidate.awards.length - 1}건</div>` : ""}`
       : `<span class="cell-secondary">없음</span>`;
+    const gpa = gpaOf(candidate);
+    const gpaCell = gpa
+      ? `<strong>${escapeHtml(gpa.total)}</strong>${gpa.major ? `<div class="cell-secondary">전공 ${escapeHtml(gpa.major)}</div>` : ""}`
+      : `<span class="cell-secondary">—</span>`;
+    const lang1 = langOf(candidate, 1);
+    const lang2 = langOf(candidate, 2);
+    const langCell = lang1
+      ? `${escapeHtml(lang1)}${lang2 ? `<div class="cell-secondary">${escapeHtml(lang2)}</div>` : ""}`
+      : `<span class="cell-secondary">—</span>`;
 
     return `
       <tr class="${mine ? "is-requested" : ""}">
@@ -279,7 +345,9 @@
         </td>
         <td data-label="학력·전공"><strong>${escapeHtml(candidate.educationLevel)}</strong><div class="cell-secondary">${escapeHtml(candidate.major)}</div></td>
         <td data-label="지원 분야">${escapeHtml(candidate.appliedRole)}</td>
-        <td data-label="수상">${awards}</td>
+        ${extras.gpa ? `<td data-label="학점">${gpaCell}</td>` : ""}
+        ${extras.lang ? `<td data-label="어학">${langCell}</td>` : ""}
+        <td data-label="수상·자격증">${awards}</td>
         <td data-label="신청 상태">${status}</td>
         <td data-label="작업"><button class="button ${mine ? "button-secondary" : "button-primary"} button-small" type="button" data-action="open-candidate" data-candidate-id="${candidate.id}" aria-label="${escapeHtml(candidate.name)} 상세 및 면접 신청">${mine ? "보기" : "신청"}</button></td>
       </tr>`;
@@ -377,6 +445,66 @@
     }).format(new Date(value));
   }
 
+  /**
+   * 상세 드로어의 항목 목록 — 명부에 있는 것만 편다.
+   * 샘플 명단은 5~6칸, 취합파일 명부는 인적·지원·학력·어학까지 20여 칸이 나온다.
+   */
+  function detailGroups(candidate) {
+    const a = (name) => attrOf(candidate, name);
+    const date = (v) => (v === null ? null : String(PortalCore.excelDate(v)));
+    const lang = (n) => {
+      const parts = [a(`공인어학성적${n}_언어`), a(`공인어학성적${n}_시험명`), a(`공인어학성적${n}_점수/등급`)].filter(Boolean);
+      const got = date(a(`공인어학성적${n}_취득일자`));
+      return parts.length ? parts.join(" ") + (got ? ` (${got})` : "") : null;
+    };
+    const groups = [
+      ["기본 정보", [
+        ["지원자 번호", candidate.id],
+        ["생년월일", date(a("생년월일"))],
+        ["나이", a("나이")],
+        ["성별", a("성별")],
+        ["국적", a("국적")],
+        ["병역", a("병역구분") ? [a("병역구분"), a("계급")].filter(Boolean).join(" · ") : null],
+        ["복무 종료일", date(a("복무 종료일"))],
+      ]],
+      ["지원 정보", [
+        ["1지망 조직", a("1지망_조직")],
+        ["지원 분야", candidate.appliedRole],
+        ["희망 지역", a("1지망_지역")],
+        ["R&D 구분", a("R&D/N-R&D")],
+        ["직무 코드", a("직무")],
+        ["1차 서류", a("1차서류 결과")],
+        ["이전 지원 횟수", a("이전 지원 전체 횟수")],
+        ["연구 분야", a("연구분야")],
+      ]],
+      ["학력", [
+        ["최종 학력", candidate.educationLevel],
+        ["학교", candidate.school],
+        ["전공", candidate.major],
+        ["복수/부전공", a("최종학력_복수/부전공명")],
+        ["졸업 구분", a("최종학력_졸업구분")],
+        ["졸업일", date(a("최종학력_졸업일"))],
+        ["환산 학점", a("최종학력_환산학점")],
+        ["전공 학점", a("최종학력_전공환산학점")],
+        ["지도교수", a("지도교수")],
+      ]],
+      ["어학·자격·수상", [
+        ["어학 1", lang(1)],
+        ["어학 2", lang(2)],
+        ["수상·자격증", candidate.awards.length ? candidate.awards.join(", ") : null],
+      ]],
+      ["기타", [
+        ["타겟랩", a("타겟랩여부")],
+        ["LG Aimers", a("LG Aimers")],
+        ["러브지니", a("러브지니")],
+        ["보훈청 추천", a("보훈청 추천")],
+      ]],
+    ];
+    return groups
+      .map(([title, items]) => [title, items.filter(([, v]) => v !== null && v !== undefined && String(v).trim() !== "")])
+      .filter(([, items]) => items.length > 0);
+  }
+
   function openCandidate(candidateId) {
     const candidate = state.candidates.find(({ id }) => id === candidateId);
     if (!candidate) return;
@@ -387,13 +515,19 @@
         <span class="avatar" aria-hidden="true">${escapeHtml(candidate.id.slice(-2))}</span>
         <div><h3>${escapeHtml(candidate.name)}</h3><p>${escapeHtml(candidate.id)} · ${escapeHtml(candidate.school)}</p></div>
       </div>
-      <dl class="detail-grid">
-        <div class="detail-item"><dt>최종 학력</dt><dd>${escapeHtml(candidate.educationLevel)}</dd></div>
-        <div class="detail-item"><dt>전공</dt><dd>${escapeHtml(candidate.major)}</dd></div>
-        <div class="detail-item"><dt>지원 분야</dt><dd>${escapeHtml(candidate.appliedRole)}</dd></div>
-        <div class="detail-item"><dt>연구 분야</dt><dd>${escapeHtml(candidate.attributes?.연구분야 || "없음")}</dd></div>
-        <div class="detail-item"><dt>수상</dt><dd>${escapeHtml(candidate.awards.join(", ") || "없음")}</dd></div>
-      </dl>`;
+      ${detailGroups(candidate)
+        .map(
+          ([title, items]) => `
+        <div class="detail-section">
+          <h4 class="detail-section-title">${escapeHtml(title)}</h4>
+          <dl class="detail-grid">
+            ${items
+              .map(([label, value]) => `<div class="detail-item"><dt>${escapeHtml(label)}</dt><dd>${escapeHtml(String(value))}</dd></div>`)
+              .join("")}
+          </dl>
+        </div>`,
+        )
+        .join("")}`;
     document.querySelector("#request-team-name").textContent =
       `${currentTeam().name} 면접 신청`;
     interviewerInput.value = request?.interviewers.join(", ") || "";
@@ -498,7 +632,7 @@
     }, 3200);
   }
 
-  function resetFilters() {
+  function clearFilters() {
     state.filters = {
       query: "",
       education: "",
@@ -508,7 +642,66 @@
       status: "all",
     };
     state.page = 1;
+  }
+
+  function resetFilters() {
+    clearFilters();
     renderTeam();
+  }
+
+  // ---------- 명단 엑셀 업로드 ----------
+  /* 취합파일.xlsx 를 그대로 놓으면 그 명부로 갈아탄다. 브라우저 저장소(candidates)에 남아
+     새로고침해도 유지되고, ② 편성 앱의 신청 경로가 같은 저장소를 읽는다. */
+
+  const rosterInput = document.createElement("input");
+  rosterInput.type = "file";
+  rosterInput.accept = ".xlsx";
+  rosterInput.hidden = true;
+  document.body.append(rosterInput);
+  rosterInput.addEventListener("change", () => {
+    const file = rosterInput.files?.[0];
+    rosterInput.value = "";
+    if (file) void importRoster(file);
+  });
+
+  async function importRoster(file) {
+    try {
+      const grid = await PortalXlsx.readGrid(await file.arrayBuffer());
+      const { candidates, warnings } = PortalCore.candidatesFromGrid(grid);
+      await PortalStorage.replaceCandidates(candidates);
+      state.roster = { file: file.name, count: candidates.length, at: new Date().toISOString() };
+      localStorage.setItem(ROSTER_META_KEY, JSON.stringify(state.roster));
+      state.candidates = candidates;
+      clearFilters();
+      render();
+      showToast(
+        `${file.name} — 지원자 ${candidates.length.toLocaleString("ko-KR")}명을 불러왔습니다` +
+          (warnings.length ? ` (경고 ${warnings.length}건)` : ""),
+      );
+    } catch (error) {
+      showToast(error?.message || "엑셀을 읽지 못했습니다.", true);
+    }
+  }
+
+  async function resetRoster() {
+    try {
+      await PortalStorage.clearCandidates();
+      localStorage.removeItem(ROSTER_META_KEY);
+      state.roster = null;
+      state.candidates = await fetchSampleCandidates();
+      clearFilters();
+      render();
+      showToast("샘플 명단으로 되돌렸습니다.");
+    } catch (error) {
+      showToast(error?.message || "명단을 되돌리지 못했습니다.", true);
+    }
+  }
+
+  function fetchSampleCandidates() {
+    return fetch("data/candidates.json").then((response) => {
+      if (!response.ok) throw new Error("지원자 데이터를 불러오지 못했습니다.");
+      return response.json();
+    });
   }
 
   function createDemoRequests() {
@@ -617,6 +810,8 @@
     const action = event.target.closest("[data-action]");
     if (!action) return;
     if (action.dataset.action === "reset-filters") resetFilters();
+    if (action.dataset.action === "upload-roster") rosterInput.click();
+    if (action.dataset.action === "reset-roster") void resetRoster();
     if (action.dataset.action === "open-candidate") {
       openCandidate(action.dataset.candidateId);
     }
@@ -636,15 +831,22 @@
   document.querySelector("#dialog-close").addEventListener("click", () => dialog.close());
   document.querySelector("#dialog-dismiss").addEventListener("click", () => dialog.close());
 
+  /* 시작 — 엑셀로 올린 명부가 저장소에 있으면 그것을, 없으면 샘플(data/candidates.json)을 쓴다 */
   Promise.all([
-    fetch("data/candidates.json").then((response) => {
-      if (!response.ok) throw new Error("지원자 데이터를 불러오지 못했습니다.");
-      return response.json();
-    }),
+    PortalStorage.listCandidates().catch(() => []),
     PortalStorage.listRequests(),
   ])
-    .then(async ([candidates, requests]) => {
-      state.candidates = candidates;
+    .then(async ([stored, requests]) => {
+      if (stored.length) {
+        state.candidates = stored;
+        try {
+          state.roster = JSON.parse(localStorage.getItem(ROSTER_META_KEY)) || { file: "엑셀 명부", count: stored.length };
+        } catch {
+          state.roster = { file: "엑셀 명부", count: stored.length };
+        }
+      } else {
+        state.candidates = await fetchSampleCandidates();
+      }
       state.requests = await addDemoRequests(requests);
       render();
     })

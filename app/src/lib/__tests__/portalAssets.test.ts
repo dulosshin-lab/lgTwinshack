@@ -27,9 +27,9 @@ const hashOf = (file: string) =>
   crypto.createHash('sha1').update(fs.readFileSync(path.join(PORTAL, file))).digest('hex').slice(0, 8)
 
 describe('신청 포털 캐시 무효화', () => {
-  it('index.html 이 다섯 자산을 모두 버전과 함께 부른다', () => {
+  it('index.html 이 여섯 자산을 모두 버전과 함께 부른다', () => {
     expect(refs.map(r => r.file).sort()).toEqual(
-      ['app.js', 'core.js', 'storage.js', 'styles.css', 'tour.js'],
+      ['app.js', 'core.js', 'storage.js', 'styles.css', 'tour.js', 'xlsx-lite.js'],
     )
   })
 

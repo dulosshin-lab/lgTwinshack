@@ -2,8 +2,10 @@
    외부 라이브러리를 쓰지 않는다 — 이 프로젝트는 의존성을 늘리지 않는 쪽을 택해 왔다. */
 
 const DB_NAME = 'interview-scheduler'
-/* 2 — 변경 대응(change) 저장소를 더했다. 기존 저장소는 그대로 두고 없는 것만 만든다 */
-const DB_VERSION = 2
+/* 3 — 포털이 엑셀로 올린 지원자 명부(candidates) 저장소를 더했다.
+   기존 저장소는 그대로 두고 없는 것만 만든다.
+   ⚠ public/portal/storage.js 의 databaseVersion 과 반드시 같아야 한다. */
+const DB_VERSION = 3
 
 /** 저장소 정의 — 서버 시절 sqlite 테이블과 1:1 로 대응한다 */
 export const STORES = {
@@ -23,6 +25,8 @@ export const STORES = {
   submissions: { keyPath: 'name' },
   /** 변경 대응(A절) — 확정 통보 이력·취소·추가·면접관 불가. 행 하나에 상태 전체를 담는다 */
   change: { keyPath: 'key' },
+  /** ① 포털이 엑셀로 올린 지원자 명부 — 비어 있으면 data/candidates.json(샘플)을 쓴다 */
+  candidates: { keyPath: 'id' },
 } as const
 
 export type StoreName = keyof typeof STORES
@@ -39,7 +43,15 @@ function open(): Promise<IDBDatabase> {
       for (const [name, opts] of Object.entries(STORES))
         if (!db.objectStoreNames.contains(name)) db.createObjectStore(name, opts)
     }
-    req.onsuccess = () => resolve(req.result)
+    req.onsuccess = () => {
+      /* 다른 탭(포털)이 더 높은 버전으로 열려고 하면 이 연결이 업그레이드를 막는다 —
+         비켜 주고, 다음 호출이 새 버전으로 다시 연다. */
+      req.result.onversionchange = () => {
+        req.result.close()
+        cached = null
+      }
+      resolve(req.result)
+    }
   })
   /* 실패한 약속을 캐시에 남기면 이후 호출이 전부 같은 오류를 돌려준다 —
      브라우저가 사생활 보호 모드에서 일시적으로 막는 경우가 있어 다시 시도할 수 있게 비운다. */
