@@ -91,7 +91,7 @@ function BrandLockup({ onHome }: { onHome: () => void }) {
       href={ROUTES.home}
       onClick={e => { e.preventDefault(); onHome() }}
       className="flex min-h-12 shrink-0 items-center rounded-sm"
-      aria-label="면접 일정 포털 데모 홈"
+      aria-label="면접 관리 시스템 홈"
       data-brand-lockup={logo ? 'logo' : 'text'}
     >
       {logo && (
@@ -108,8 +108,8 @@ function BrandLockup({ onHome }: { onHome: () => void }) {
         </span>
       )}
       <span className={cn('hidden sm:block', logo ? 'border-l border-line pl-4' : 'pl-1')}>
-        <span className="block text-[15px] font-bold tracking-[-0.02em]">면접 일정 포털</span>
-        <span className="mt-0.5 block text-[11px] text-muted">Interview Schedule Demo</span>
+        <span className="block text-[15px] font-bold tracking-[-0.02em]">면접 관리 시스템</span>
+        <span className="mt-0.5 block text-[11px] text-muted">Interview Management System</span>
       </span>
     </a>
   )
@@ -141,7 +141,8 @@ export function PortalShell({
       >
         본문으로 이동
       </a>
-      <header className="no-print border-b border-line bg-white">
+      {/* 페이지를 오가도 이동줄이 같은 자리에 있도록 상단에 고정한다 — 포털(styles.css)도 같다 */}
+      <header className="no-print sticky top-0 z-40 border-b border-line bg-white">
         <div className="mx-auto flex max-w-[1600px] flex-wrap items-center gap-x-6 gap-y-3 px-4 py-3 sm:px-6">
           <BrandLockup onHome={() => onNavigate('home')} />
 

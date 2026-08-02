@@ -108,7 +108,10 @@ select:focus-visible,
 }
 
 .app-header {
-  z-index: 10;
+  /* 페이지를 오가도 이동줄이 같은 자리 — 편성 앱(PortalShell)과 같이 상단에 고정한다 */
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 40;
   display: flex;
   flex-wrap: wrap;
   min-block-size: 72px;
@@ -123,14 +126,16 @@ select:focus-visible,
   display: inline-flex;
   flex: 0 0 auto;
   align-items: center;
-  padding: var(--space-4);
+  /* Clear Space 19px — 편성 앱의 px-[19px] 과 같은 값. 로고 크기(86×38)도 같다 */
+  padding: 19px;
   background: var(--surface);
 }
 
 .brand-mark img {
   display: block;
-  inline-size: 74px;
-  block-size: auto;
+  inline-size: 86px;
+  block-size: 38px;
+  object-fit: contain;
 }
 
 /* ─────────────── 업무 순서 이동줄 ───────────────
@@ -206,6 +211,10 @@ select:focus-visible,
 
 .product-title {
   min-inline-size: 0;
+  /* 편성 앱처럼 로고 바로 뒤에 구분선 — 헤더 gap(20px)을 되물려 선을 로고에 붙인다 */
+  margin-inline-start: calc(var(--space-5) * -1);
+  padding-inline-start: var(--space-4);
+  border-inline-start: 1px solid var(--border);
 }
 
 .product-title strong,
@@ -213,14 +222,18 @@ select:focus-visible,
   display: block;
 }
 
+/* 편성 앱 BrandLockup 과 같은 치수 — 15px 제목 · 11px 부제 */
 .product-title strong {
-  font-size: 16px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
   line-height: 1.35;
 }
 
 .product-title span {
+  margin-block-start: 2px;
   color: var(--ink-muted);
-  font-size: 12px;
+  font-size: 11px;
 }
 
 .role-tabs {

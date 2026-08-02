@@ -321,7 +321,8 @@ export default function App() {
           <aside
             data-admin-settings-sidebar
             aria-label="운영 설정"
-            className="portal-panel no-print flex max-h-[560px] flex-col overflow-hidden xl:sticky xl:top-4 xl:max-h-[calc(100dvh-9.5rem)]"
+            /* 헤더가 sticky 라 그 아래(88px)부터 붙는다 */
+            className="portal-panel no-print flex max-h-[560px] flex-col overflow-hidden xl:sticky xl:top-[88px] xl:max-h-[calc(100dvh-6.5rem)]"
           >
             <div className="border-b border-line px-4 py-2.5">
               <h2 className="text-[15px] font-bold">운영 설정</h2>

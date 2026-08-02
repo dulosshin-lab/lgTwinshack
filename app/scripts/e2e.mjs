@@ -239,9 +239,16 @@ check('상단 이동줄이 업무 순서다', navText === '홈 1 면접관 지�
 check('만드는 구간과 전달 구간 사이에 경계가 있다',
   (await page.locator('[data-nav-phase-break]').count()) === 1)
 check('① 은 신청 포털로 나간다', (await page.locator('[data-nav-step="1"]').getAttribute('href')) === 'portal/index.html')
-/* 로고 파일이 없으면 자리를 접는다 — visibility 로 숨기면 86px 짜리 구멍이 남는다 */
-check('로고가 없으면 마크 자리를 접는다 (가짜 마크를 그리지 않는다)',
-  (await page.locator('[data-brand-lockup]').getAttribute('data-brand-lockup')) === 'text')
+/* 로고는 공개 저장소에 없다(gitignore). 배포 폴더에 있으면 CI 시그니처가 뜨고,
+   없으면 자리를 접는다 — visibility 로 숨기면 86px 짜리 구멍이 남는다 */
+const hasLogo = fs.existsSync(path.join(import.meta.dirname, '../dist/brand/lg-ci-lockup.jpg'))
+check(hasLogo ? '로고가 있으면 CI 시그니처가 뜬다' : '로고가 없으면 마크 자리를 접는다',
+  (await page.locator('[data-brand-lockup]').getAttribute('data-brand-lockup')) === (hasLogo ? 'logo' : 'text'))
+check('제품명이 「면접 관리 시스템」이다',
+  (await page.locator('[data-brand-lockup]').innerText()).includes('면접 관리 시스템'))
+/* 페이지를 오가도 이동줄이 같은 자리 — 헤더가 상단에 고정된다 */
+check('헤더가 상단에 고정된다 (sticky)',
+  await page.$eval('header', el => getComputedStyle(el).position) === 'sticky')
 
 await page.goto(`${BASE}/portal/index.html`, { waitUntil: 'networkidle' })
 await page.waitForTimeout(600)
@@ -316,10 +323,13 @@ check('샘플 명단으로 되돌아온다', true)
   const box = await pw.evaluate(() => {
     const page = document.querySelector('.page')
     const cs = getComputedStyle(page)
+    /* 헤더의 왼쪽 선 = 헤더 패딩이 끝나는 지점(로고가 시작하는 자리). 로고 유무와 무관하다 */
+    const header = document.querySelector('.app-header')
+    const hr = header.getBoundingClientRect()
     return {
       inner: Math.round(page.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)),
       bodyLeft: Math.round(document.querySelector('.filter-rail').getBoundingClientRect().left),
-      headLeft: Math.round(document.querySelector('.app-header .product-title').getBoundingClientRect().left),
+      headLeft: Math.round(hr.left + parseFloat(getComputedStyle(header).paddingLeft)),
     }
   })
   check('넓은 화면에서 포털 본문이 안 쪼그라든다', box.inner >= 1500, `본문 ${box.inner}px`)

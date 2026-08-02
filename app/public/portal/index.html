@@ -7,13 +7,13 @@
       name="description"
       content="지원자 검색부터 팀별 면접 신청, HR 취합까지 한 화면에서 확인하는 독립 데모"
     />
-    <title>지원자 면접 신청 포털</title>
+    <title>면접 관리 시스템 — 면접관 지정</title>
     <link rel="icon" href="data:," />
     <!-- ⚠️ 아래 ?v= 는 캐시 무효화용이다. **파일을 고치면 그 파일의 숫자를 올린다.**
          안 올리면 담당자 브라우저가 옛 파일을 계속 쓴다 — 실제로 styles.css 를 크게 고치고
          v 를 안 올려서, 새로 빌드했는데도 헤더가 옛 모양으로 보이는 일이 있었다.
          storage.js 는 더 위험하다: 옛 버전은 IndexedDB 를 v1 로 열어 포털이 통째로 죽는다. -->
-    <link rel="stylesheet" href="styles.css?v=3f114f3b" />
+    <link rel="stylesheet" href="styles.css?v=86eac1af" />
     <script src="xlsx-lite.js?v=2a01dda3" defer></script>
     <script src="core.js?v=cad15626" defer></script>
     <script src="storage.js?v=9fe02e68" defer></script>
@@ -23,21 +23,22 @@
   <body>
     <div class="app-shell">
       <header class="app-header">
-        <a class="brand-mark" href="./" aria-label="지원자 면접 신청 포털 홈">
+        <a class="brand-mark" href="./" aria-label="면접 관리 시스템 홈">
           <!-- LG CI: 로고는 변형·재조합이 불가하므로 그리지 않는다. 공식 파일을 brand/ 에 넣어 쓴다.
-               파일이 없으면 자리를 통째로 접는다 — visibility 로 숨기면 74px 짜리 구멍이 남는다. -->
+               파일이 없으면 자리를 통째로 접는다 — visibility 로 숨기면 86px 짜리 구멍이 남는다. -->
           <img
             src="../brand/lg-ci-lockup.jpg"
             alt="LG"
-            width="74"
+            width="86"
+            height="38"
             onerror="this.closest('.brand-mark').hidden = true"
           />
         </a>
         <!-- 제품명은 편성 앱과 **같은 것**을 쓴다. 이 포털은 별도 데모가 아니라 같은 앱의 ① 단계다 —
              이름이 다르면 다른 제품처럼 읽힌다. 이 화면이 무엇인지는 아래 페이지 제목이 말한다. -->
         <div class="product-title">
-          <strong>면접 일정 포털</strong>
-          <span>Interview Schedule Demo</span>
+          <strong>면접 관리 시스템</strong>
+          <span>Interview Management System</span>
         </div>
 
         <!-- 편성 앱(PortalShell.tsx)과 **같은 이동줄**이다. 이 포털만 구조가 달라 한 번 들어오면

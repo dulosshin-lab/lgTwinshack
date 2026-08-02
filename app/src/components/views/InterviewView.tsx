@@ -65,7 +65,8 @@ export function InterviewView({ result, links, masked }: InterviewViewProps) {
       </section>
 
       <div data-tour="iv-work" className="grid min-w-0 gap-4 min-[900px]:grid-cols-[300px_minmax(0,1fr)]">
-        <aside data-tour="iv-today" className="portal-panel min-w-0 self-start overflow-hidden min-[900px]:sticky min-[900px]:top-4">
+        {/* 헤더가 sticky 라 그 아래(88px)부터 붙는다 */}
+        <aside data-tour="iv-today" className="portal-panel min-w-0 self-start overflow-hidden min-[900px]:sticky min-[900px]:top-[88px]">
           <div className="border-b border-line px-4 py-3">
             <h2 className="text-[16px] font-bold">오늘의 면접</h2>
             <p className="mt-0.5 text-[11px] text-muted">
