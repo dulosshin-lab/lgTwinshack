@@ -53,13 +53,6 @@ check('홈 화면이 뜬다', await page.locator('text=한 번 만든 면접 일
 check('요구사항 체크리스트가 6건 이상이다', (await page.locator('[data-req-item]').count()) >= 6,
   `${await page.locator('[data-req-item]').count()}건`)
 
-// TO-BE 개념도 — 홈은 핵심만: TO-BE 하나만 보여준다
-const flow = page.locator('section[aria-labelledby="flow-heading"]')
-const flowText = await flow.innerText()
-check('TO-BE 개념도가 보인다', await flow.isVisible())
-check('①~④ 가 사라진다고 밝힌다', flowText.includes('① ② ③ ④ 가 사라집니다'),
-  flowText.replace(/\s+/g, ' ').slice(0, 90))
-check('되돌아가는 거리가 대비된다', flowText.includes('처음부터 다시') && flowText.includes('여기만 다시'))
 check('신청 포털 카드가 있다', (await page.locator('h3:has-text("면접 신청 포털")').count()) > 0)
 
 // 보안이 구조라는 것 — LG 심사에서 가장 먼저 나올 질문에 홈이 먼저 답한다

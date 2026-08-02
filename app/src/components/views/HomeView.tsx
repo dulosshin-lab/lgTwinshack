@@ -8,7 +8,6 @@ import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import type { RouteKey } from '@/lib/route'
 import { ROLE_LABEL, type ViewRole } from '@/lib/role'
-import { ProcessMap } from '@/components/views/ProcessMap'
 import { ImpactBoard } from '@/components/views/ImpactBoard'
 
 interface HomeViewProps {
@@ -331,21 +330,6 @@ export function HomeView({ onNavigate, onPickRole, status, measured }: HomeViewP
             </article>
           ))}
         </div>
-      </section>
-
-      {/* 이 도구의 흐름 — TO-BE 하나만. 현행의 고통은 위 요구사항 섹션(16~48시간)이 이미 말했다 */}
-      <section data-tour="home-map" aria-labelledby="flow-heading">
-        <div className="mb-6 max-w-[760px]">
-          <div className="portal-eyebrow">TO-BE</div>
-          <h2 id="flow-heading" className="portal-copy mt-2 text-[24px] leading-[1.3] font-bold tracking-[-0.03em]">
-            이 도구의 흐름
-          </h2>
-          <p className="portal-copy mt-2 text-[14px] leading-relaxed text-muted">
-            팀이 직접 신청 → 자동 편성 → 역할별 전달. 현행은 변동이 생기면 <b className="text-ink">처음부터 다시</b>
-            였습니다 — 여기서는 초록 화살표 <b className="text-ink">한 칸만</b> 되돌아갑니다.
-          </p>
-        </div>
-        <ProcessMap tobeOnly />
       </section>
 
       <section data-tour="home-cards" aria-labelledby="role-heading">
