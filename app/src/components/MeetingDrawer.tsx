@@ -44,7 +44,7 @@ export function MeetingDrawer({ placed, result, links, masked, onClose }: Meetin
       >
         <div className="flex min-h-16 items-center justify-between border-b border-line bg-white px-4">
           <div>
-            <h2 id="meeting-drawer-title" className="text-[16px] font-bold">
+            <h2 id="meeting-drawer-title" className="text-[18px] font-bold">
               면접 상세
             </h2>
             <p className="text-[11px] text-muted">지원자 정보, 질문 초안, 면접 노트</p>

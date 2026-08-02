@@ -12,7 +12,7 @@ import {
 import type { Payload } from '@/core/schedule'
 import { del, getAll, put } from './idb'
 
-/** 포털 저장소의 한 행 — storage.js 가 key 를 붙여 넣는다 */
+/** 포털 저장소의 한 행 — 포털(usePortal)이 key 를 붙여 넣는다 */
 interface RequestRow extends Request {
   key: string
 }
@@ -64,7 +64,7 @@ export async function loadCandidates(): Promise<Candidate[]> {
     /* 저장소를 못 열어도 샘플로 계속 간다 */
   }
   try {
-    const res = await fetch('portal/data/candidates.json')
+    const res = await fetch('data/candidates.json')
     if (!res.ok) return []
     return (await res.json()) as Candidate[]
   } catch {
@@ -76,6 +76,17 @@ export async function loadCandidates(): Promise<Candidate[]> {
 export async function hasRequests(): Promise<boolean> {
   const [local, subs] = await Promise.all([localRequests(), listSubmissions()])
   return local.length > 0 || subs.length > 0
+}
+
+/**
+ * 지금 신청 경로로 잡히는 규모 — ② 편성 1단계 카드가 「지원자 60명 · 신청 69건」으로 보여준다.
+ * 편성까지 돌리지 않고도 "이 길로 가면 무엇이 잡히는가" 를 고르기 **전에** 알아야 하기 때문이다.
+ * 병합 규칙은 buildFromRequests 와 같은 것(mergeSubmissions)을 쓴다 — 두 숫자가 어긋나면 안 된다.
+ */
+export async function requestScale(): Promise<{ apps: number; requests: number }> {
+  const subs = (await listSubmissions()).map(s => s.submission)
+  const requests = mergeSubmissions([{ schemaVersion: '1.0', requests: await localRequests() }, ...subs])
+  return { apps: new Set(requests.map(r => r.candidateId)).size, requests: requests.length }
 }
 
 /**

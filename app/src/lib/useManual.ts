@@ -11,6 +11,27 @@ async function namedMoves(rows: db.Move[]): Promise<MoveRow[]> {
   return rows.map(m => ({ ...m, name: names.get(m.applicant_id) ?? '(제외됨)' }))
 }
 
+/**
+ * 지금 자료에 **없는 사람**을 가리키는 이동 기록을 걷어낸다.
+ *
+ * 자료가 바뀔 때마다 로그를 통째로 비우지 않는 이유가 있다 — 늦게 회신한 팀 파일을 하나
+ * 더 올리는 것도 같은 경로로 들어오는데, 그때 기록을 지우면 "이미 통보한 사람은 안 움직인다"
+ * 를 확인할 근거가 함께 사라진다. **없어진 사람 것만** 지우면 두 경우가 다 맞다:
+ *   · 파일을 더했다  → 기존 사람이 그대로라 아무것도 안 지워진다
+ *   · 명단을 갈았다  → 옛 사람이 전부 사라져 `(제외됨)` 줄만 정리된다
+ *
+ * ⚠ 명단을 아직 못 읽었을 때(names 가 빈 경우)는 **아무것도 지우지 않는다.**
+ *    "지금 자료에 없다" 와 "아직 자료를 안 읽었다" 는 다르고, 후자에서 지우면 멀쩡한 로그가 날아간다.
+ */
+async function pruneMoves(rows: db.Move[]): Promise<db.Move[]> {
+  const names = await nameMap()
+  if (names.size === 0) return rows
+  const gone = rows.filter(m => !names.has(m.applicant_id))
+  if (!gone.length) return rows
+  await Promise.all(gone.map(m => db.deleteMove(m.id).catch(() => {})))
+  return rows.filter(m => names.has(m.applicant_id))
+}
+
 export interface MoveRow {
   id: number
   applicant_id: number
@@ -128,7 +149,9 @@ export function useManual(apps: Applicant[], cfg: Partial<Cfg>, auto: Result | n
   const loadVersions = useCallback(async () => {
     const [v, mv] = await Promise.all([db.listVersions(), db.listMoves()])
     setVersions(v)
-    setMoves(await namedMoves(mv))
+    /* 읽는 이 자리가 정리하기 좋은 지점이다 — 자료가 바뀐 뒤 처음 로그를 펼치는 순간이라
+       화면에 `(제외됨)` 이 뜨기 전에 걷힌다 */
+    setMoves(await namedMoves(await pruneMoves(mv)))
   }, [])
 
   const clearMoves = useCallback(async () => {

@@ -16,7 +16,7 @@ interface HomeViewProps {
    ⚠️ features 에는 **지금 실제로 되는 것만** 적는다.
       없는 기능이 적혀 있으면 눌러본 사람이 바로 알아챈다. 기능을 만들 때마다 여기에 더한다. */
 interface Screen {
-  readonly route: Exclude<RouteKey, 'home'> | 'portal'
+  readonly route: Exclude<RouteKey, 'home'>
   /** 상단 이동줄과 같은 업무 단계 번호 — 카드가 순서대로라는 것을 번호로 보인다 */
   readonly step: string
   readonly title: string
@@ -34,15 +34,17 @@ const SCREENS: readonly Screen[] = [
     step: '①',
     title: '면접 신청 포털',
     audience: '팀 담당자와 HR 취합용',
-    description: '엑셀을 주고받는 대신 팀이 직접 지원자를 검색하고 면접관을 지정해 신청합니다.',
+    description: 'HR 이 지원자 명단을 각 조직에 전달하면, 팀이 직접 검색해 면접할 희망자와 면접관을 지정합니다.',
     Icon: ClipboardList,
     phase: 'collect',
     features: [
-      '명단 엑셀 업로드 — 취합파일.xlsx 를 그대로 넣으면 실제 명단 467명으로 갈아탑니다 (브라우저 안에서만 읽음)',
-      '지원자 467명을 학력·직무·전공·수상 기준으로 검색·필터',
+      'HR 화면이 기본 — 1단계 명단 업로드 → 2단계 「각 조직에 전달」 → 3단계 현황이 위에서 아래로 이어집니다',
+      '명단 엑셀 업로드 — 취합파일.xlsx 를 그대로 넣으면 실제 명단 467명으로 갈아탑니다 (브라우저 안에서만 읽음). 읽은 인원·경고 건수를 결과 카드로 알려줍니다',
+      '전달하기 전에는 팀 화면에 지원자 목록이 보이지 않습니다 — 아직 정리 중인 명단이 먼저 나가지 않습니다',
+      '팀 화면 — 지원자 467명을 학력·직무·전공·수상 기준으로 검색·필터하고, 지원자별로 면접관을 지정해 신청',
       '엑셀 명부에서는 학점·어학 열이 생기고, 상세에 인적·지원·학력·어학·자격 전 항목이 정리됩니다',
-      '지원자별로 면접관을 지정해 신청',
-      '팀별 신청 현황과 복수 팀 중복 신청 확인',
+      '팀이 「희망자 선택 완료」를 누르면 그 팀 목록이 읽기 전용으로 잠기고, 「선택 다시 열기」로 팀이 스스로 풉니다',
+      'HR 현황 — 희망 지원자 수·팀별 신청·복수 팀 중복·선택 완료 팀이 다른 탭·창까지 새로고침 없이 갱신됩니다',
       '같은 브라우저면 편성 화면이 신청을 바로 읽습니다 (파일 전달 불필요)',
       '팀별 PC가 다르면 .json 으로 내려받아 HR 간사 화면에 끌어다 놓으면 병합',
       '편성 앱과 같은 상단 이동줄 — ①~⑤ 어느 단계로든 바로 갑니다',
@@ -58,14 +60,19 @@ const SCREENS: readonly Screen[] = [
     Icon: BriefcaseBusiness,
     phase: 'schedule',
     features: [
-      '엑셀 투입 → 운영 설정 확인 → 「편성하기」 — 팀마다 컬럼 수(49·52·55)와 면접관 헤더가 달라도 그대로 읽습니다',
+      '왼쪽 레일이 번호가 붙은 순서 — 1단계 자료 · 2단계 일정 · 3단계 표 크기 · 4단계 제약 · 「편성하기」',
+      '1단계에서 자료를 고릅니다 — ① 희망자 취합에서 받은 신청으로 바로 가거나, 희망지원자 엑셀을 올리거나',
+      '엑셀은 팀마다 컬럼 수(49·52·55)와 면접관 헤더가 달라도 그대로 읽습니다',
       '취합파일이 아직 없어도 팀 회신 파일만으로 편성 — 회신이 먼저 오는 실무 순서 그대로',
-      '신청 포털을 쓰면 파일 없이도 신청 데이터를 그대로 이어받아 편성',
       '지금 올린 파일로 무엇이 되고 무엇이 모자란지 업로더가 한 줄로 알려줍니다',
       '표 크기 — 하루 8세션 4조(현행)가 기본이며 10×6 · 14×6 을 한 번에 바꿔 다시 편성',
-      '설정을 바꾸면 버튼이 「변경한 설정으로 다시 편성」으로 바뀌어 반영 전 상태가 보입니다',
+      '「리셋」이 1~4단계를 기본값으로 되돌립니다 (한 번 되묻습니다)',
+      '편성한 뒤에는 레일이 운영 모드로 — 1~4단계는 한 줄 요약으로 접히고 변경 대응·수동 배치가 올라옵니다',
+      '햄버거로 레일을 접으면 표가 화면 전체 폭을 씁니다 (접힌 상태는 기억됩니다)',
+      '새로고침해도 마지막으로 편성한 설정 그대로 표가 남습니다',
+      '설정을 바꾸고 다시 편성하면 무엇이 사라지는지 먼저 알리고, 지금 배치를 버전으로 저장하고 이어갈 수 있습니다',
       '인쇄용 진행표 — 방별 진행표와 면접위원 개인표를 버튼 하나로 A4 문서로',
-      '제약 ①②③④ 위반 건수와 상세 — 하드 제약 ①② 는 항상 0건',
+      '제약 ①②③④ 위반 건수와 상세 — 하드 제약 ①② 는 항상 0건. 표를 스크롤해도 화면에 붙어 있습니다',
       '최소 소요일의 근거 표시 (예: 미래혁신팀 17건 ÷ 8세션 = 3일)',
       '전체 시간표 격자에서 드래그로 수동 재배치 — 옮기는 즉시 위반 검증',
       '일자별 통보 확정 — 확정한 날은 자물쇠가 붙고 재편성해도 한 명도 안 움직입니다',
@@ -79,8 +86,8 @@ const SCREENS: readonly Screen[] = [
       '이동 로그 — 누가 어디서 어디로 갔는지 기록하고 CSV 로 내려받기',
       '일정 CSV · 블록 CSV 내보내기 (엑셀에서 한글 안 깨짐)',
       '개인정보 마스킹 토글',
-      '전체 백업 내보내기 / 가져오기',
-      '처음 들어오면 진입 안내가 뜨고, 「둘러보기」 가 9단계로 화면을 순서대로 짚어 줍니다',
+      '헤더 「백업」 — 전체 내보내기 / 가져오기 / 비우기를 대화상자에서',
+      '처음 들어오면 진입 안내가 뜨고, 「둘러보기」 가 화면을 순서대로 짚어 줍니다',
     ],
   },
   {
@@ -129,7 +136,7 @@ const SCREENS: readonly Screen[] = [
       '지원자 정보 — 학교·주전공·복수/부전공·졸업구분·졸업일',
       '질문 초안 자동 생성 (전공·학력·지망 직무만 전송 — 이름·생년월일·학교명은 보내지 않습니다)',
       '면접관별 메모 저장 — 다른 면접관의 메모와 섞이지 않습니다',
-      'Webex 입장번호·비밀번호·링크 상태',
+      'Webex 입장번호·비밀번호·링크 상태 — 화면 머리에 붙어 있고 한 번에 복사',
       '개인정보 마스킹',
       '진입 안내와 3단계 둘러보기',
     ],
@@ -147,9 +154,9 @@ function ScreenCard({ screen, onOpen }: { screen: Screen; onOpen: () => void }) 
           <Icon aria-hidden="true" size={22} strokeWidth={1.8} />
         </span>
         <div className="min-w-0">
-          <div className="text-[12px] font-semibold text-crimson">{screen.step} {screen.audience}</div>
-          <h3 className="mt-1.5 text-[17px] font-bold tracking-[-0.02em]">{screen.title}</h3>
-          <p className="portal-copy mt-2 text-[13px] leading-relaxed text-muted">{screen.description}</p>
+          <div className="text-[11px] font-bold text-crimson">{screen.step} {screen.audience}</div>
+          <h3 className="mt-1.5 text-[18px] font-bold tracking-[-0.02em]">{screen.title}</h3>
+          <p className="portal-copy mt-2 text-[11px] leading-relaxed text-muted">{screen.description}</p>
         </div>
       </div>
 
@@ -173,7 +180,7 @@ function ScreenCard({ screen, onOpen }: { screen: Screen; onOpen: () => void }) 
         <div className="mt-3 border-t border-line pt-3">
           <ul className="space-y-1.5">
             {screen.features.map(f => (
-              <li key={f} className="portal-copy flex gap-2 text-[12px] leading-relaxed">
+              <li key={f} className="portal-copy flex gap-2 text-[11px] leading-relaxed">
                 <span className="mt-[3px] shrink-0 text-crimson">✓</span>
                 <span>{f}</span>
               </li>
@@ -187,11 +194,11 @@ function ScreenCard({ screen, onOpen }: { screen: Screen; onOpen: () => void }) 
 
 /* 과제 요구사항 이행 — 전부 지금 실제로 되는 것만 적는다. 근거 화면을 항목마다 붙인다 */
 const REQUIREMENTS = [
-  { text: '자동 편성 — 하드 제약(학력 분리 · 면접관 중복) 위반 0건', where: '② 편성' },
-  { text: '변경 대응 — 통보(확정)한 사람은 재편성해도 한 명도 안 움직임', where: '② 편성' },
-  { text: '취소 · 추가 · 리스케줄 · 면접관 불가 처리와 재통보 명단 자동 산출', where: '② 편성' },
-  { text: '현행 엑셀 그대로 투입 — 팀별 서식 차이(49·52·55컬럼) 흡수', where: '② 편성' },
-  { text: '신청 포털로 명단 배포 · 회신 · 취합 대체', where: '① 면접관 지정' },
+  { text: '자동 편성 — 하드 제약(학력 분리 · 면접관 중복) 위반 0건', where: '② 일정 편성' },
+  { text: '변경 대응 — 통보(확정)한 사람은 재편성해도 한 명도 안 움직임', where: '② 일정 편성' },
+  { text: '취소 · 추가 · 리스케줄 · 면접관 불가 처리와 재통보 명단 자동 산출', where: '② 일정 편성' },
+  { text: '현행 엑셀 그대로 투입 — 팀별 서식 차이(49·52·55컬럼) 흡수', where: '② 일정 편성' },
+  { text: '신청 포털로 명단 배포 · 회신 · 취합 대체', where: '① 희망자 취합' },
   { text: '역할별 전달 — 지원자 · 면접팀 · 면접 진행 화면과 CSV · 인쇄 진행표', where: '③④⑤' },
 ] as const
 
@@ -229,18 +236,13 @@ const TRUST = [
     title: '검증된 상태로 드립니다',
     points: [
       '하드 제약 위반 0건을 화면에서 확인',
-      '단위 검사 127건 + 브라우저 끝단 검사 동봉',
+      '단위 검사 128건 + 브라우저 끝단 검사 동봉',
       '500명 규모 1.5초 실측',
     ],
   },
 ] as const
 
 export function HomeView({ onNavigate }: HomeViewProps) {
-  const open = (screen: Screen) => {
-    if (screen.route === 'portal') window.location.href = 'portal/index.html'
-    else onNavigate(screen.route)
-  }
-
   return (
     /* 홈의 짜임새 규칙 — 섹션이 같은 문법을 쓴다.
          · 섹션 머리 = 카드 밖 텍스트 (eyebrow 12 크림슨 · 제목 24 · 리드 14 muted)
@@ -250,11 +252,11 @@ export function HomeView({ onNavigate }: HomeViewProps) {
       {/* 히어로 — 무엇을 없앴고, 무엇을 준비했는가 */}
       <section>
         <div className="portal-eyebrow">LG전자 HR팀 면접관리 AX</div>
-        <h2 className="portal-copy mt-4 max-w-[760px] text-[30px] leading-[1.3] font-bold tracking-[-0.045em] sm:text-[36px]">
+        <h2 className="portal-copy mt-4 max-w-[760px] text-[18px] leading-[1.3] font-bold tracking-[-0.045em]">
           수작업과 반복 업무를 자동화하고,
           <br />팀 간 커뮤니케이션 비용을 없앴습니다
         </h2>
-        <p className="portal-copy mt-4 max-w-[700px] text-[14px] leading-relaxed text-muted">
+        <p className="portal-copy mt-4 max-w-[700px] text-[11px] leading-relaxed text-muted">
           담당자가 실무에서 보는 화면 위주로 구성했고, 사내 시스템에 맞춰 유기적으로 통합할 수 있는
           파이프라인으로 만들었습니다.
         </p>
@@ -264,17 +266,17 @@ export function HomeView({ onNavigate }: HomeViewProps) {
       <section data-tour="home-req" aria-labelledby="req-heading">
         <div className="mb-6 max-w-[760px]">
           <div className="portal-eyebrow">요구사항 이행</div>
-          <h2 id="req-heading" className="portal-copy mt-2 text-[24px] leading-[1.3] font-bold tracking-[-0.03em]">
+          <h2 id="req-heading" className="portal-copy mt-2 text-[18px] leading-[1.3] font-bold tracking-[-0.03em]">
             과제로 주어진 요구사항을 모두 이행했습니다
           </h2>
-          <p className="portal-copy mt-2 text-[14px] leading-relaxed text-muted">
+          <p className="portal-copy mt-2 text-[11px] leading-relaxed text-muted">
             항목 끝의 번호가 그 요구를 채우는 화면입니다 — 아래 화면 카드에서 바로 확인할 수 있습니다.
           </p>
         </div>
         <div className="portal-panel p-6">
           <ul className="grid gap-x-8 gap-y-3 sm:grid-cols-2" aria-label="요구사항 이행 목록">
             {REQUIREMENTS.map(r => (
-              <li key={r.text} data-req-item className="portal-copy flex items-start gap-2.5 text-[13px] leading-relaxed">
+              <li key={r.text} data-req-item className="portal-copy flex items-start gap-2.5 text-[11px] leading-relaxed">
                 <span className="mt-[2px] flex size-4.5 shrink-0 items-center justify-center rounded-full bg-success-soft text-success">
                   <Check aria-hidden="true" size={11} strokeWidth={3} />
                 </span>
@@ -291,10 +293,10 @@ export function HomeView({ onNavigate }: HomeViewProps) {
       <section data-tour="home-trust" aria-labelledby="trust-heading">
         <div className="mb-6 max-w-[760px]">
           <div className="portal-eyebrow">보안 및 규정 준수</div>
-          <h2 id="trust-heading" className="portal-copy mt-2 text-[24px] leading-[1.3] font-bold tracking-[-0.03em]">
+          <h2 id="trust-heading" className="portal-copy mt-2 text-[18px] leading-[1.3] font-bold tracking-[-0.03em]">
             채용 데이터라서, 보안이 구조입니다
           </h2>
-          <p className="portal-copy mt-2 text-[14px] leading-relaxed text-muted">
+          <p className="portal-copy mt-2 text-[11px] leading-relaxed text-muted">
             기능을 보태서 지킨 것이 아니라 <b className="text-ink">서버를 없애서</b> 지켰습니다 — 새어 나갈 경로
             자체가 없습니다.
           </p>
@@ -305,10 +307,10 @@ export function HomeView({ onNavigate }: HomeViewProps) {
               <span className="flex size-10 items-center justify-center rounded-md bg-crimson-soft text-crimson">
                 <Icon aria-hidden="true" size={19} strokeWidth={1.9} />
               </span>
-              <h3 className="mt-4 text-[15px] font-bold leading-snug">{title}</h3>
+              <h3 className="mt-4 text-[13px] font-bold leading-snug">{title}</h3>
               <ul className="mt-3 space-y-1.5">
                 {points.map(point => (
-                  <li key={point} className="portal-copy flex items-start gap-2 text-[12.5px] leading-relaxed text-muted">
+                  <li key={point} className="portal-copy flex items-start gap-2 text-[11px] leading-relaxed text-muted">
                     <span className="mt-[3px] flex size-3.5 shrink-0 items-center justify-center rounded-full bg-success-soft text-success">
                       <Check aria-hidden="true" size={9} strokeWidth={3.5} />
                     </span>
@@ -325,19 +327,19 @@ export function HomeView({ onNavigate }: HomeViewProps) {
         <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
           <div className="max-w-[760px]">
             <div className="portal-eyebrow">화면 안내</div>
-            <h2 id="role-heading" className="portal-copy mt-2 text-[24px] leading-[1.3] font-bold tracking-[-0.03em]">
+            <h2 id="role-heading" className="portal-copy mt-2 text-[18px] leading-[1.3] font-bold tracking-[-0.03em]">
               확인할 화면을 선택하세요
             </h2>
-            <p className="portal-copy mt-2 text-[14px] leading-relaxed text-muted">
+            <p className="portal-copy mt-2 text-[11px] leading-relaxed text-muted">
               지원자 취합부터 면접 진행까지, 업무 순서대로 담당자가 볼 화면 중심으로 준비했습니다.
               <b className="text-ink"> 자세히 보기</b> 를 누르면 그 화면에 실제로 들어 있는 기능이 보입니다.
             </p>
           </div>
-          <span className="hidden text-[12px] text-muted sm:block">{SCREENS.length}개 화면</span>
+          <span className="hidden text-[11px] text-muted sm:block">{SCREENS.length}개 화면</span>
         </div>
         <div className="grid gap-4 md:grid-cols-2">
           {SCREENS.map(screen => (
-            <ScreenCard key={screen.route} screen={screen} onOpen={() => open(screen)} />
+            <ScreenCard key={screen.route} screen={screen} onOpen={() => onNavigate(screen.route)} />
           ))}
         </div>
       </section>

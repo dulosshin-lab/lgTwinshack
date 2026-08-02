@@ -8,6 +8,11 @@
       content="LG 채용 면접 일정을 지원자, 면접관팀, 실제 면접관, HR 간사 역할별로 확인하는 데모 포털"
     />
     <title>LG 면접 관리 시스템</title>
+    <!-- LG EI Text — 공식 브랜드 서체. 두 무게를 모두 preload 해야 첫 그리기 전에 준비되어
+         대체 서체 → LG EI 로 갈아입는 깜빡임(FOUT)이 안 보인다 -->
+    <link rel="preload" href="./fonts/LGEIText-Regular.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="./fonts/LGEIText-Bold.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="./fonts/fonts.css" />
     <!-- 배포 설정 — 번들 밖에 두어 재빌드 없이 갈아끼울 수 있게 한다 (config.js 주석 참조) -->
     <script src="./config.js"></script>
     <!-- 도움말 챗봇 — 신청 포털과 같은 파일을 쓴다. React 밖에서 DOM 에 직접 붙는다 -->

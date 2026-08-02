@@ -48,7 +48,7 @@ function RoomSheet({ result, day, room, links, masked }: {
   return (
     <section className="portal-panel mb-4 break-inside-avoid p-5 print:mb-0 print:break-after-page print:rounded-none print:border-0 print:p-0">
       <div className="flex flex-wrap items-baseline justify-between gap-2 border-b-2 border-ink pb-2">
-        <h3 className="text-[17px] font-bold">
+        <h3 className="text-[18px] font-bold">
           {result.dates[day]?.label ?? `${day + 1}일차`} · {room + 1}조 진행표
         </h3>
         <span className="text-[11px] text-muted">
@@ -56,7 +56,7 @@ function RoomSheet({ result, day, room, links, masked }: {
           {isPlaceholder(links, room) && ' (샘플)'}
         </span>
       </div>
-      <table className="mt-3 w-full border-collapse text-[12px]">
+      <table className="mt-3 w-full border-collapse text-[11px]">
         <thead>
           <tr className="bg-surface text-[11px]">
             <th className={cellCls} style={{ width: '16%' }}>시간</th>
@@ -96,10 +96,10 @@ function InterviewerSheet({ result, name, rows, masked }: {
   return (
     <section className="portal-panel mb-4 break-inside-avoid p-5 print:mb-4 print:rounded-none">
       <div className="flex flex-wrap items-baseline justify-between gap-2 border-b-2 border-ink pb-2">
-        <h3 className="text-[15px] font-bold">{nameOf(name, masked)} 위원 일정표</h3>
+        <h3 className="text-[13px] font-bold">{nameOf(name, masked)} 위원 일정표</h3>
         <span className="text-[11px] text-muted">면접 {rows.length}건</span>
       </div>
-      <table className="mt-3 w-full border-collapse text-[12px]">
+      <table className="mt-3 w-full border-collapse text-[11px]">
         <thead>
           <tr className="bg-surface text-[11px]">
             <th className={cellCls} style={{ width: '24%' }}>날짜</th>
@@ -145,8 +145,8 @@ export function PrintSheets({ result, links, masked, onClose }: Props) {
     <div data-print-sheets>
       <div className="no-print portal-panel mb-4 flex flex-wrap items-center gap-3 px-4 py-3">
         <div className="min-w-0 flex-1">
-          <div className="text-[15px] font-bold">인쇄용 진행표</div>
-          <p className="portal-copy mt-0.5 text-[12px] text-muted">
+          <div className="text-[13px] font-bold">인쇄용 진행표</div>
+          <p className="portal-copy mt-0.5 text-[11px] text-muted">
             방별 진행표 {roomSheets.length}장 · 위원 개인표 {interviewers.length}장 — 보이는 그대로 A4 로 나갑니다.
             {masked ? ' 개인정보 마스킹이 적용된 상태입니다.' : ' 마스킹을 켜면 인쇄물에도 적용됩니다.'}
           </p>

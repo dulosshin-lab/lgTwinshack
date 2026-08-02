@@ -17,6 +17,10 @@ type Mode = 'idle' | 'intro' | 'steps'
 
 const BUBBLE_W = 340
 const PAD = 12
+/* 말풍선 높이는 글 길이에 따라 다르다 — 재기 전 첫 렌더에만 쓰는 어림값이다.
+   예전에는 이 값(220)을 어림한 채로 자리를 정하고 **끝냈다**. 그래서 긴 안내문이나
+   화면만큼 긴 대상(포털 3단계 현황 패널) 앞에서 말풍선 아래가 창 밖으로 잘렸다. */
+const EST_H = 240
 
 export function useTour(route: RouteKey) {
   const [mode, setMode] = useState<Mode>('idle')
@@ -92,15 +96,15 @@ function Intro({ ctl }: { ctl: TourCtl }) {
       >
         <div className="border-b border-line px-5 py-4">
           <div className="text-[11px] font-bold tracking-wider text-crimson uppercase">화면 안내</div>
-          <h2 id="tour-intro-title" className="mt-1 text-[19px] font-bold tracking-[-0.02em]">
+          <h2 id="tour-intro-title" className="mt-1 text-[18px] font-bold tracking-[-0.02em]">
             {ctl.page.title}
           </h2>
         </div>
         <div className="px-5 py-4">
-          <p className="portal-copy text-[13px] leading-relaxed text-muted">{ctl.page.lead}</p>
+          <p className="portal-copy text-[11px] leading-relaxed text-muted">{ctl.page.lead}</p>
           <ul className="mt-3 space-y-1.5 border-t border-line pt-3">
             {ctl.page.points.map(p => (
-              <li key={p} className="portal-copy flex gap-2 text-[12px] leading-relaxed">
+              <li key={p} className="portal-copy flex gap-2 text-[11px] leading-relaxed">
                 <span className="mt-[3px] shrink-0 text-crimson">✓</span>
                 <span>{p}</span>
               </li>
@@ -135,36 +139,52 @@ function boxOf(el: Element): Box {
   return { top: r.top, left: r.left, width: r.width, height: r.height }
 }
 
-/** 말풍선을 대상의 어느 쪽에 둘까 — 요청한 쪽에 자리가 없으면 뒤집는다 */
-function placeOf(step: TourStep, b: Box): 'top' | 'bottom' | 'left' | 'right' {
-  const want = step.place ?? 'bottom'
+type Place = 'top' | 'bottom' | 'left' | 'right'
+
+/** 말풍선을 대상의 어느 쪽에 둘까 — 요청한 쪽 → 반대쪽 → 옆 순으로 **실제 높이로** 따진다 */
+function placeOf(step: TourStep, b: Box, h: number): Place {
+  const want: Place = step.place ?? 'bottom'
   const vw = window.innerWidth
   const vh = window.innerHeight
-  if (want === 'right' && b.left + b.width + BUBBLE_W + PAD * 2 > vw) return 'left'
-  if (want === 'left' && b.left - BUBBLE_W - PAD * 2 < 0) return 'right'
-  if (want === 'bottom' && b.top + b.height + 220 > vh) return 'top'
-  if (want === 'top' && b.top - 220 < 0) return 'bottom'
-  return want
+  const fits: Record<Place, boolean> = {
+    right: b.left + b.width + BUBBLE_W + PAD * 2 <= vw,
+    left: b.left - BUBBLE_W - PAD * 2 >= 0,
+    bottom: b.top + b.height + h + PAD * 2 <= vh,
+    top: b.top - h - PAD * 2 >= 0,
+  }
+  if (fits[want]) return want
+  const opposite: Record<Place, Place> = { top: 'bottom', bottom: 'top', left: 'right', right: 'left' }
+  if (fits[opposite[want]]) return opposite[want]
+  /* 위아래가 다 모자라면 옆으로 돌린다 — 대상이 화면만큼 긴 패널일 때가 이 경우다.
+     넷 다 안 되면(대상이 화면을 꽉 채우면) 요청한 쪽에 두고 아래 clamp 가 창 안으로 끌어당긴다.
+     겹치더라도 **잘려서 안 보이는 것보다 낫다**. */
+  const sideways: readonly Place[] = want === 'top' || want === 'bottom' ? ['right', 'left'] : ['bottom', 'top']
+  return sideways.find(p => fits[p]) ?? want
 }
 
-function bubbleStyle(place: string, b: Box): React.CSSProperties {
+/** 창 안으로 끌어당긴 최종 좌표. 어떤 경우에도 네 변이 창 밖으로 나가지 않는다 */
+function bubbleAt(place: Place, b: Box, h: number) {
   const vw = window.innerWidth
   const vh = window.innerHeight
   const clampX = (x: number) => Math.max(PAD, Math.min(x, vw - BUBBLE_W - PAD))
+  const clampY = (y: number) => Math.max(PAD, Math.min(y, vh - h - PAD))
+  const midX = clampX(b.left + b.width / 2 - BUBBLE_W / 2)
+  const midY = clampY(b.top + b.height / 2 - h / 2)
   switch (place) {
     case 'top':
-      return { bottom: vh - b.top + PAD, left: clampX(b.left + b.width / 2 - BUBBLE_W / 2), width: BUBBLE_W }
+      return { top: clampY(b.top - h - PAD), left: midX }
     case 'left':
-      return { right: vw - b.left + PAD, top: Math.max(PAD, Math.min(b.top, vh - 240)), width: BUBBLE_W }
+      return { top: midY, left: clampX(b.left - BUBBLE_W - PAD) }
     case 'right':
-      return { left: b.left + b.width + PAD, top: Math.max(PAD, Math.min(b.top, vh - 240)), width: BUBBLE_W }
+      return { top: midY, left: clampX(b.left + b.width + PAD) }
     default:
-      return { top: b.top + b.height + PAD, left: clampX(b.left + b.width / 2 - BUBBLE_W / 2), width: BUBBLE_W }
+      return { top: clampY(b.top + b.height + PAD), left: midX }
   }
 }
 
-/** 말풍선에서 대상을 가리키는 삼각형 */
-function arrowStyle(place: string, b: Box): React.CSSProperties {
+/** 말풍선에서 대상을 가리키는 삼각형. 끌어당겨진 뒤 대상이 말풍선 변 밖으로 벗어났으면
+ *  아예 그리지 않는다 — 엉뚱한 곳을 가리키는 화살표는 없느니만 못하다. */
+function arrowStyle(place: Place, b: Box, at: { top: number; left: number }, h: number): React.CSSProperties | null {
   const size = 10
   const base: React.CSSProperties = {
     position: 'absolute',
@@ -174,24 +194,26 @@ function arrowStyle(place: string, b: Box): React.CSSProperties {
     borderLeft: '1px solid var(--color-line)',
     borderTop: '1px solid var(--color-line)',
   }
-  const vw = window.innerWidth
-  const cx = Math.max(PAD + 18, Math.min(b.left + b.width / 2, vw - PAD - 18))
-  switch (place) {
-    case 'top':
-      return { ...base, bottom: -size / 2, left: `calc(${cx}px - var(--bx) - ${size / 2}px)`, transform: 'rotate(225deg)' }
-    case 'left':
-      return { ...base, right: -size / 2, top: 22, transform: 'rotate(135deg)' }
-    case 'right':
-      return { ...base, left: -size / 2, top: 22, transform: 'rotate(-45deg)' }
-    default:
-      return { ...base, top: -size / 2, left: `calc(${cx}px - var(--bx) - ${size / 2}px)`, transform: 'rotate(45deg)' }
+  const inside = (v: number, span: number) => v >= 18 && v <= span - 18
+  if (place === 'top' || place === 'bottom') {
+    const x = b.left + b.width / 2 - at.left
+    if (!inside(x, BUBBLE_W)) return null
+    return place === 'top'
+      ? { ...base, bottom: -size / 2, left: x - size / 2, transform: 'rotate(225deg)' }
+      : { ...base, top: -size / 2, left: x - size / 2, transform: 'rotate(45deg)' }
   }
+  const y = b.top + b.height / 2 - at.top
+  if (!inside(y, h)) return null
+  return place === 'left'
+    ? { ...base, right: -size / 2, top: y - size / 2, transform: 'rotate(135deg)' }
+    : { ...base, left: -size / 2, top: y - size / 2, transform: 'rotate(-45deg)' }
 }
 
 function Steps({ ctl }: { ctl: TourCtl }) {
   const steps = ctl.page.steps
   const step = steps[ctl.i]
   const [box, setBox] = useState<Box | null>(null)
+  const [h, setH] = useState(EST_H)
   const ref = useRef<HTMLDivElement>(null)
 
   /* 대상을 찾아 위치를 잰다. 스크롤이 끝난 뒤 한 번 더 재야 자리가 맞는다 */
@@ -216,7 +238,19 @@ function Steps({ ctl }: { ctl: TourCtl }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ctl.i, step?.target])
 
-  useEffect(() => ref.current?.focus(), [ctl.i])
+  /* 말풍선의 **실제 높이**를 잰다. 글이 길어지면(포털 3단계처럼) 어림값과 60px 넘게 벌어지고,
+     그 차이가 그대로 창 밖으로 밀려나는 양이 된다. 내용이 바뀌면 ResizeObserver 가 다시 잰다. */
+  useLayoutEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const measure = () => setH(prev => (prev === el.offsetHeight ? prev : el.offsetHeight))
+    measure()
+    const ro = new ResizeObserver(measure)
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [ctl.i, box !== null])
+
+  useEffect(() => ref.current?.focus(), [ctl.i, box !== null])
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') ctl.close()
@@ -228,9 +262,9 @@ function Steps({ ctl }: { ctl: TourCtl }) {
   }, [ctl])
 
   if (!step || !box) return null
-  const place = placeOf(step, box)
-  const style = bubbleStyle(place, box)
-  const bx = typeof style.left === 'number' ? style.left : 0
+  const place = placeOf(step, box, h)
+  const at = bubbleAt(place, box, h)
+  const arrow = arrowStyle(place, box, at, h)
   const last = ctl.i === steps.length - 1
 
   return (
@@ -258,15 +292,17 @@ function Steps({ ctl }: { ctl: TourCtl }) {
         aria-modal="true"
         aria-labelledby="tour-step-title"
         data-tour-bubble
-        className="portal-panel absolute bg-white shadow-xl outline-none"
-        style={{ ...style, ['--bx' as string]: `${bx}px` }}
+        className="portal-panel absolute flex flex-col bg-white shadow-xl outline-none"
+        /* maxHeight — 창이 아주 낮을 때(노트북 세로 분할) 말풍선이 스스로 줄고 본문만 안에서 넘긴다.
+           넘김은 본문(p)이 진다 — 말풍선에 걸면 밖으로 내민 화살표가 함께 잘린다 */
+        style={{ ...at, width: BUBBLE_W, maxHeight: `calc(100dvh - ${PAD * 2}px)` }}
       >
-        <span aria-hidden="true" style={arrowStyle(place, box)} />
-        <div className="flex items-start gap-2 px-4 pt-3">
-          <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-[5px] bg-crimson text-[11px] font-extrabold text-white">
+        {arrow && <span aria-hidden="true" style={arrow} />}
+        <div className="flex shrink-0 items-start gap-2 px-4 pt-3">
+          <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-[5px] bg-crimson text-[11px] font-bold text-white">
             {ctl.i + 1}
           </span>
-          <h2 id="tour-step-title" className="min-w-0 flex-1 text-[14px] font-bold tracking-[-0.01em]">
+          <h2 id="tour-step-title" className="min-w-0 flex-1 text-[13px] font-bold tracking-[-0.01em]">
             {step.title}
           </h2>
           <button
@@ -277,9 +313,11 @@ function Steps({ ctl }: { ctl: TourCtl }) {
             <X aria-hidden="true" size={15} />
           </button>
         </div>
-        <p className="portal-copy px-4 pt-2 pb-3 text-[12.5px] leading-relaxed text-muted">{step.body}</p>
-        <div className="flex items-center gap-2 border-t border-line bg-surface px-4 py-2">
-          <span className="tnum text-[11px] font-semibold text-muted">
+        <p className="portal-copy min-h-0 overflow-y-auto px-4 pt-2 pb-3 text-[11px] leading-relaxed text-muted">
+          {step.body}
+        </p>
+        <div className="flex shrink-0 items-center gap-2 border-t border-line bg-surface px-4 py-2">
+          <span className="tnum text-[11px] font-bold text-muted">
             {ctl.i + 1} / {steps.length}
           </span>
           <span className="ml-auto flex gap-1.5">
@@ -310,12 +348,12 @@ export function TourButton({ ctl, className }: { ctl: TourCtl; className?: strin
       data-tour-open
       aria-label="이 화면 안내 다시 보기"
       className={cn(
-        'flex min-h-10 items-center gap-1.5 rounded-md border border-line bg-white px-3 text-[12px] font-semibold text-muted',
+        'flex min-h-10 items-center gap-1.5 rounded-md border border-line bg-white px-3 text-[11px] font-bold text-muted',
         'transition-colors hover:border-line-strong hover:text-ink',
         className
       )}
     >
-      <span aria-hidden="true" className="flex size-4 items-center justify-center rounded-full bg-crimson text-[10px] font-extrabold text-white">
+      <span aria-hidden="true" className="flex size-4 items-center justify-center rounded-full bg-crimson text-[10px] font-bold text-white">
         ?
       </span>
       안내

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 
-export type RouteKey = 'home' | 'applicant' | 'team' | 'interview' | 'admin'
+export type RouteKey = 'home' | 'portal' | 'applicant' | 'team' | 'interview' | 'admin'
 
 /* 해시 라우팅을 쓴다.
    ────────────────────────────────────────────────────────────────────────
@@ -14,6 +14,8 @@ export type RouteKey = 'home' | 'applicant' | 'team' | 'interview' | 'admin'
    주소창에 '#' 이 하나 붙는 것이 그 대가다. */
 export const ROUTES: Record<RouteKey, string> = {
   home: '#/',
+  /** ① 희망자 취합 (신청 포털) — 예전에는 별도 정적 페이지(portal/index.html)였다 */
+  portal: '#/portal',
   applicant: '#/applicant',
   team: '#/team',
   interview: '#/interview',

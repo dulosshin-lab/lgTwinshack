@@ -16,16 +16,16 @@ export const ROLE_LABEL: Record<ViewRole, string> = {
   applicant: '지원자',
 }
 
-/** 역할이 보는 단계 — 'portal' 은 ① 면접관 지정(정적 페이지) */
-export const ROLE_STEPS: Record<ViewRole, readonly (RouteKey | 'portal')[]> = {
+/** 역할이 보는 단계 — 'portal' 은 ① 희망자 취합 */
+export const ROLE_STEPS: Record<ViewRole, readonly RouteKey[]> = {
   hr: ['portal', 'admin', 'applicant', 'team', 'interview'],   // 운영자는 전부 본다
-  lead: ['portal', 'team'],                                     // 면접관 지정 + 팀 일정
+  lead: ['portal', 'team'],                                     // 희망자 취합 + 면접팀 안내
   interviewer: ['team', 'interview'],                           // 팀 일정 + 면접 진행
   applicant: ['applicant'],                                     // 본인 일정만
 }
 
 /** 역할을 고르면 처음 여는 화면 */
-export const ROLE_HOME: Record<ViewRole, RouteKey | 'portal'> = {
+export const ROLE_HOME: Record<ViewRole, RouteKey> = {
   hr: 'admin',
   lead: 'portal',
   interviewer: 'interview',

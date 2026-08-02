@@ -68,13 +68,13 @@ function Stage({
   return (
     <g>
       <rect x={x(col)} y={y} width={w} height={BOX_H} rx={9} fill={fill} stroke={stroke} strokeWidth={strokeWidth} />
-      <text x={mid} y={y + 26} fontSize={12} fontWeight={700} fill={stepColor} textAnchor="middle" letterSpacing="0.06em">
+      <text x={mid} y={y + 26} fontSize={11} fontWeight={700} fill={stepColor} textAnchor="middle" letterSpacing="0.06em">
         {steps}
       </text>
-      <text x={mid} y={y + 52} fontSize={16} fontWeight={700} fill={INK} textAnchor="middle">
+      <text x={mid} y={y + 52} fontSize={18} fontWeight={700} fill={INK} textAnchor="middle">
         {title}
       </text>
-      <text x={mid} y={y + 74} fontSize={12.5} fill={MUTED} textAnchor="middle">
+      <text x={mid} y={y + 74} fontSize={11} fill={MUTED} textAnchor="middle">
         {sub}
       </text>
     </g>
@@ -89,7 +89,7 @@ function Arrow({
     <g>
       <path d={`M${startX},${y} H${x(to) - 9}`} fill="none" stroke={tone} strokeWidth={2} markerEnd={`url(#${marker})`} />
       {label && (
-        <text x={(startX + x(to)) / 2} y={y - 9} fontSize={11.5} fontWeight={700} fill={tone} textAnchor="middle">
+        <text x={(startX + x(to)) / 2} y={y - 9} fontSize={11} fontWeight={700} fill={tone} textAnchor="middle">
           {label}
         </text>
       )}
@@ -101,7 +101,7 @@ function Arrow({
 function Tag({ col, span = 1, y, text, tone }: { col: number; span?: number; y: number; text: string; tone: string }) {
   const w = span * COL + (span - 1) * GAP
   return (
-    <text x={x(col) + w / 2} y={y} fontSize={12.5} fontWeight={700} fill={tone} textAnchor="middle">
+    <text x={x(col) + w / 2} y={y} fontSize={11} fontWeight={700} fill={tone} textAnchor="middle">
       {text}
     </text>
   )
@@ -124,10 +124,10 @@ function AsIs() {
       </desc>
       <Markers ns="as" />
 
-      <text x={M} y={22} fontSize={17} fontWeight={700} fill={INK}>
+      <text x={M} y={22} fontSize={18} fontWeight={700} fill={INK}>
         현행 (AS-IS)
       </text>
-      <text x={M + 100} y={22} fontSize={13} fill={MUTED}>
+      <text x={M + 100} y={22} fontSize={11} fill={MUTED}>
         명단이 손에서 손으로 오갑니다 · 1회 16~48시간
       </text>
 
@@ -136,7 +136,7 @@ function AsIs() {
         d={`M${cx(3)},${boxY - 10} V46 H${cx(0)} V${boxY - 6}`}
         fill="none" stroke={ERROR} strokeWidth={1.8} strokeDasharray="5 4" markerEnd="url(#as-e)"
       />
-      <text x={(cx(0) + cx(3)) / 2} y={40} fontSize={12} fontWeight={700} fill={ERROR} textAnchor="middle">
+      <text x={(cx(0) + cx(3)) / 2} y={40} fontSize={11} fontWeight={700} fill={ERROR} textAnchor="middle">
         지원자 추가·취소가 생기면 — 처음부터 다시
       </text>
 
@@ -151,12 +151,12 @@ function AsIs() {
 
       <Tag col={1} y={190} text="지연 — 회신 대기" tone={ERROR} />
       <Tag col={2} y={190} text="취합 혼선 · 오류 · 재작업" tone={ERROR} />
-      <text x={cx(0)} y={190} fontSize={12.5} fill={MUTED} textAnchor="middle">
+      <text x={cx(0)} y={190} fontSize={11} fill={MUTED} textAnchor="middle">
         전 과정 수작업 · 담당자 경험에 의존
       </text>
 
       <line x1={M} y1={206} x2={W - M} y2={206} stroke={LINE} />
-      <text x={M} y={222} fontSize={12} fill={MUTED}>
+      <text x={M} y={222} fontSize={11} fill={MUTED}>
         넘길 때마다 파일이 새로 만들어집니다 — 누락과 버전 혼선이 여기서 납니다.
       </text>
     </svg>
@@ -183,10 +183,10 @@ function ToBe({ showHeader = true }: { showHeader?: boolean }) {
       {/* 단독으로 쓰일 때는 섹션 제목이 이미 같은 말을 한다 — 그림 안 제목을 접는다 */}
       {showHeader && (
         <>
-          <text x={M} y={22} fontSize={17} fontWeight={700} fill={CRIMSON}>
+          <text x={M} y={22} fontSize={18} fontWeight={700} fill={CRIMSON}>
             이 도구 (TO-BE)
           </text>
-          <text x={M + 128} y={22} fontSize={13} fill={MUTED}>
+          <text x={M + 128} y={22} fontSize={11} fill={MUTED}>
             오갈 파일이 없습니다 · 한 화면 안에서 끝납니다
           </text>
         </>
@@ -197,7 +197,7 @@ function ToBe({ showHeader = true }: { showHeader?: boolean }) {
         d={`M${cx(3)},${boxY - 10} V46 H${cx(2)} V${boxY - 6}`}
         fill="none" stroke={SUCCESS} strokeWidth={1.8} strokeDasharray="5 4" markerEnd="url(#tb-s)"
       />
-      <text x={(cx(2) + cx(3)) / 2} y={40} fontSize={12} fontWeight={700} fill={SUCCESS} textAnchor="middle">
+      <text x={(cx(2) + cx(3)) / 2} y={40} fontSize={11} fontWeight={700} fill={SUCCESS} textAnchor="middle">
         변동이 생기면 — 여기만 다시
       </text>
 
@@ -232,7 +232,7 @@ function ToBe({ showHeader = true }: { showHeader?: boolean }) {
       <Tag col={3} y={190} text="다시 가공하지 않습니다" tone={SUCCESS} />
 
       <line x1={M} y1={206} x2={W - M} y2={206} stroke={LINE} />
-      <text x={M} y={222} fontSize={12} fill={MUTED}>
+      <text x={M} y={222} fontSize={11} fill={MUTED}>
         같은 앱 안에서 끝납니다 — 지원자 정보가 담당자 PC 를 벗어나지 않습니다.
       </text>
     </svg>

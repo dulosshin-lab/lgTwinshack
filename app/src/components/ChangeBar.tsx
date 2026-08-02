@@ -1,5 +1,5 @@
-import { useMemo, useState } from 'react'
-import { Lock, LockOpen } from 'lucide-react'
+import { useCallback, useMemo, useState } from 'react'
+import { BellRing, Lock, LockOpen } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input, Select } from '@/components/ui/input'
 import { cn } from '@/lib/utils'
@@ -17,27 +17,31 @@ interface Props {
   readonly masked: boolean
 }
 
-type Section = 'confirm' | 'cancel' | 'add' | 'block' | null
+type Section = 'confirm' | 'cancel' | 'add' | 'block'
 
-/* 한 칸씩 접었다 편다 — 사이드바가 280px 라 넷을 동시에 펴면 아무것도 안 읽힌다 */
+/* 카드 제목(13px) 아래에 들어가는 **하위** 도구다 — 11px 로 낮추고 왼쪽으로 들여 쓴다.
+   제목과 같은 무게로 나열하면 상하 관계가 사라져 넷이 각자 하나의 카드처럼 읽힌다.
+
+   여닫기는 항목마다 따로다. 예전에는 값 하나로 관리해 하나를 열면 나머지가 닫혔는데,
+   취소를 넣다가 확정 현황을 잠깐 보려고 열었을 뿐인데 하던 자리가 사라졌다.
+   동시에 펴면 레일이 길어지지만 그것은 레일 안쪽 스크롤이 받는다. */
 function Fold({ id, open, onToggle, title, count, children }: {
-  id: string; open: Section; onToggle: (s: Section) => void
+  id: Section; open: boolean; onToggle: (s: Section) => void
   title: string; count?: string; children: React.ReactNode
 }) {
-  const on = open === id
   return (
-    <div className="border-t border-line first:border-t-0">
+    <div className="border-t border-line">
       <button
         data-change-fold={id}
-        aria-expanded={on}
-        onClick={() => onToggle(on ? null : (id as Section))}
-        className="flex w-full items-center gap-2 px-4 py-2 text-left hover:bg-surface"
+        aria-expanded={open}
+        onClick={() => onToggle(id)}
+        className="flex w-full items-center gap-2 py-2 pr-4 pl-7 text-left hover:bg-surface"
       >
         <span className="text-[11px] font-bold">{title}</span>
         {count && <span className="text-[10px] text-muted">{count}</span>}
-        <span className="ml-auto text-[10px] text-muted">{on ? '▲' : '▼'}</span>
+        <span className="ml-auto text-[10px] text-muted">{open ? '▲' : '▼'}</span>
       </button>
-      {on && <div className="space-y-2 px-4 pt-1 pb-3">{children}</div>}
+      {open && <div className="space-y-2 pt-1 pr-4 pb-3 pl-7">{children}</div>}
     </div>
   )
 }
@@ -47,7 +51,15 @@ const label = (n: number) => `${n + 1}일차`
 /* A절 변경 대응 조작대 — 확정 통보 / 취소 / 추가 / 불가.
    ManualBar 와 같은 자리(운영 설정 사이드바)에 접힌 채로 둔다. 펴기 전에는 화면이 안 변한다. */
 export function ChangeBar({ ch, result, payload, masked }: Props) {
-  const [open, setOpen] = useState<Section>(null)
+  /** 열려 있는 항목들 — 여럿을 동시에 펴 둘 수 있다 */
+  const [open, setOpen] = useState<ReadonlySet<Section>>(() => new Set())
+  const toggle = useCallback((s: Section) => {
+    setOpen(prev => {
+      const next = new Set(prev)
+      if (!next.delete(s)) next.add(s)          // 누른 것만 뒤집는다 — 나머지는 그대로 둔다
+      return next
+    })
+  }, [])
   const [victim, setVictim] = useState('')
   const [reason, setReason] = useState<CancelReason>(CANCEL_REASONS[0])
   const [addId, setAddId] = useState('')
@@ -81,10 +93,18 @@ export function ChangeBar({ ch, result, payload, masked }: Props) {
 
   return (
     <div className="portal-panel overflow-hidden" data-change-bar>
-      <div className="flex flex-wrap items-center gap-2 px-4 py-3">
-        <span className="text-[12px] font-bold">변경 대응</span>
+      {/* 단계 카드와 같은 급의 머리 — 아이콘 · 13px 제목 · 한 줄 설명 · 상태 배지.
+          얇은 회색 줄이던 시절에는 이 도구가 안쪽 접이식들과 같은 무게라 아예 안 보였다 */}
+      <div className="flex flex-wrap items-start gap-2 px-4 py-3">
+        <BellRing aria-hidden="true" size={16} className="mt-0.5 shrink-0 text-crimson" />
+        <div className="min-w-[8rem] flex-1">
+          <div data-tool-title className="text-[13px] font-bold">변경 대응</div>
+          <p className="portal-copy mt-0.5 text-[10px] leading-relaxed text-muted">
+            통보한 뒤 생기는 취소 · 추가 · 면접관 교체를 여기서 처리합니다
+          </p>
+        </div>
         {ch.touched ? (
-          <span className="ml-auto flex items-center gap-1.5">
+          <span className="ml-auto flex shrink-0 items-center gap-1.5">
             <span className="tnum rounded-full bg-crimson-soft px-2 py-1 text-[10px] font-bold text-crimson">
               확정 {ch.locked.size}명
             </span>
@@ -93,7 +113,9 @@ export function ChangeBar({ ch, result, payload, masked }: Props) {
             </Button>
           </span>
         ) : (
-          <span className="ml-auto text-[11px] text-muted">확정 전</span>
+          <span className="ml-auto shrink-0 rounded-full bg-surface px-2 py-1 text-[10px] font-bold text-muted">
+            확정 전
+          </span>
         )}
       </div>
 
@@ -105,7 +127,13 @@ export function ChangeBar({ ch, result, payload, masked }: Props) {
       )}
 
       {/* ---------- A-1 확정 ---------- */}
-      <Fold id="confirm" open={open} onToggle={setOpen} title="통보 확정" count={`${ch.days.length}일 · ${ch.locked.size}명`}>
+      <Fold
+        id="confirm"
+        open={open.has('confirm')}
+        onToggle={toggle}
+        title="통보 확정"
+        count={`${ch.days.length}일 · ${ch.locked.size}명`}
+      >
         <p className="text-[10px] leading-relaxed text-muted">
           확정한 일자는 재편성에서 <b className="text-ink">절대 움직이지 않습니다</b>. 누른 그 순간의 자리를 그대로 붙듭니다.
         </p>
@@ -114,7 +142,7 @@ export function ChangeBar({ ch, result, payload, masked }: Props) {
             const c = ch.confirmed.find(x => x.day === d)
             return (
               <div key={d} className="flex items-center gap-1.5">
-                <span className="w-12 text-[11px] font-semibold">{label(d)}</span>
+                <span className="w-12 text-[11px] font-bold">{label(d)}</span>
                 {c ? (
                   <>
                     <span className="tnum flex items-center gap-1 text-[10px] text-crimson">
@@ -145,12 +173,12 @@ export function ChangeBar({ ch, result, payload, masked }: Props) {
 
         {ch.released.length > 0 && (
           <div className="border-t border-line pt-2">
-            <div className="text-[10px] font-semibold text-muted">확정에서 뺀 사람 {ch.released.length}명</div>
+            <div className="text-[10px] font-bold text-muted">확정에서 뺀 사람 {ch.released.length}명</div>
             <ul className="mt-1 space-y-0.5">
               {ch.released.map(id => (
                 <li key={id} className="flex items-center gap-1.5 text-[10px]">
                   <LockOpen aria-hidden="true" size={11} className="text-muted" />
-                  <span className="font-semibold">
+                  <span className="font-bold">
                     {nameOf(result.placed.find(p => p.app.id === id)?.app.name ?? ch.names.get(id), masked)}
                   </span>
                   <button className="ml-auto underline decoration-dotted" onClick={() => ch.relock(id)}>
@@ -164,7 +192,13 @@ export function ChangeBar({ ch, result, payload, masked }: Props) {
       </Fold>
 
       {/* ---------- A-2 취소 ---------- */}
-      <Fold id="cancel" open={open} onToggle={setOpen} title="지원자 취소" count={ch.cancels.length ? `${ch.cancels.length}명` : undefined}>
+      <Fold
+        id="cancel"
+        open={open.has('cancel')}
+        onToggle={toggle}
+        title="지원자 취소"
+        count={ch.cancels.length ? `${ch.cancels.length}명` : undefined}
+      >
         <div className="flex gap-1">
           {(['hold', 'pull'] as const).map(p => (
             <button
@@ -172,7 +206,7 @@ export function ChangeBar({ ch, result, payload, masked }: Props) {
               data-change-policy={p}
               onClick={() => ch.setPolicy(p)}
               className={cn(
-                'flex-1 rounded-md border px-2 py-1.5 text-[10px] font-semibold',
+                'flex-1 rounded-md border px-2 py-1.5 text-[10px] font-bold',
                 ch.policy === p ? 'border-crimson bg-crimson-soft text-crimson' : 'border-line text-muted',
               )}
             >
@@ -218,7 +252,7 @@ export function ChangeBar({ ch, result, payload, masked }: Props) {
           <ul className="space-y-0.5 border-t border-line pt-2">
             {ch.cancels.map(c => (
               <li key={c.id} className="flex items-baseline gap-1.5 text-[10px]">
-                <span className="font-semibold line-through">{nameOf(c.name, masked)}</span>
+                <span className="font-bold line-through">{nameOf(c.name, masked)}</span>
                 <span className="text-muted">{c.reason}</span>
                 {c.teams.length > 1 && <span className="text-crimson">합동 {c.teams.length}팀</span>}
                 <button className="ml-auto underline decoration-dotted" onClick={() => ch.undoCancel(c.id)}>
@@ -231,7 +265,13 @@ export function ChangeBar({ ch, result, payload, masked }: Props) {
       </Fold>
 
       {/* ---------- A-3 추가 ---------- */}
-      <Fold id="add" open={open} onToggle={setOpen} title="지원자 추가" count={ch.adds.length ? `${ch.adds.length}명` : undefined}>
+      <Fold
+        id="add"
+        open={open.has('add')}
+        onToggle={toggle}
+        title="지원자 추가"
+        count={ch.adds.length ? `${ch.adds.length}명` : undefined}
+      >
         <p className="text-[10px] leading-relaxed text-muted">
           팀이 면접관을 안 적어 빠진 <b className="text-ink">{addable.length}명</b> 중에서 편입합니다.
           확정분은 건드리지 않고 빈 자리에만 들어갑니다.
@@ -283,7 +323,7 @@ export function ChangeBar({ ch, result, payload, masked }: Props) {
           <ul className="space-y-0.5 border-t border-line pt-2">
             {ch.adds.map(a => (
               <li key={a.id} className="flex items-baseline gap-1.5 text-[10px]">
-                <span className="font-semibold">{nameOf(a.name, masked)}</span>
+                <span className="font-bold">{nameOf(a.name, masked)}</span>
                 <span className="text-muted">{a.edu} · {a.teams.join('·')}</span>
                 <button className="ml-auto underline decoration-dotted" onClick={() => ch.undoAdd(a.id)}>빼기</button>
               </li>
@@ -294,10 +334,10 @@ export function ChangeBar({ ch, result, payload, masked }: Props) {
 
       {/* ---------- A-4 · A-5 불가 ---------- */}
       <Fold
-        id="block" open={open} onToggle={setOpen} title="면접관·일정 불가"
+        id="block" open={open.has('block')} onToggle={toggle} title="면접관·일정 불가"
         count={ch.ivBlocks.length + ch.bans.length ? `${ch.ivBlocks.length + ch.bans.length}건` : undefined}
       >
-        <div className="text-[10px] font-semibold text-muted">면접관이 못 들어올 때</div>
+        <div className="text-[10px] font-bold text-muted">면접관이 못 들어올 때</div>
         <Select
           className="h-9 text-[11px]" data-change-ivteam
           value={ivTeam} onChange={e => { setIvTeam(e.target.value); setIvName('') }}
@@ -346,7 +386,7 @@ export function ChangeBar({ ch, result, payload, masked }: Props) {
           <ul className="space-y-0.5 border-t border-line pt-2">
             {ch.ivBlocks.map((b, i) => (
               <li key={`${b.interviewer}-${b.at}`} className="flex items-baseline gap-1.5 text-[10px]">
-                <span className="font-semibold">{nameOf(b.interviewer, masked)}</span>
+                <span className="font-bold">{nameOf(b.interviewer, masked)}</span>
                 <span className="text-muted">{b.team} · {b.day === null ? '전 일자' : label(b.day)}</span>
                 <button className="ml-auto underline decoration-dotted" onClick={() => ch.removeIvBlock(i)}>해제</button>
               </li>
@@ -354,7 +394,7 @@ export function ChangeBar({ ch, result, payload, masked }: Props) {
           </ul>
         )}
 
-        <div className="border-t border-line pt-2 text-[10px] font-semibold text-muted">
+        <div className="border-t border-line pt-2 text-[10px] font-bold text-muted">
           그 날은 안 되는 경우 (지원자 · 팀)
         </div>
         <div className="flex gap-1">
@@ -395,7 +435,7 @@ export function ChangeBar({ ch, result, payload, masked }: Props) {
           <ul className="space-y-0.5 border-t border-line pt-2">
             {ch.bans.map((b, i) => (
               <li key={`${b.id ?? b.team}-${b.day}-${i}`} className="flex items-baseline gap-1.5 text-[10px]">
-                <span className="font-semibold">
+                <span className="font-bold">
                   {b.id !== undefined
                     ? nameOf(result.placed.find(p => p.app.id === b.id)?.app.name ?? `#${b.id}`, masked)
                     : b.team}

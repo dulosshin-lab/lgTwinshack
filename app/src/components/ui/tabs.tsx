@@ -23,7 +23,7 @@ export const TabsTrigger = React.forwardRef<
   <TabsPrimitive.Trigger
     ref={ref}
     className={cn(
-      'min-h-10 rounded-sm px-4 text-[13px] font-semibold text-muted transition-colors',
+      'min-h-10 rounded-sm px-4 text-[13px] font-bold text-muted transition-colors',
       'hover:bg-white hover:text-ink focus-visible:outline-none data-[state=active]:bg-crimson data-[state=active]:text-white',
       className
     )}

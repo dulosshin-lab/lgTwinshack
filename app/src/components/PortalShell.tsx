@@ -1,4 +1,4 @@
-import { Fragment, useState, type ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
 import { CalendarDays, UserRound } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { ROUTES, type RouteKey } from '@/lib/route'
@@ -25,40 +25,45 @@ interface PortalShellProps {
      ①②  일정을 만든다   (팀이 면접관을 지정 → 편성)
      ③④⑤ 각자에게 전달한다 (지원자 · 면접팀 · 면접 진행)
 
-   HomeView 의 collect / schedule / deliver 와 같은 구분이고, 그 경계에 점선을 둔다.
-   데모 홈은 업무 단계가 아니라 순서 밖(왼쪽)에 둔다 — 안에 섞이면 ①이 무엇인지 흐려진다.
+   그 구분은 HomeView 의 collect / schedule / deliver 가 말한다 — 이동줄에는 긋지 않는다.
+   칸을 고르게 늘어놓는 편이 순서로 읽히고, 점선을 넣으면 두 묶음으로 끊겨 보였다.
+   데모 홈은 업무 단계가 아니라 순서 밖(왼쪽)에 반 폭으로 둔다 — 안에 섞이면 ①이 흐려진다. */
+interface Step {
+  n: number
+  label: string
+  route: RouteKey
+}
 
-   ① 신청 포털은 React 라우트가 아니라 별도 정적 페이지다(빌드 없는 HTML/JS).
-   그래서 ↗ 로 표시하고, 그쪽 헤더에는 돌아올 링크를 두었다. */
-type Step =
-  | { n: number; label: string; route: RouteKey; phase: 'make' | 'deliver' }
-  | { n: number; label: string; href: string; phase: 'make' }
-
+/* 이름은 다섯이 **같은 결**이어야 한다 — 「대상 + 행위」로 통일한다.
+   예전에는 ①②⑤ 가 '무엇을 한다'(면접관 지정·편성·면접 진행), ③④ 가 '무엇을 본다'
+   (지원자 일정·면접팀 일정)라 결이 갈렸고, 그러면 번호가 붙어 있어도 순서가 아니라
+   역할 목록으로 읽힌다. ① 은 화면이 스스로 다는 제목(「면접 희망자 취합」)과도 어긋났다 —
+   그 화면의 주된 일은 희망자를 고르는 것이고 면접관 지정은 그 안의 한 입력란이다. */
 const STEPS: readonly Step[] = [
-  { n: 1, label: '면접관 지정', href: 'portal/index.html', phase: 'make' },
-  { n: 2, label: '편성', route: 'admin', phase: 'make' },
-  { n: 3, label: '지원자 일정', route: 'applicant', phase: 'deliver' },
-  { n: 4, label: '면접팀 일정', route: 'team', phase: 'deliver' },
-  { n: 5, label: '면접 진행', route: 'interview', phase: 'deliver' },
+  { n: 1, label: '희망자 취합', route: 'portal' },
+  { n: 2, label: '일정 편성', route: 'admin' },
+  { n: 3, label: '지원자 안내', route: 'applicant' },
+  { n: 4, label: '면접팀 안내', route: 'team' },
+  { n: 5, label: '면접 진행', route: 'interview' },
 ]
 
+/* min-w — 칸 크기를 거의 같게 맞춘다. 글자 수대로 두면 「홈」만 좁아져 줄이 들쭉날쭉하다 */
 const CHIP =
-  'flex min-h-10 items-center gap-1.5 rounded-sm px-3 text-[12px] font-semibold whitespace-nowrap transition-colors'
+  'flex min-h-10 min-w-[104px] items-center justify-center gap-1.5 rounded-sm px-3 text-[11px] font-bold whitespace-nowrap transition-colors'
 const BADGE =
-  'flex size-4 items-center justify-center rounded-[4px] text-[10px] font-extrabold leading-none'
+  'flex size-4 items-center justify-center rounded-[4px] text-[10px] font-bold leading-none'
 
 function StepChip({ step, active, onNavigate }: {
   step: Step
   active: boolean
   onNavigate: (route: RouteKey) => void
 }) {
-  const external = 'href' in step
   return (
     <a
-      href={external ? step.href : ROUTES[step.route]}
-      onClick={external ? undefined : e => { e.preventDefault(); onNavigate(step.route) }}
+      href={ROUTES[step.route]}
+      onClick={e => { e.preventDefault(); onNavigate(step.route) }}
       aria-current={active ? 'page' : undefined}
-      aria-label={`${step.n}단계 ${step.label}${external ? ' (별도 페이지)' : ''}`}
+      aria-label={`${step.n}단계 ${step.label}`}
       data-nav-step={step.n}
       className={cn(CHIP, active ? 'bg-crimson text-white' : 'text-muted hover:bg-white hover:text-ink')}
     >
@@ -66,7 +71,6 @@ function StepChip({ step, active, onNavigate }: {
         {step.n}
       </span>
       {step.label}
-      {external && <span aria-hidden="true" className="text-[10px] opacity-75">↗</span>}
     </a>
   )
 }
@@ -108,7 +112,7 @@ function BrandLockup({ onHome }: { onHome: () => void }) {
         </span>
       )}
       <span className={cn('hidden sm:block', logo ? 'border-l border-line pl-4' : 'pl-1')}>
-        <span className="block text-[15px] font-bold tracking-[-0.02em]">면접 관리 시스템</span>
+        <span className="block text-[13px] font-bold tracking-[-0.02em]">면접 관리 시스템</span>
         <span className="mt-0.5 block text-[11px] text-muted">Interview Management System</span>
       </span>
     </a>
@@ -130,20 +134,20 @@ export function PortalShell({
   /* 역할이 골라져 있으면 그 역할이 보는 단계만 남긴다. 번호는 그대로 둔다 —
      "④⑤ 만 보인다" 가 곧 "당신은 전달 구간의 사람" 이라는 뜻이다 */
   const visibleSteps = role
-    ? STEPS.filter(s => ROLE_STEPS[role].includes('route' in s ? s.route : 'portal'))
+    ? STEPS.filter(s => ROLE_STEPS[role].includes(s.route))
     : STEPS
 
   return (
     <div className="min-h-[100dvh] bg-canvas">
       <a
         href="#main-content"
-        className="fixed top-2 left-2 z-50 -translate-y-20 rounded-md bg-ink px-3 py-2 text-[13px] font-semibold text-white focus:translate-y-0"
+        className="fixed top-2 left-2 z-50 -translate-y-20 rounded-md bg-ink px-3 py-2 text-[13px] font-bold text-white focus:translate-y-0"
       >
         본문으로 이동
       </a>
-      {/* 페이지를 오가도 이동줄이 같은 자리에 있도록 상단에 고정한다 — 포털(styles.css)도 같다 */}
+      {/* 페이지를 오가도 이동줄이 같은 자리에 있도록 상단에 고정한다 */}
       <header className="no-print sticky top-0 z-40 border-b border-line bg-white">
-        <div className="mx-auto flex max-w-[1600px] flex-wrap items-center gap-x-6 gap-y-3 px-4 py-3 sm:px-6">
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-3 px-4 py-3 sm:px-6">
           <BrandLockup onHome={() => onNavigate('home')} />
 
           <nav className="order-3 w-full overflow-x-auto lg:order-none lg:w-auto" aria-label="업무 순서">
@@ -157,34 +161,21 @@ export function PortalShell({
                 }}
                 aria-current={route === 'home' ? 'page' : undefined}
                 data-nav-home
-                className={cn(CHIP, route === 'home' ? 'bg-crimson text-white' : 'text-muted hover:bg-white hover:text-ink')}
+                /* 홈만 반 폭이다 — 업무 단계가 아니라서 같은 크기로 서면 ①처럼 읽힌다 */
+                className={cn(CHIP, 'min-w-[52px]', route === 'home' ? 'bg-crimson text-white' : 'text-muted hover:bg-white hover:text-ink')}
               >
                 홈
               </a>
               <span aria-hidden="true" className="my-1.5 w-px self-stretch bg-line-strong/70" />
 
-              {visibleSteps.map((step, i) => (
-                <Fragment key={step.n}>
-                  {/* 만드는 구간(①②) 과 전달 구간(③④⑤) 사이 — 점선 */}
-                  {step.phase === 'deliver' && visibleSteps[i - 1]?.phase === 'make' && (
-                    <span
-                      aria-hidden="true"
-                      data-nav-phase-break
-                      className="my-1.5 self-stretch border-l border-dotted border-line-strong"
-                    />
-                  )}
-                  <StepChip
-                    step={step}
-                    active={'route' in step && route === step.route}
-                    onNavigate={onNavigate}
-                  />
-                </Fragment>
+              {visibleSteps.map(step => (
+                <StepChip key={step.n} step={step} active={route === step.route} onNavigate={onNavigate} />
               ))}
 
               {/* 역할로 들어와 있으면 누구 화면인지 밝히고, 「전체 보기」로 언제든 푼다 */}
               {role && (
                 <span data-nav-role className="ml-1 flex items-center gap-1.5 border-l border-line-strong/70 pl-2">
-                  <span className="flex min-h-10 items-center gap-1.5 whitespace-nowrap px-1 text-[12px] font-semibold text-crimson">
+                  <span className="flex min-h-10 items-center gap-1.5 whitespace-nowrap px-1 text-[11px] font-bold text-crimson">
                     <UserRound aria-hidden="true" size={13} />
                     {ROLE_LABEL[role]} 화면
                   </span>
@@ -204,25 +195,24 @@ export function PortalShell({
           </nav>
 
           {help}
-          {context && <div className="ml-auto min-w-0 text-[12px] text-muted">{context}</div>}
+          {context && <div className="ml-auto min-w-0 text-[11px] text-muted">{context}</div>}
         </div>
       </header>
 
       <main id="main-content" className={cn('portal-page', route === 'admin' && 'portal-page-admin')}>
-        {/* 홈은 페이지 머리를 접는다 — 히어로가 곧 제목이라 겹말이 된다 */}
+        {/* 페이지 머리는 **모든 작업 화면이 같은 모양**이다 —
+            「LG RECRUITING · 무슨 화면인가 · 누가 무엇을 하는가」 세 줄.
+            처음 들어온 담당자가 자기 화면인지 한눈에 알아야 한다.
+            홈만 접는다 — 히어로가 곧 제목이라 겹말이 된다. */}
         {route !== 'home' && (
-          <div className={cn('flex flex-wrap justify-between gap-4', route === 'admin' ? 'mb-3 items-center' : 'mb-6 items-end')}>
+          <div className={cn('flex flex-wrap justify-between gap-4', route === 'admin' ? 'mb-4' : 'mb-6', 'items-end')}>
             <div className="min-w-0">
-              {route !== 'admin' && (
-                <div className="portal-eyebrow flex items-center gap-1.5">
-                  <CalendarDays aria-hidden="true" size={15} strokeWidth={2} />
-                  LG RECRUITING
-                </div>
-              )}
-              <h1 className={cn('portal-title', route === 'admin' ? 'text-[20px]' : 'mt-2')}>{title}</h1>
-              {route !== 'admin' && (
-                <p className="portal-copy mt-1 max-w-[720px] text-[14px] leading-relaxed text-muted">{description}</p>
-              )}
+              <div className="portal-eyebrow flex items-center gap-1.5">
+                <CalendarDays aria-hidden="true" size={15} strokeWidth={2} />
+                LG RECRUITING
+              </div>
+              <h1 className="portal-title mt-2">{title}</h1>
+              <p className="portal-copy mt-1 max-w-[720px] text-[11px] leading-relaxed text-muted">{description}</p>
             </div>
             {actions && <div className="no-print flex flex-wrap items-center justify-end gap-2">{actions}</div>}
           </div>
@@ -230,9 +220,10 @@ export function PortalShell({
         {children}
       </main>
 
-      {/* 사이트 푸터 — 제품명과 이 도구의 성격 한 줄. 인쇄물에는 넣지 않는다 */}
+      {/* 사이트 푸터 — 홈에만 둔다. 작업 화면(②~⑤)에서는 표 아래 공간만 차지한다 */}
+      {route === 'home' && (
       <footer className="no-print mt-14 border-t border-line bg-white">
-        <div className="mx-auto flex max-w-[1600px] flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-5 sm:px-6">
+        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-5 sm:px-6">
           <div className="min-w-0">
             <div className="text-[13px] font-bold tracking-[-0.02em]">면접 관리 시스템</div>
             <div className="mt-0.5 text-[11px] text-muted">LG전자 HR팀 면접관리 AX · Interview Management System</div>
@@ -242,6 +233,7 @@ export function PortalShell({
           </p>
         </div>
       </footer>
+      )}
     </div>
   )
 }

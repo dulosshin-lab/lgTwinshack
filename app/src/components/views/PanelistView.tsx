@@ -35,7 +35,7 @@ export function PanelistView({ result, blocks, links, masked }: Props) {
       <div className="flex flex-wrap gap-x-4 gap-y-1 border border-line bg-white px-3 py-2 text-[11px]">
         <span>
           <span className="text-muted">면접위원 </span>
-          <span className="tnum font-semibold">{byPanelist.length}</span>명
+          <span className="tnum font-bold">{byPanelist.length}</span>명
         </span>
         <span>
           <span className="text-muted">최장 연속 </span>
@@ -50,7 +50,7 @@ export function PanelistView({ result, blocks, links, masked }: Props) {
         {byPanelist.map(([iv, info]) => (
           <div key={iv} className="border border-line bg-white">
             <div className="flex items-baseline gap-2 border-b border-line px-2.5 py-1.5">
-              <span className="text-[12px] font-semibold">{nameOf(iv, masked)}</span>
+              <span className="text-[11px] font-bold">{nameOf(iv, masked)}</span>
               <span className="text-[10px] text-muted">{info.team}</span>
               <span className="tnum ml-auto text-[11px]">{info.count}명</span>
             </div>

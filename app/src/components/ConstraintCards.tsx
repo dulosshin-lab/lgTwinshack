@@ -10,13 +10,18 @@ const RULES = [
   { key: 'r4', rank: '④', name: '첫 타임 회피', kind: '소프트', why: '오전·오후 첫 타임은 수요 적은 조부터 (비용 22)' },
 ] as const
 
+/* 표를 스크롤해도 네 장이 따라온다.
+   드래그로 한 사람을 옮기는 순간 ③ 동일 팀 연속과 ④ 첫 타임 회피의 숫자가 바뀌는데,
+   그 숫자가 화면 밖에 있으면 담당자는 무엇을 대가로 옮겼는지 모른 채 옮기게 된다.
+   헤더가 sticky top-0(실측 75px)이므로 그 바로 아래에 자리를 잡고,
+   바탕을 캔버스 색으로 깔아 카드 사이 틈으로 표가 비쳐 보이지 않게 한다. */
 export function ConstraintCards({ validation }: { validation: Validation }) {
   const [open, setOpen] = useState<string | null>(null)
   return (
     <section data-tour="constraints"
       data-admin-conditions
       aria-label="편성 조건 검증"
-      className="grid grid-cols-2 gap-2 xl:grid-cols-4"
+      className="sticky top-[76px] z-30 grid grid-cols-2 gap-2 bg-canvas py-2 xl:grid-cols-4"
     >
       {RULES.map(r => {
         const list = validation[r.key]
@@ -27,7 +32,7 @@ export function ConstraintCards({ validation }: { validation: Validation }) {
           <article key={r.key} className={cn('portal-panel overflow-hidden', bad && hard && 'border-error')}>
             <div className="flex min-h-20 flex-col justify-center gap-0 px-3 py-1 sm:min-h-14 sm:flex-row sm:items-center sm:gap-2">
               <div className="w-full min-w-0 flex-1">
-                <span className="flex items-center text-[12px] font-semibold text-muted">
+                <span className="flex items-center text-[11px] font-bold text-muted">
                   {r.rank} {r.name}
                   <HelpTip id={`rule-${r.key}`} label={`${r.rank} ${r.name}`}>{r.why}</HelpTip>
                 </span>
@@ -36,7 +41,7 @@ export function ConstraintCards({ validation }: { validation: Validation }) {
                 <div className="flex items-end gap-1">
                   <span
                     className={cn(
-                      'tnum text-[20px] leading-none font-bold',
+                      'tnum text-[18px] leading-none font-bold',
                       bad && hard ? 'text-error' : 'text-ink'
                     )}
                   >
@@ -47,7 +52,7 @@ export function ConstraintCards({ validation }: { validation: Validation }) {
                 {bad && (
                   <button
                     type="button"
-                    className="min-h-10 shrink-0 rounded-md px-2 text-[11px] font-semibold text-crimson hover:bg-crimson-soft"
+                    className="min-h-10 shrink-0 rounded-md px-2 text-[11px] font-bold text-crimson hover:bg-crimson-soft"
                     onClick={() => setOpen(isOpen ? null : r.key)}
                     aria-expanded={isOpen}
                   >

@@ -30,12 +30,12 @@ function Row({ c, masked }: { c: Change; masked: boolean }) {
   return (
     <li className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 border-b border-line py-1.5 last:border-b-0">
       <span className={cn('rounded-sm px-1.5 py-0.5 text-[10px] font-bold', TONE[c.kind])}>{c.kind}</span>
-      <span className="text-[12px] font-semibold">{nameOf(c.name, masked)}</span>
+      <span className="text-[11px] font-bold">{nameOf(c.name, masked)}</span>
       <span className="text-[11px] text-muted">{c.teams.join(' · ')}</span>
       <span className="tnum ml-auto text-[11px] text-muted">
         {coordLabel(c.before)}
         <span className="mx-1 text-faint">→</span>
-        <span className="font-semibold text-ink">{coordLabel(c.after)}</span>
+        <span className="font-bold text-ink">{coordLabel(c.after)}</span>
       </span>
     </li>
   )
@@ -50,7 +50,7 @@ export function NotifyPanel({ result, diff, baselineAt, stuck, links, masked, on
   return (
     <section className="portal-panel overflow-hidden" data-notify-panel aria-label="재통보 명단">
       <div className="flex flex-wrap items-center gap-2 border-b border-line px-4 py-3">
-        <h2 className="text-[14px] font-bold">변경 결과</h2>
+        <h2 className="text-[13px] font-bold">변경 결과</h2>
         {/* 이 한 줄이 요구서 KPI "재작업 횟수 — 변경당 재편성 최소화" 다 */}
         <span data-notify-headline className="text-[13px]">
           <b className="tnum text-crimson">{diff.total}명 중 {diff.applicants.length}명만</b>

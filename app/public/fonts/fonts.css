@@ -1,0 +1,19 @@
+/* LG EI Text — LGE Core Brand Assets 의 공식 서체. 한글 전체 자모를 포함한다.
+   무게는 둘만 쓴다: Regular(400) · Bold(700) — 화면 전체가 이 두 무게로만 조판된다.
+   Headline 계열은 한글이 없어 쓰지 않는다.
+   앱 전체(/index.html)가 이 파일 하나를 부른다. */
+@font-face {
+  font-family: 'LG EI Text';
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url('LGEIText-Regular.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'LG EI Text';
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  src: url('LGEIText-Bold.woff2') format('woff2');
+}

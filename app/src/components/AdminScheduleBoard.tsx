@@ -1,11 +1,20 @@
 import { Fragment, useMemo, useState } from 'react'
-import { GripVertical, Lock } from 'lucide-react'
+import { Lock } from 'lucide-react'
 import type { Placed, Result } from '@/core/schedule'
 import { MeetingDrawer } from '@/components/MeetingDrawer'
+import {
+  EDU_ABBR,
+  EDU_TONE,
+  GridCols,
+  GridHead,
+  LunchRow,
+  TimeCell,
+  lunchBand,
+} from '@/components/TimetableGrid'
 import { cn } from '@/lib/utils'
 import { nameOf } from '@/lib/mask'
-import { teamAbbr, teamTone } from '@/lib/teamColor'
-import { isPlaceholder, type WebexLinks } from '@/lib/webex'
+import { teamAbbr } from '@/lib/teamColor'
+import type { WebexLinks } from '@/lib/webex'
 
 interface AdminScheduleBoardProps {
   readonly result: Result
@@ -21,6 +30,8 @@ function interviewersOf(placed: Placed) {
   return placed.app.iv?.length ? placed.app.iv : placed.interviewers.map(name => ({ t: placed.team, n: name }))
 }
 
+/* ④ 면접팀 안내와 **같은 격자**다 — 맞물린 1px 선, 칸 사이 간격 없음, 칸 자체가 내용을 담는다.
+   떠 있는 카드였을 때는 내용에 따라 줄이 들쭉날쭉해 시간 축이 읽히지 않았다. */
 export function AdminScheduleBoard({
   result,
   links,
@@ -35,12 +46,7 @@ export function AdminScheduleBoard({
   const [picked, setPicked] = useState<Placed | null>(null)
   const mover = drag ?? picked
   const hints = useMemo(() => (mover && hintsFor ? hintsFor(mover) : null), [mover, hintsFor])
-  const toneFor = useMemo(
-    () => teamTone(result.placed.flatMap(placed =>
-      interviewersOf(placed).map(interviewer => interviewer.t || placed.team)
-    )),
-    [result.placed],
-  )
+  const lunch = lunchBand(result)
   const canDrop = (day: number, slot: number, room: number) =>
     Boolean(mover && hints?.has(`${day}|${slot}|${room}`))
   const moveTo = (day: number, slot: number, room: number) => {
@@ -54,13 +60,13 @@ export function AdminScheduleBoard({
       {picked && (
         <div
           role="status"
-          className="flex flex-wrap items-center gap-2 rounded-lg border border-focus bg-crimson-soft px-3 py-2 text-[12px] text-crimson"
+          className="flex flex-wrap items-center gap-2 rounded-lg border border-focus bg-crimson-soft px-3 py-2 text-[11px] text-crimson"
         >
           <strong>{nameOf(picked.app.name, masked)}</strong>
           <span>이동 위치 선택 중 · 강조된 빈 슬롯을 선택하세요.</span>
           <button
             type="button"
-            className="ml-auto min-h-10 rounded-md px-3 font-semibold hover:bg-white"
+            className="ml-auto min-h-10 rounded-md px-3 font-bold hover:bg-white"
             onClick={() => setPicked(null)}
           >
             취소
@@ -73,54 +79,36 @@ export function AdminScheduleBoard({
         return (
           <section key={date.iso} data-admin-day={date.iso} className="portal-panel overflow-hidden">
             <div className="flex min-h-7 items-center justify-between gap-3 border-b border-line px-3 py-1">
-              <h3 className="text-[14px] font-bold">{day + 1}일차 · {date.label}</h3>
+              <h3 className="text-[13px] font-bold">{day + 1}일차 · {date.label}</h3>
               <span className="tnum text-[11px] text-muted">{meetings.length}명 · {rooms}개 조</span>
             </div>
-            <div className="portal-scroll bg-surface/70 p-1">
-              <table className="w-full min-w-[760px] border-separate border-spacing-x-2 border-spacing-y-0 text-[11px]">
-                <thead>
-                  <tr>
-                    <th className="w-[96px] px-1 text-left font-semibold text-muted">시간</th>
-                    {Array.from({ length: rooms }, (_, room) => (
-                      <th key={room} className="min-w-[220px] px-2 text-left">
-                        <span className="flex items-center gap-1.5 whitespace-nowrap">
-                          <span className="font-bold text-ink">{room + 1}조</span>
-                          {isPlaceholder(links, room) && (
-                            <span className="text-[11px] font-normal text-faint">샘플 링크</span>
-                          )}
-                        </span>
-                      </th>
-                    ))}
-                  </tr>
-                </thead>
+            <div className="portal-scroll">
+              <table className="tt-grid min-w-[900px] text-[11px]">
+                <GridCols rooms={rooms} />
+                <GridHead rooms={rooms} />
                 <tbody>
                   {result.times.map((time, slot) => {
                     const first = slot === result.FS.am || slot === result.FS.pm
                     return (
                       <Fragment key={time.i}>
-                        {slot === result.FS.pm && (
-                          <tr data-admin-lunch>
-                            <th className="sticky left-0 z-10 h-4 border-y border-line bg-crimson-soft px-1 text-left text-[11px] leading-none font-semibold text-crimson whitespace-nowrap">
-                              점심 {result.cfg.lunchStart}–{time.label.split('–')[0]}
-                            </th>
-                            <td aria-hidden="true" colSpan={rooms} className="h-4 border-y border-line bg-crimson-soft" />
-                          </tr>
-                        )}
-                        <tr>
-                          <th className="tnum px-1 py-1 align-middle text-left font-medium whitespace-nowrap text-muted">
-                            {time.label}
-                            {first && (
-                              <span className="ml-1 rounded-sm bg-crimson-soft px-1 py-0.5 text-[11px] leading-none font-bold text-crimson">
-                                첫 타임
-                              </span>
-                            )}
-                          </th>
+                        {lunch?.slot === slot && <LunchRow rooms={rooms} label={lunch.label} admin />}
+                        <tr data-tt-row={slot}>
+                          <TimeCell label={time.label} first={first} />
                           {Array.from({ length: rooms }, (_, room) => {
                             const placed = result.grid[`${day}|${slot}|${room}`]
                             if (!placed) {
                               const hot = canDrop(day, slot, room)
+                              /* 빈 칸은 격자의 빈 칸으로 둔다 — 점선 버튼이 칸마다 서면
+                                 사람이 앉은 칸보다 빈 칸이 더 시끄러워진다.
+                                 끌어올 수 있을 때만 「여기로」 로 켠다. */
                               return (
-                                <td key={room} className="align-top">
+                                <td
+                                  key={room}
+                                  className={cn(
+                                    'tt-cell border-b border-r border-line last:border-r-0',
+                                    hot && 'bg-crimson-soft outline-1 -outline-offset-1 outline-crimson'
+                                  )}
+                                >
                                   <button
                                     type="button"
                                     disabled={!hot}
@@ -138,11 +126,11 @@ export function AdminScheduleBoard({
                                     }
                                     onClick={picked && hot ? () => moveTo(day, slot, room) : undefined}
                                     className={cn(
-                                      'flex min-h-10 w-full items-center justify-center rounded-md border-2 border-dashed border-line-strong bg-surface text-[11px] font-semibold text-muted transition-colors disabled:cursor-default disabled:opacity-100',
-                                      hot && 'border-crimson bg-crimson-soft font-bold text-crimson ring-2 ring-focus'
+                                      'tt-box flex w-full items-center px-2 text-[10px] disabled:cursor-default',
+                                      hot ? 'font-bold text-crimson' : 'text-line-strong'
                                     )}
                                   >
-                                    {hot ? (picked ? '선택하여 이동' : '여기로 이동') : '빈 슬롯'}
+                                    {hot ? '여기로' : '·'}
                                   </button>
                                 </td>
                               )
@@ -152,33 +140,103 @@ export function AdminScheduleBoard({
                                "확정" 이 지켜주는 것이 무엇인지 화면이 거짓말을 하게 된다 */
                             const pinned = Boolean(locked?.has(placed.app.id))
                             return (
-                              <td key={room} className="align-top">
-                                <article
-                                  draggable={Boolean(onMove) && !pinned}
-                                  data-admin-slot-card={placed.app.id}
-                                  data-admin-locked={pinned ? '1' : undefined}
-                                  onDragStart={() => {
-                                    setPicked(null)
-                                    setDrag(placed)
-                                  }}
-                                  onDragEnd={() => setDrag(null)}
+                              <td
+                                key={room}
+                                data-admin-slot-card={placed.app.id}
+                                data-admin-locked={pinned ? '1' : undefined}
+                                draggable={Boolean(onMove) && !pinned}
+                                onDragStart={() => {
+                                  setPicked(null)
+                                  setDrag(placed)
+                                }}
+                                onDragEnd={() => setDrag(null)}
+                                className={cn(
+                                  /* group/slot — 「이동」 손잡이는 이 칸에 손이 올라왔을 때만 나온다.
+                                     hover 배경은 ② 에만 준다: 여기는 손대는 화면이라 "지금 이 줄"
+                                     이 어디인지 보여야 하고, ④ 는 읽는 화면이라 조용해야 한다. */
+                                  'group/slot tt-cell border-b border-r border-line bg-white last:border-r-0 hover:bg-surface',
+                                  Boolean(onMove) && !pinned && 'cursor-grab active:cursor-grabbing',
+                                  pinned && 'bg-surface',
+                                  active && 'outline-1 -outline-offset-1 outline-crimson',
+                                  drag?.app.id === placed.app.id && 'opacity-45'
+                                )}
+                              >
+                                {/* 왼쪽 2px 띠 — 크림슨이면 옮길 수 있는 칸, 회색이면 확정 통보분 */}
+                                <div
                                   className={cn(
-                                    'grid min-h-10 w-full cursor-grab overflow-hidden rounded-md border border-line bg-white text-left transition-[border-color,box-shadow,transform] hover:-translate-y-0.5 hover:border-crimson hover:shadow-sm active:cursor-grabbing',
-                                    onMove ? 'grid-cols-[40px_minmax(0,1fr)]' : 'grid-cols-1',
-                                    active && 'border-crimson ring-2 ring-focus',
-                                    pinned && 'cursor-default border-line-strong bg-surface hover:translate-y-0 hover:border-line-strong hover:shadow-none',
-                                    drag?.app.id === placed.app.id && 'opacity-45'
+                                    'tt-box flex items-center border-l-2',
+                                    pinned ? 'border-line-strong' : 'border-crimson'
                                   )}
                                 >
                                   {onMove && pinned && (
                                     <span
                                       aria-label="확정 통보분 — 재편성에서 움직이지 않습니다"
                                       title="확정 통보분 — 재편성에서 움직이지 않습니다"
-                                      className="flex min-h-10 min-w-10 items-center justify-center border-r border-line text-muted"
+                                      className="flex h-full w-10 flex-none items-center justify-center border-r border-line text-muted"
                                     >
                                       <Lock aria-hidden="true" size={13} />
                                     </span>
                                   )}
+                                  <button
+                                    type="button"
+                                    aria-label={`${nameOf(placed.app.name, masked)} 면접 상세 열기`}
+                                    onClick={() => setOpen(placed)}
+                                    className="flex h-full min-w-0 flex-1 cursor-pointer items-center text-left"
+                                  >
+                                    <span className="flex flex-none items-center gap-1 px-2">
+                                      <span
+                                        className={cn(
+                                          'flex size-4 flex-none items-center justify-center rounded-sm text-[10px] font-bold leading-none',
+                                          EDU_TONE[placed.edu]
+                                        )}
+                                      >
+                                        {EDU_ABBR[placed.edu]}
+                                      </span>
+                                      <span className="text-[11px] font-bold whitespace-nowrap">
+                                        {nameOf(placed.app.name, masked)}
+                                      </span>
+                                    </span>
+                                    <span className="flex h-full min-w-0 flex-1 items-center gap-1.5 overflow-hidden border-l border-line bg-surface/70 px-2">
+                                      <span className="flex min-w-0 flex-1 flex-col gap-px">
+                                        {interviewersOf(placed).map((interviewer, index) => {
+                                          const affiliation = interviewer.t || placed.team
+                                          return (
+                                            <span
+                                              key={`${affiliation}-${interviewer.n}-${index}`}
+                                              className="flex min-w-0 items-center gap-1"
+                                              title={`${affiliation} ${nameOf(interviewer.n, masked)}`}
+                                            >
+                                              {/* 팀 색은 뺐다 — 한 화면에 여덟 색이 깔리면 정작 봐야 할
+                                                  지원자 이름과 「합동」이 묻힌다. ④ 와 같은 테두리 칩이다 */}
+                                              <span
+                                                data-admin-affiliation-chip
+                                                className="flex h-4 flex-none items-center rounded-sm border border-line px-1 text-[10px] leading-none text-muted"
+                                              >
+                                                {teamAbbr(affiliation)}
+                                              </span>
+                                              <span className="min-w-0 truncate text-[11px] font-normal text-ink">
+                                                {nameOf(interviewer.n, masked)}
+                                              </span>
+                                            </span>
+                                          )
+                                        })}
+                                      </span>
+                                      {/* 합동은 편성에서 더 무거운 사실이다 — 한 자리가 두 팀을 묶고 있다 */}
+                                      {placed.teams.length > 1 && (
+                                        <span
+                                          title={placed.teams.join(' + ')}
+                                          className="flex h-4 flex-none items-center rounded-sm bg-crimson-soft px-1.5 text-[10px] font-bold leading-none text-crimson"
+                                        >
+                                          합동
+                                        </span>
+                                      )}
+                                    </span>
+                                  </button>
+                                  {/* 「이동」 — 드래그를 못 쓰는 손의 유일한 입구라 지운 적이 없다.
+                                      다만 칸마다 서 있을 이유도 없어서, 손이 올라오거나 키보드
+                                      포커스가 닿을 때만 폭이 생긴다(평상시 w-0 이라 자리도 안 먹는다).
+                                      골라 둔 카드만은 계속 보인다 — 지금 무엇이 골라져 있는지가 사라지면
+                                      "빈 칸을 누르세요" 라는 말이 허공에 뜬다. */}
                                   {onMove && !pinned && (
                                     <button
                                       type="button"
@@ -190,53 +248,18 @@ export function AdminScheduleBoard({
                                       }
                                       title={picked?.app.id === placed.app.id ? '이동 취소' : '이동'}
                                       className={cn(
-                                        'flex min-h-10 min-w-10 items-center justify-center border-r border-line text-muted hover:bg-crimson-soft hover:text-crimson',
-                                        active && 'bg-crimson-soft text-crimson'
+                                        'flex h-full w-0 min-w-0 flex-none items-center justify-center overflow-hidden border-line text-[10px] whitespace-nowrap text-muted opacity-0',
+                                        'group-hover/slot:w-9 group-hover/slot:border-l group-hover/slot:opacity-100',
+                                        'focus-visible:w-9 focus-visible:border-l focus-visible:opacity-100',
+                                        'hover:bg-crimson-soft hover:text-crimson',
+                                        picked?.app.id === placed.app.id &&
+                                          'w-9 border-l bg-crimson-soft text-crimson opacity-100'
                                       )}
                                     >
-                                      <GripVertical aria-hidden="true" size={14} />
+                                      이동
                                     </button>
                                   )}
-                                  <button
-                                    type="button"
-                                    aria-label={`${nameOf(placed.app.name, masked)} 면접 상세 열기`}
-                                    onClick={() => setOpen(placed)}
-                                    className="grid min-w-0 cursor-pointer grid-cols-[minmax(96px,0.8fr)_minmax(0,1.2fr)] items-stretch text-left"
-                                  >
-                                    <span className="flex min-w-0 items-center gap-1.5 px-2">
-                                      <span className="shrink-0 text-[11px] font-bold text-muted">
-                                        {placed.edu}
-                                      </span>
-                                      <strong className="min-w-0 truncate text-[11px]">{nameOf(placed.app.name, masked)}</strong>
-                                    </span>
-                                    <span className="flex min-w-0 items-center overflow-hidden border-l border-line px-2">
-                                      <span className="flex max-h-9 min-w-0 flex-col items-start justify-center gap-0.5 overflow-hidden">
-                                        {interviewersOf(placed).map((interviewer, index) => {
-                                          const affiliation = interviewer.t || placed.team
-                                          const tone = toneFor(affiliation)
-                                          return (
-                                            <span
-                                              key={`${affiliation}-${interviewer.n}-${index}`}
-                                              className="flex min-w-0 max-w-full items-center gap-1"
-                                              title={`${affiliation} ${nameOf(interviewer.n, masked)}`}
-                                            >
-                                              <span
-                                                data-admin-affiliation-chip
-                                                className="shrink-0 rounded-sm px-1 py-0.5 text-[11px] leading-none font-bold"
-                                                style={{ backgroundColor: tone.bg, color: tone.bar }}
-                                              >
-                                                {teamAbbr(affiliation).slice(0, 2)}
-                                              </span>
-                                              <span className="min-w-0 truncate text-[11px] text-ink">
-                                                {nameOf(interviewer.n, masked)}
-                                              </span>
-                                            </span>
-                                          )
-                                        })}
-                                      </span>
-                                    </span>
-                                  </button>
-                                </article>
+                                </div>
                               </td>
                             )
                           })}

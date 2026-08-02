@@ -5,6 +5,7 @@
    ⚠ 서버 시절에는 memo.db 파일 하나로 백업이 됐지만 이제는 브라우저 안에 있다.
       브라우저 데이터를 지우면 사라진다 — backup.ts 의 내보내기/가져오기가 그 대비다. */
 import { clear, del, get, getAll, put } from './idb'
+import { emptyFlow, type PortalFlow } from '@/lib/portalCore'
 
 export interface Memo {
   interviewer: string
@@ -102,6 +103,9 @@ export async function listMoves(limit = 200): Promise<Move[]> {
 
 export const clearMoves = () => clear('move_log')
 
+/** 한 줄만 지운다 — 자료가 바뀌어 대상이 사라진 기록을 정리할 때 쓴다 */
+export const deleteMove = (id: number) => del('move_log', id)
+
 // ---------- 편성 버전 ----------
 
 export async function listVersions(): Promise<VersionSummary[]> {
@@ -139,6 +143,27 @@ export async function saveChange<T>(state: T): Promise<void> {
 }
 
 export const clearChange = () => del('change', CHANGE_KEY)
+
+// ---------- ① 신청 포털의 업무 흐름 ----------
+
+/* 「각 조직에 전달」과 팀별 「희망자 선택 완료」도 새로고침을 넘겨야 한다 —
+   전달했는지 아닌지가 사라지면 팀 화면이 이유 없이 비어 보인다.
+
+   ⚠ 저장소를 새로 만들지 않고 change 저장소에 **다른 키**로 넣는다.
+      위 CHANGE_KEY 는 단일 키로만 get/put/del 하므로 변경 대응 상태와 완전히 격리되고,
+      backup.ts 는 저장소 단위(getAll)라 백업·복원에 저절로 따라온다.
+      저장소를 늘리면 DB_VERSION 을 올려야 하고, 그러면 이미 배포된 브라우저의
+      옛 백업 복원 경로가 흔들린다 — 그 대가를 치를 만한 일이 아니다. */
+const PORTAL_FLOW_KEY = 'portal-flow'
+
+export async function loadPortalFlow(): Promise<PortalFlow> {
+  const r = await get<{ key: string; state: PortalFlow }>('change', PORTAL_FLOW_KEY)
+  return r?.state ? { ...emptyFlow(), ...r.state } : emptyFlow()
+}
+
+export async function savePortalFlow(state: PortalFlow): Promise<void> {
+  await put('change', { key: PORTAL_FLOW_KEY, state })
+}
 
 // ---------- 질문지 ----------
 

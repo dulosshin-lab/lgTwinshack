@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Move } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { cn } from '@/lib/utils'
@@ -15,11 +16,18 @@ export function ManualBar({ m, movedNames }: { m: M; movedNames: string[] }) {
 
   return (
     <div className="portal-panel overflow-hidden" data-tour="manual">
-      <div className="flex flex-wrap items-center gap-2 px-4 py-3">
-        <span className="text-[12px] font-bold">수동 재배치</span>
+      {/* 변경 대응과 같은 급의 머리 — 아이콘 · 13px 제목 · 한 줄 설명 · 상태 배지 */}
+      <div className="flex flex-wrap items-start gap-2 px-4 py-3">
+        <Move aria-hidden="true" size={16} className="mt-0.5 shrink-0 text-crimson" />
+        <div className="min-w-[8rem] flex-1">
+          <div data-tool-title className="text-[13px] font-bold">수동 재배치</div>
+          <p className="portal-copy mt-0.5 text-[10px] leading-relaxed text-muted">
+            격자에서 손으로 옮긴 배치와 저장해 둔 편성안을 다룹니다
+          </p>
+        </div>
 
         {m.edited ? (
-          <span className="ml-auto flex items-center gap-2">
+          <span className="ml-auto flex shrink-0 items-center gap-2">
             <span className="rounded-full bg-crimson-soft px-2 py-1 text-[10px] font-bold text-crimson">
               {movedNames.length}명 이동
             </span>
@@ -28,19 +36,10 @@ export function ManualBar({ m, movedNames }: { m: M; movedNames: string[] }) {
             </Button>
           </span>
         ) : (
-          <span className="ml-auto text-[11px] text-muted">자동 편성 그대로</span>
+          <span className="ml-auto shrink-0 rounded-full bg-surface px-2 py-1 text-[10px] font-bold text-muted">
+            자동 편성 그대로
+          </span>
         )}
-
-        <Button
-          size="sm"
-          variant="outline"
-          onClick={() => {
-            setOpenVer(v => !v)
-            if (!openVer) void m.loadVersions()
-          }}
-        >
-          버전 {openVer ? '닫기' : `(${m.versions.length || '…'})`}
-        </Button>
       </div>
 
       {movedNames.length > 0 && (
@@ -74,8 +73,27 @@ export function ManualBar({ m, movedNames }: { m: M; movedNames: string[] }) {
         </div>
       )}
 
+      {/* 버전·이동 로그는 이 도구의 **하위**다 — 변경 대응의 접이식과 같은 꼴로 들여 쓴다 */}
+      <div className="border-t border-line">
+        <button
+          data-manual-fold="version"
+          aria-expanded={openVer}
+          onClick={() => {
+            setOpenVer(v => !v)
+            if (!openVer) void m.loadVersions()
+          }}
+          className="flex w-full items-center gap-2 py-2 pr-4 pl-7 text-left hover:bg-surface"
+        >
+          <span className="text-[11px] font-bold">버전 · 이동 로그</span>
+          <span className="tnum text-[10px] text-muted">
+            저장 {m.versions.length || '…'} · 이동 {m.moves.length}건
+          </span>
+          <span className="ml-auto text-[10px] text-muted">{openVer ? '▲' : '▼'}</span>
+        </button>
+      </div>
+
       {openVer && (
-        <div className="border-t border-line px-4 py-3">
+        <div className="pt-1 pr-4 pb-3 pl-7">
           <div className="flex items-center gap-1.5">
             <Input
               className="text-[11px]"
@@ -98,7 +116,7 @@ export function ManualBar({ m, movedNames }: { m: M; movedNames: string[] }) {
           {/* 이동 로그 — 버전(그때의 배치)과 별개로 "무엇을 건드렸나"를 남긴다 */}
           <div className="mt-2.5 border-t border-line pt-2">
             <div className="mb-1 flex items-center gap-2">
-              <span className="text-[10px] font-semibold tracking-wider text-muted uppercase">
+              <span className="text-[10px] font-bold tracking-wider text-muted uppercase">
                 이동 로그 {m.moves.length}건
               </span>
               {m.moves.length > 0 && (
@@ -125,7 +143,7 @@ export function ManualBar({ m, movedNames }: { m: M; movedNames: string[] }) {
                 {m.moves.map(x => (
                   <li key={x.id} className="tnum flex items-baseline gap-2 text-[10px]">
                     <span className="text-muted">{x.created_at.slice(5, 16)}</span>
-                    <span className="font-semibold">{x.name}</span>
+                    <span className="font-bold">{x.name}</span>
                     <span className="text-muted">
                       {x.from_day + 1}일 {x.from_slot + 1}세션 {x.from_room + 1}조 →{' '}
                       <span className="text-ink">
@@ -144,7 +162,7 @@ export function ManualBar({ m, movedNames }: { m: M; movedNames: string[] }) {
             <ul className="mt-1.5 space-y-1">
               {m.versions.map(v => (
                 <li key={v.id} className="flex items-center gap-2 text-[11px]">
-                  <span className="font-semibold">{v.label}</span>
+                  <span className="font-bold">{v.label}</span>
                   <span className="tnum text-[10px] text-muted">
                     {v.created_at} · {v.n}명
                   </span>

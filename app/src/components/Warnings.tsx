@@ -28,7 +28,7 @@ function Banner({
       )}
     >
       <button className="flex min-h-10 w-full items-center gap-2 text-left" onClick={() => setOpen(!open)}>
-        <span className={cn('portal-copy text-[12px] font-semibold', tone === 'stop' ? 'text-error' : 'text-warning')}>{title}</span>
+        <span className={cn('portal-copy text-[11px] font-bold', tone === 'stop' ? 'text-error' : 'text-warning')}>{title}</span>
         {children && <span className="ml-auto text-[10px] text-muted">{open ? '접기' : '펼치기'}</span>}
       </button>
       {open && children && <div className="portal-copy border-t border-current/10 py-2 text-[11px] leading-relaxed text-muted">{children}</div>}

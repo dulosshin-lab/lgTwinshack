@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import { UploadCloud, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { Spinner } from '@/components/ui/spinner'
 import { cn } from '@/lib/utils'
 import { deleteFile, saveFile } from '@/io/files'
 import { invalidate, nowIso } from '@/io/dataset'
@@ -97,13 +98,18 @@ export function Uploader({ files, onDone }: Props) {
         void take(e.dataTransfer.files)
       }}
       data-tour="upload"
-      className={cn('portal-panel border-dashed p-3', over ? 'border-crimson bg-crimson-soft' : 'border-line')}
+      /* 1단계 카드 **안에서** 열린다 — 카드 위에 또 카드를 얹으면 단계가 둘로 읽혀서
+         테두리만 점선으로 남기고 판때기(portal-panel)는 걷어냈다 */
+      className={cn(
+        'rounded-md border border-dashed p-2.5',
+        over ? 'border-crimson bg-crimson-soft' : 'border-line-strong bg-surface',
+      )}
     >
       <div className="flex flex-wrap items-center gap-2">
         <span className="flex size-8 shrink-0 items-center justify-center rounded-md bg-crimson-soft text-crimson">
           <UploadCloud aria-hidden="true" size={16} />
         </span>
-        <div className="min-w-0 flex-1 text-[12px] font-semibold leading-tight">
+        <div className="min-w-0 flex-1 text-[11px] font-bold leading-tight">
           엑셀 파일
           <div className="portal-copy mt-0.5 text-[11px] font-normal text-muted">취합파일과 희망지원자 파일을 놓으세요.</div>
         </div>
@@ -114,7 +120,7 @@ export function Uploader({ files, onDone }: Props) {
           disabled={busy}
           onClick={() => input.current?.click()}
         >
-          {busy ? '업로드 중…' : '파일 선택'}
+          {busy ? <><Spinner className="size-3" />업로드 중…</> : '파일 선택'}
         </Button>
         <input
           ref={input}
@@ -128,13 +134,13 @@ export function Uploader({ files, onDone }: Props) {
           }}
         />
       </div>
-      {msg && <div className="portal-copy mt-3 rounded-md bg-surface px-3 py-2 text-[11px] text-muted">{msg}</div>}
+      {msg && <div className="portal-copy mt-2.5 rounded-md bg-white px-3 py-2 text-[11px] text-muted">{msg}</div>}
       {hint && (
         <div
           data-uploader-hint={hint.tone}
           className={cn(
-            'portal-copy mt-3 rounded-md px-3 py-2 text-[11px] leading-relaxed',
-            hint.tone === 'warn' ? 'bg-warning-soft text-warning' : 'bg-surface text-muted'
+            'portal-copy mt-2.5 rounded-md px-3 py-2 text-[11px] leading-relaxed',
+            hint.tone === 'warn' ? 'bg-warning-soft text-warning' : 'bg-white text-muted'
           )}
         >
           {hint.text}
@@ -144,10 +150,10 @@ export function Uploader({ files, onDone }: Props) {
         /* 파일이 많아도 사이드바를 다 먹지 않는다 — 목록만 안에서 스크롤된다 */
         <div className="mt-2 max-h-16 space-y-0.5 overflow-y-auto border-t border-line pt-2">
           {files.map(f => (
-            <span key={f} className="group flex min-h-6 items-center gap-2 rounded-sm bg-surface px-2 text-[10px]">
+            <span key={f} className="group flex min-h-6 items-center gap-2 rounded-sm bg-white px-2 text-[10px]">
               <span className="min-w-0 flex-1 truncate" title={f}>{f}</span>
               <button
-                className="flex size-6 shrink-0 items-center justify-center rounded-sm text-muted transition-colors hover:bg-white hover:text-crimson"
+                className="flex size-6 shrink-0 items-center justify-center rounded-sm text-muted transition-colors hover:bg-crimson-soft hover:text-crimson"
                 aria-label={`${f} 삭제`}
                 onClick={() => void remove(f)}
               >

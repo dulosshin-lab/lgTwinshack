@@ -15,6 +15,14 @@ const TEAM_FILE = /^희망지원자_.+\.xlsx$/
 /** 엑셀 잠금 파일(~$…)과 비엑셀은 버린다 — 서버의 목록 필터와 같다 */
 const usable = (f: StoredFile) => f.name.toLowerCase().endsWith('.xlsx') && !f.name.startsWith('~$')
 
+/** ② 편성 1단계 「자료」에서 고르는 두 경로 */
+export type Source = 'portal' | 'excel'
+
+/* 예전에는 "엑셀이 하나라도 있으면 무조건 엑셀" 이었다. 그 규칙에는 담당자가 포털 신청으로
+   되돌아갈 길이 없었고, 화면이 고른 것과 표가 실제로 읽은 것이 어긋나도 알 방법이 없었다.
+   이제 고른 쪽을 그대로 따른다 — 고르는 곳은 ② 편성 화면의 1단계 카드 한 곳뿐이다. */
+let source: Source = 'portal'
+
 export function nowIso(): string {
   const d = new Date()
   const p = (n: number) => String(n).padStart(2, '0')
@@ -22,10 +30,10 @@ export function nowIso(): string {
 }
 
 /**
- * 데이터 소스를 고른다.
+ * 1단계에서 고른 자료로 Payload 를 만든다.
  *
- *   엑셀이 하나라도 있으면    → 엑셀 경로 (① ingest → ②③ resolve)   — 현행 업무 방식
- *   없고 신청 데이터가 있으면 → 신청 경로 (④ collect)                — 신청 포털에서 온 것
+ *   신청 경로 (portal) → ④ collect            — ① 희망자 취합에서 받은 신청
+ *   엑셀 경로 (excel)  → ① ingest → ②③ resolve — 현행 업무 방식
  *
  * **취합파일은 없어도 된다.** 회신 파일이 취합파일에서 뽑아 만든 것이라 지원자 컬럼을 그대로
  * 이고 있기 때문이다(mergeAsMaster). 팀 회신이 먼저 오고 취합파일이 늦게 오는 것이 실무 순서다.
@@ -33,17 +41,21 @@ export function nowIso(): string {
  * 거꾸로 **회신 파일이 하나도 없으면 편성할 짝이 없다** — 면접관·팀 정보는 오직 회신 파일에만
  * 있고, 취합파일 52개 컬럼에는 면접관이라는 개념 자체가 없다.
  *
- * 규칙을 단순하게 둔 것은 담당자가 "왜 이 데이터가 보이나" 를 바로 알 수 있게 하려는 것이다.
+ * 고른 자료가 비어 있으면 던진다. 화면은 그것을 "아직 자료가 없다" 로 읽어 빈 상태를 그린다.
  */
 export async function buildPayload(): Promise<Payload> {
+  if (source === 'portal') {
+    if (await hasRequests()) return buildFromRequests(nowIso())
+    throw new Error('① 희망자 취합에서 받은 신청이 없습니다. 1단계에서 「희망지원자 엑셀 업로드」를 고르세요.')
+  }
+
   const files = (await readFiles()).filter(usable)
   const masterFile = files.find(f => f.name.normalize('NFC') === MASTER_FILE)
   const teamFiles = files.filter(f => TEAM_FILE.test(f.name.normalize('NFC')))
 
-  if (!masterFile && !teamFiles.length) {
-    if (await hasRequests()) return buildFromRequests(nowIso())
-    throw new Error('엑셀이 없습니다. 취합파일이나 희망지원자 파일을 올리거나 신청 포털에서 신청을 받으세요.')
-  }
+  if (!masterFile && !teamFiles.length)
+    throw new Error('엑셀이 없습니다. 취합파일이나 희망지원자 파일을 올리세요.')
+
   return buildFromExcel(masterFile, teamFiles)
 }
 
@@ -87,15 +99,32 @@ async function buildFromExcel(masterFile: StoredFile | undefined, teamFiles: Sto
 
 let cache: Payload | null = null
 
+/* 자료가 바뀐 횟수. 짓는 **도중에** 또 바뀌면 그 결과는 캐시에 넣지 않는다.
+   업로더가 파일 9개를 순서대로 저장하는 사이에 다른 곳에서 파싱이 시작되면,
+   그 파싱은 "취합파일 하나만 있는 순간" 을 읽고 끝나 0명짜리 payload 를 캐시에 박아 넣었다. */
+let gen = 0
+
+/** 1단계에서 고른 자료를 알린다 — 바뀌면 캐시를 버려 다음 loadPayload 가 그 경로로 다시 만든다 */
+export function setSource(next: Source): void {
+  if (next === source) return
+  source = next
+  cache = null
+  gen++
+}
+
 /** 화면이 부르는 입구. 파일이 바뀌었으면 invalidate() 를 먼저 부른다. */
 export async function loadPayload(): Promise<Payload> {
-  if (!cache) cache = await buildPayload()
-  return cache
+  if (cache) return cache
+  const mine = gen
+  const built = await buildPayload()
+  if (mine === gen) cache = built
+  return built
 }
 
 /** 업로드·삭제 뒤에 부른다 — 다음 loadPayload 가 다시 파싱한다 */
 export function invalidate(): void {
   cache = null
+  gen++
 }
 
 /** 지원자 한 명 — 서버의 find_app. 캐시를 쓰므로 재파싱하지 않는다 */

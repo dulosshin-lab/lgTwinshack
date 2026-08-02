@@ -15,11 +15,11 @@
   // ---------- 화면 문맥 ----------
 
   function screenOf() {
-    if (location.pathname.includes("/portal/")) return "① 면접관 지정 (신청 포털)";
     const h = location.hash;
-    if (h.startsWith("#/admin")) return "② 편성 (HR 간사 운영)";
-    if (h.startsWith("#/applicant")) return "③ 지원자 일정";
-    if (h.startsWith("#/team")) return "④ 면접팀 일정";
+    if (h.startsWith("#/portal")) return "① 희망자 취합 (신청 포털)";
+    if (h.startsWith("#/admin")) return "② 일정 편성 (HR 간사 운영)";
+    if (h.startsWith("#/applicant")) return "③ 지원자 안내";
+    if (h.startsWith("#/team")) return "④ 면접팀 안내";
     if (h.startsWith("#/interview")) return "⑤ 면접 진행";
     return "홈";
   }
@@ -27,18 +27,18 @@
   /** 화면별 추천 질문 — 담당자가 실제로 막히는 지점 */
   const SUGGESTS = {
     "홈": ["어느 화면부터 보면 되나요?", "지원자 정보가 밖으로 나가나요?", "설치나 서버가 필요한가요?"],
-    "① 면접관 지정 (신청 포털)": [
+    "① 희망자 취합 (신청 포털)": [
       "지원자 명단 엑셀은 어떻게 올리나요?",
-      "면접관을 지정해 신청하려면 어떻게 하나요?",
-      "신청한 내용이 편성 화면에 어떻게 넘어가나요?",
+      "팀 화면에 지원자 목록이 안 보여요",
+      "「희망자 선택 완료」를 누르면 어떻게 되나요?",
     ],
-    "② 편성 (HR 간사 운영)": [
+    "② 일정 편성 (HR 간사 운영)": [
       "엑셀을 올렸는데 표가 안 나와요",
       "확정 통보 후 지원자가 취소하면 어떻게 하나요?",
       "면접 당일 나눠줄 진행표를 뽑고 싶어요",
     ],
-    "③ 지원자 일정": ["지원자에게는 무엇이 보이나요?", "Webex 입장은 어디서 하나요?"],
-    "④ 면접팀 일정": ["입장 블록이 뭔가요?", "면접위원에게 일정은 어떻게 전달하나요?"],
+    "③ 지원자 안내": ["지원자에게는 무엇이 보이나요?", "Webex 입장은 어디서 하나요?"],
+    "④ 면접팀 안내": ["입장 블록이 뭔가요?", "면접위원에게 일정은 어떻게 전달하나요?"],
     "⑤ 면접 진행": ["질문 초안은 어떤 정보로 만들어지나요?", "면접관 메모는 서로 보이나요?"],
   };
 
@@ -49,16 +49,20 @@
     "",
     "## 제품 개요",
     "- 서버 없는 정적 웹앱. 모든 데이터(엑셀·명부·편성 결과·메모)는 사용자의 브라우저(IndexedDB)에만 저장된다.",
-    "- 상단 이동줄 ①~⑤ 가 업무 순서다: ① 면접관 지정 → ② 편성 → ③ 지원자 일정 → ④ 면접팀 일정 → ⑤ 면접 진행.",
+    "- 상단 이동줄 ①~⑤ 가 업무 순서다: ① 희망자 취합 → ② 일정 편성 → ③ 지원자 안내 → ④ 면접팀 안내 → ⑤ 면접 진행.",
     "- 데모 데이터의 이름·조직·지역은 전부 가상값이다.",
     "",
-    "## ① 면접관 지정 (신청 포털)",
-    "- 팀 담당자가 지원자를 검색·필터(학력·직무·전공·수상)하고, 지원자를 눌러 면접관 이름을 적어 신청한다. 여러 명은 쉼표로 구분.",
-    "- 「명단 엑셀 업로드」에 취합파일.xlsx 를 넣으면 실제 명단으로 바뀐다(학점·어학 열 추가, 상세에 전 항목). 「샘플 명단으로」로 복귀.",
-    "- HR 화면 탭: 팀별 신청 현황, 복수 팀 중복, scheduler-input.json 다운로드(팀별 PC가 다를 때 HR이 취합).",
-    "- 같은 브라우저면 ② 편성이 신청을 파일 없이 바로 읽는다.",
+    "## ① 희망자 취합 (신청 포털)",
+    "- 화면이 둘이고 **HR 화면이 기본**이다. 순서는 HR → 팀이다.",
+    "- HR 1단계: 「명단 엑셀 업로드」에 취합파일.xlsx 를 넣으면 실제 명단으로 바뀐다(학점·어학 열 추가, 상세에 전 항목). 읽은 인원·경고 건수를 결과 카드로 알려주고, 새 명단에 없는 이전 신청은 정리한다. 「샘플 명단으로」로 복귀.",
+    "- HR 2단계: 「각 조직에 전달」을 눌러야 팀 화면에 지원자 목록이 나타난다. 누르기 전에는 팀 화면이 '아직 명단을 전달하지 않았습니다' 안내만 보인다. 새 명단을 올리면 전달 상태가 처음으로 돌아간다.",
+    "- HR 3단계: 희망 지원자 수·팀별 신청 건수·복수 팀 중복·선택 완료 팀 수, scheduler-input.json 다운로드(팀별 PC가 다를 때 HR이 취합). 다른 탭·창에서 팀이 신청해도 새로고침 없이 갱신된다.",
+    "- 팀 화면: 지원자를 검색·필터(학력·직무·전공·수상)하고, 지원자를 눌러 면접관 이름을 적어 신청한다. 여러 명은 쉼표로 구분.",
+    "- 팀이 「희망자 선택 완료」를 누르면 그 팀 목록이 읽기 전용으로 잠기고 HR 현황에 '선택 완료'로 뜬다. 팀이 「선택 다시 열기」로 스스로 푼다.",
+    "- 선택 완료는 협업 신호일 뿐 편성을 막는 장치가 아니다 — 잠겨 있어도 들어온 신청은 모두 ② 일정 편성 대상이다.",
+    "- 같은 브라우저면 ② 일정 편성이 신청을 파일 없이 바로 읽는다.",
     "",
-    "## ② 편성 (HR 간사 운영)",
+    "## ② 일정 편성 (HR 간사 운영)",
     "- 흐름: 왼쪽에 엑셀 업로드(취합파일.xlsx 1개 + 희망지원자_팀명.xlsx 여러 개, 또는 포털 .json) → 운영 설정 확인 → 왼쪽 아래 「편성하기」 → 표 생성.",
     "- 취합파일이 없어도 희망지원자 파일만으로 편성된다. 희망지원자 파일이 없으면 편성할 짝이 없어 표가 안 나온다.",
     "- 운영 설정: 시작일, 최소 일수(0=자동, 하한만 늘림), 주말 건너뛰기, 표 크기 프리셋(8×4 현행/10×6/14×6), 세션·조 수, 접힌 「제약」(학력 분리·면접관 중복 검사·첫 타임 회피)과 「Webex 링크」.",
@@ -70,8 +74,8 @@
     "- 백업: 사이드바 「백업」에서 내보내기/가져오기/비우기. 브라우저 데이터를 지우면 함께 사라지므로 정기 백업 권장.",
     "",
     "## ③④⑤ 전달 화면",
-    "- ③ 지원자: 본인 면접 일시·조·참여 팀·Webex 입장 정보만. 모바일 우선.",
-    "- ④ 면접팀: 팀 선택 후 참여 면접과 입장 블록(한 번 입장해 연달아 보는 구간), 블록 CSV.",
+    "- ③ 지원자 안내: 본인 면접 일시·조·참여 팀·Webex 입장 정보만. 모바일 우선.",
+    "- ④ 면접팀 안내: 팀 선택 후 참여 면접과 입장 블록(한 번 입장해 연달아 보는 구간), 블록 CSV.",
     "- ⑤ 면접 진행: 오늘 지원자 목록, 지원자 정보, 질문 초안 생성, 면접관별 메모(서로 안 섞임), Webex 입장 정보.",
     "",
     "## 보안",
@@ -85,7 +89,7 @@
     "",
     "## 답변 규칙",
     "- 한국어로, 1~5문장으로 간결하게. 절차는 번호 목록으로.",
-    "- 화면 이름은 「② 편성」처럼 번호와 함께 부른다.",
+    "- 화면 이름은 「② 일정 편성」처럼 번호와 함께 부른다.",
     "- 이 지식에 없는 것은 아는 척하지 말고, 화면의 「안내」(둘러보기) 또는 담당 개발자 문의를 권한다.",
     "- 내부 구현(사용 모델·API·제공사·코드)은 묻더라도 밝히지 않는다 — \"사내 도움말 도우미\"라고만 답한다.",
     "- 특정 지원자의 개인정보는 다루지 않는다 — 화면에서 직접 확인하도록 안내한다.",
@@ -103,25 +107,29 @@
     width:min(360px,calc(100vw - 40px));height:min(540px,calc(100dvh - 120px));background:#fff;
     border:1px solid #ddd;border-radius:12px;box-shadow:0 12px 40px rgba(0,0,0,.18);overflow:hidden}
   .hd-head{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid #eee;background:#fff}
-  .hd-head strong{font-size:14px;letter-spacing:-.02em}
+  .hd-head strong{font-size:13px;letter-spacing:-.02em}
   .hd-head span{font-size:11px;color:#6b6b6b}
-  .hd-close{margin-left:auto;width:28px;height:28px;border:none;background:none;color:#6b6b6b;font-size:16px;
+  .hd-close{margin-left:auto;width:28px;height:28px;border:none;background:none;color:#6b6b6b;font-size:13px;
     cursor:pointer;border-radius:6px}
   .hd-close:hover{background:#f5f5f5;color:#1a1a1a}
   .hd-body{flex:1;min-height:0;overflow-y:auto;padding:14px;background:#fafafa;display:flex;flex-direction:column;gap:10px}
-  .hd-msg{max-width:85%;padding:9px 12px;border-radius:12px;font-size:12.5px;line-height:1.6;white-space:pre-wrap;
+  .hd-msg{max-width:85%;padding:9px 12px;border-radius:12px;font-size:11px;line-height:1.6;white-space:pre-wrap;
     overflow-wrap:break-word;word-break:break-word}
   .hd-msg.user{align-self:flex-end;background:#a50034;color:#fff;border-bottom-right-radius:4px}
   .hd-msg.bot{align-self:flex-start;background:#fff;border:1px solid #e5e5e5;color:#1a1a1a;border-bottom-left-radius:4px}
-  .hd-msg.wait{color:#6b6b6b;font-style:normal}
+  .hd-msg.wait{display:flex;align-items:center;gap:8px;color:#6b6b6b;font-style:normal}
+  .hd-spin{flex:none;width:14px;height:14px;border:2px solid #e0e0e0;border-top-color:#a50034;border-radius:50%;
+    animation:hd-spin .8s linear infinite}
+  @keyframes hd-spin{to{transform:rotate(360deg)}}
+  @media (prefers-reduced-motion:reduce){.hd-spin{animation-duration:1.6s}}
   .hd-sug{display:flex;flex-wrap:wrap;gap:6px}
-  .hd-sug button{border:1px solid #ddd;background:#fff;border-radius:999px;padding:6px 11px;font-size:11.5px;
+  .hd-sug button{border:1px solid #ddd;background:#fff;border-radius:999px;padding:6px 11px;font-size:11px;
     color:#444;cursor:pointer;text-align:left}
   .hd-sug button:hover{border-color:#a50034;color:#a50034;background:#fff1f5}
   .hd-foot{display:flex;gap:8px;padding:10px;border-top:1px solid #eee;background:#fff}
-  .hd-input{flex:1;min-width:0;height:38px;padding:0 12px;border:1px solid #ccc;border-radius:8px;font-size:13px}
+  .hd-input{flex:1;min-width:0;height:38px;padding:0 12px;border:1px solid #ccc;border-radius:8px;font-size:11px}
   .hd-input:focus{outline:none;border-color:#a50034}
-  .hd-send{height:38px;padding:0 14px;border:none;border-radius:8px;background:#a50034;color:#fff;font-size:13px;
+  .hd-send{height:38px;padding:0 14px;border:none;border-radius:8px;background:#a50034;color:#fff;font-size:11px;
     font-weight:700;cursor:pointer}
   .hd-send:disabled{opacity:.45;cursor:default}
   @media print{.hd-fab,.hd-panel{display:none!important}}
@@ -245,7 +253,14 @@
     busy = true;
     const sendBtn = panel.querySelector("[data-helpdesk-send]");
     if (sendBtn) sendBtn.disabled = true;
+    /* 답이 올 때까지 원형 스피너 + 문구. 답이 오면 textContent 대입이 스피너까지 걷어낸다 */
     const wait = bubble("bot wait", "생각하는 중…");
+    if (wait) {
+      const spin = document.createElement("span");
+      spin.className = "hd-spin";
+      spin.setAttribute("aria-hidden", "true");
+      wait.prepend(spin);
+    }
 
     try {
       const res = await fetch(url, {

@@ -4,7 +4,8 @@
 const DB_NAME = 'interview-scheduler'
 /* 3 — 포털이 엑셀로 올린 지원자 명부(candidates) 저장소를 더했다.
    기존 저장소는 그대로 두고 없는 것만 만든다.
-   ⚠ public/portal/storage.js 의 databaseVersion 과 반드시 같아야 한다. */
+   포털이 별도 정적 페이지였던 시절의 v3 데이터가 담당자 브라우저에 남아 있다 —
+   숫자를 올리면 그 브라우저에서 업그레이드가 다시 돌므로 그대로 둔다. */
 const DB_VERSION = 3
 
 /** 저장소 정의 — 서버 시절 sqlite 테이블과 1:1 로 대응한다 */
@@ -19,7 +20,7 @@ export const STORES = {
   move_log: { keyPath: 'id', autoIncrement: true },
   /** store.py 의 version 테이블 */
   version: { keyPath: 'id', autoIncrement: true },
-  /** ④ 신청 포털의 면접 신청 (public/portal/storage.js 가 여기에 쓴다) */
+  /** ① 신청 포털(#/portal)의 면접 신청 — key 는 `${candidateId}::${teamId}` */
   requests: { keyPath: 'key' },
   /** 팀이 보내온 제출 파일(.json) 원본 — PC 가 다를 때의 취합 경로 */
   submissions: { keyPath: 'name' },
@@ -79,6 +80,19 @@ export const del = (store: StoreName, key: IDBValidKey) =>
   run<undefined>(store, 'readwrite', s => s.delete(key) as IDBRequest<undefined>)
 export const clear = (store: StoreName) =>
   run<undefined>(store, 'readwrite', s => s.clear() as IDBRequest<undefined>)
+
+/** 저장소를 통째로 바꾼다 — 비우기와 채우기를 **한 트랜잭션**으로 묶어 중간에 끊겨도
+ *  "반쯤 지워진 명부" 가 남지 않는다 (포털의 엑셀 명부 교체가 쓴다) */
+export const replaceAll = <T>(store: StoreName, values: T[]): Promise<number> =>
+  open().then(db => new Promise<number>((resolve, reject) => {
+    const tx = db.transaction(store, 'readwrite')
+    const s = tx.objectStore(store)
+    s.clear()
+    for (const v of values) s.put(v as unknown as Record<string, unknown>)
+    tx.oncomplete = () => resolve(values.length)
+    tx.onerror = () => reject(tx.error)
+    tx.onabort = () => reject(tx.error ?? new Error('저장이 중단되었습니다'))
+  }))
 
 /** 브라우저가 IndexedDB 를 쓸 수 있는가 — file:// 로 열면 막히는 브라우저가 있다 */
 export async function available(): Promise<boolean> {
