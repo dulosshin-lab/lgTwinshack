@@ -49,7 +49,10 @@ fs.mkdirSync(SHOTS, { recursive: true })
 await page.goto(BASE, { waitUntil: 'networkidle' })
 check('홈 화면이 뜬다', await page.locator('text=팀 간 커뮤니케이션 비용을 없앴습니다').isVisible())
 check('페이지 머리(역할별 데모 제목)가 없다', (await page.locator('h1').count()) === 0)
+check('요구사항 이행 체크가 6건 이상이다', (await page.locator('[data-req-item]').count()) >= 6,
+  `${await page.locator('[data-req-item]').count()}건`)
 check('신청 포털 카드가 있다', (await page.locator('h3:has-text("면접 신청 포털")').count()) > 0)
+check('사이트 푸터가 있다', await page.locator('footer:has-text("면접 관리 시스템")').isVisible())
 
 // 보안이 구조라는 것 — LG 심사에서 가장 먼저 나올 질문에 홈이 답한다
 const trust = page.locator('section[aria-labelledby="trust-heading"]')

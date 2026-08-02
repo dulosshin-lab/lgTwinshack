@@ -185,6 +185,16 @@ function ScreenCard({ screen, onOpen }: { screen: Screen; onOpen: () => void }) 
   )
 }
 
+/* 과제 요구사항 이행 — 전부 지금 실제로 되는 것만 적는다. 근거 화면을 항목마다 붙인다 */
+const REQUIREMENTS = [
+  { text: '자동 편성 — 하드 제약(학력 분리 · 면접관 중복) 위반 0건', where: '② 편성' },
+  { text: '변경 대응 — 통보(확정)한 사람은 재편성해도 한 명도 안 움직임', where: '② 편성' },
+  { text: '취소 · 추가 · 리스케줄 · 면접관 불가 처리와 재통보 명단 자동 산출', where: '② 편성' },
+  { text: '현행 엑셀 그대로 투입 — 팀별 서식 차이(49·52·55컬럼) 흡수', where: '② 편성' },
+  { text: '신청 포털로 명단 배포 · 회신 · 취합 대체', where: '① 면접관 지정' },
+  { text: '역할별 전달 — 지원자 · 면접팀 · 면접 진행 화면과 CSV · 인쇄 진행표', where: '③④⑤' },
+] as const
+
 /* 보안·규정 — LG 가 가장 민감한 것. 읽기 쉽게 카드마다 체크 포인트로 짧게 끊는다.
    ⚠️ 전부 사실이어야 한다. 질문 초안 생성만 외부로 나가는 예외까지 그대로 적는다. */
 const TRUST = [
@@ -235,7 +245,7 @@ export function HomeView({ onNavigate }: HomeViewProps) {
     /* 홈의 짜임새 규칙 — 섹션이 같은 문법을 쓴다.
          · 섹션 머리 = 카드 밖 텍스트 (eyebrow 12 크림슨 · 제목 24 · 리드 14 muted)
          · 주요 포인트 = 그 아래 카드 (portal-panel p-6, 카드 제목 15 · 본문 13 muted)
-       히어로 → 화면 안내 → 보안·규정 준수. 섹션 사이는 space-y-14 로 넉넉히 띄운다. */
+       히어로 → 요구사항 이행 → 보안·규정 준수 → 화면 보러 가기. 섹션 사이는 space-y-14. */
     <div className="space-y-14">
       {/* 히어로 — 무엇을 없앴고, 무엇을 준비했는가 */}
       <section>
@@ -250,28 +260,34 @@ export function HomeView({ onNavigate }: HomeViewProps) {
         </p>
       </section>
 
-      <section data-tour="home-cards" aria-labelledby="role-heading">
-        <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
-          <div className="max-w-[760px]">
-            <div className="portal-eyebrow">화면 안내</div>
-            <h2 id="role-heading" className="portal-copy mt-2 text-[24px] leading-[1.3] font-bold tracking-[-0.03em]">
-              확인할 화면을 선택하세요
-            </h2>
-            <p className="portal-copy mt-2 text-[14px] leading-relaxed text-muted">
-              지원자 취합부터 면접 진행까지, 업무 순서대로 담당자가 볼 화면 중심으로 준비했습니다.
-              <b className="text-ink"> 자세히 보기</b> 를 누르면 그 화면에 실제로 들어 있는 기능이 보입니다.
-            </p>
-          </div>
-          <span className="hidden text-[12px] text-muted sm:block">{SCREENS.length}개 화면</span>
+      {/* 과제 요구사항 — 전부 이행. 항목마다 근거 화면이 붙는다 */}
+      <section data-tour="home-req" aria-labelledby="req-heading">
+        <div className="mb-6 max-w-[760px]">
+          <div className="portal-eyebrow">요구사항 이행</div>
+          <h2 id="req-heading" className="portal-copy mt-2 text-[24px] leading-[1.3] font-bold tracking-[-0.03em]">
+            과제로 주어진 요구사항을 모두 이행했습니다
+          </h2>
+          <p className="portal-copy mt-2 text-[14px] leading-relaxed text-muted">
+            항목 끝의 번호가 그 요구를 채우는 화면입니다 — 아래 화면 카드에서 바로 확인할 수 있습니다.
+          </p>
         </div>
-        <div className="grid gap-4 md:grid-cols-2">
-          {SCREENS.map(screen => (
-            <ScreenCard key={screen.route} screen={screen} onOpen={() => open(screen)} />
-          ))}
+        <div className="portal-panel p-6">
+          <ul className="grid gap-x-8 gap-y-3 sm:grid-cols-2" aria-label="요구사항 이행 목록">
+            {REQUIREMENTS.map(r => (
+              <li key={r.text} data-req-item className="portal-copy flex items-start gap-2.5 text-[13px] leading-relaxed">
+                <span className="mt-[2px] flex size-4.5 shrink-0 items-center justify-center rounded-full bg-success-soft text-success">
+                  <Check aria-hidden="true" size={11} strokeWidth={3} />
+                </span>
+                <span className="min-w-0">
+                  {r.text} <span className="whitespace-nowrap text-[11px] text-faint">{r.where}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
-      {/* 보안 및 규정 준수 — 채용 데이터는 보안이 먼저다 */}
+      {/* 보안 설계 — 채용 데이터는 보안이 먼저다 */}
       <section data-tour="home-trust" aria-labelledby="trust-heading">
         <div className="mb-6 max-w-[760px]">
           <div className="portal-eyebrow">보안 및 규정 준수</div>
@@ -301,6 +317,27 @@ export function HomeView({ onNavigate }: HomeViewProps) {
                 ))}
               </ul>
             </article>
+          ))}
+        </div>
+      </section>
+
+      <section data-tour="home-cards" aria-labelledby="role-heading">
+        <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+          <div className="max-w-[760px]">
+            <div className="portal-eyebrow">화면 안내</div>
+            <h2 id="role-heading" className="portal-copy mt-2 text-[24px] leading-[1.3] font-bold tracking-[-0.03em]">
+              확인할 화면을 선택하세요
+            </h2>
+            <p className="portal-copy mt-2 text-[14px] leading-relaxed text-muted">
+              지원자 취합부터 면접 진행까지, 업무 순서대로 담당자가 볼 화면 중심으로 준비했습니다.
+              <b className="text-ink"> 자세히 보기</b> 를 누르면 그 화면에 실제로 들어 있는 기능이 보입니다.
+            </p>
+          </div>
+          <span className="hidden text-[12px] text-muted sm:block">{SCREENS.length}개 화면</span>
+        </div>
+        <div className="grid gap-4 md:grid-cols-2">
+          {SCREENS.map(screen => (
+            <ScreenCard key={screen.route} screen={screen} onOpen={() => open(screen)} />
           ))}
         </div>
       </section>

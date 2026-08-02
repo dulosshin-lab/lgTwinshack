@@ -229,6 +229,19 @@ export function PortalShell({
         )}
         {children}
       </main>
+
+      {/* 사이트 푸터 — 제품명과 이 도구의 성격 한 줄. 인쇄물에는 넣지 않는다 */}
+      <footer className="no-print mt-14 border-t border-line bg-white">
+        <div className="mx-auto flex max-w-[1600px] flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-5 sm:px-6">
+          <div className="min-w-0">
+            <div className="text-[13px] font-bold tracking-[-0.02em]">면접 관리 시스템</div>
+            <div className="mt-0.5 text-[11px] text-muted">LG전자 HR팀 면접관리 AX · Interview Management System</div>
+          </div>
+          <p className="portal-copy text-[11px] leading-relaxed text-muted">
+            서버 없는 정적 웹앱 — 지원자 정보는 이 브라우저를 떠나지 않습니다 · 데모 데이터는 전부 가상값입니다
+          </p>
+        </div>
+      </footer>
     </div>
   )
 }

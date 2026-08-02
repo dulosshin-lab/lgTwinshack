@@ -13,7 +13,7 @@
          안 올리면 담당자 브라우저가 옛 파일을 계속 쓴다 — 실제로 styles.css 를 크게 고치고
          v 를 안 올려서, 새로 빌드했는데도 헤더가 옛 모양으로 보이는 일이 있었다.
          storage.js 는 더 위험하다: 옛 버전은 IndexedDB 를 v1 로 열어 포털이 통째로 죽는다. -->
-    <link rel="stylesheet" href="styles.css?v=86eac1af" />
+    <link rel="stylesheet" href="styles.css?v=2d85c65e" />
     <script src="xlsx-lite.js?v=2a01dda3" defer></script>
     <script src="core.js?v=cad15626" defer></script>
     <script src="storage.js?v=9fe02e68" defer></script>
@@ -93,6 +93,15 @@
       <main class="app-body" id="app" tabindex="-1">
         <div class="loading-state" role="status">지원자 데이터를 불러오는 중입니다.</div>
       </main>
+
+      <!-- 사이트 푸터 — 편성 앱(PortalShell)과 같은 내용. 한쪽을 고치면 다른 쪽도 고친다 -->
+      <footer class="site-footer">
+        <div class="site-footer-brand">
+          <strong>면접 관리 시스템</strong>
+          <span>LG전자 HR팀 면접관리 AX · Interview Management System</span>
+        </div>
+        <p>서버 없는 정적 웹앱 — 지원자 정보는 이 브라우저를 떠나지 않습니다 · 데모 데이터는 전부 가상값입니다</p>
+      </footer>
     </div>
 
     <dialog class="drawer" id="candidate-dialog" aria-labelledby="dialog-title">

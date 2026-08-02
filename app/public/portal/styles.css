@@ -131,6 +131,38 @@ select:focus-visible,
   background: var(--surface);
 }
 
+/* 사이트 푸터 — 편성 앱과 같은 톤. 헤더와 같은 좌우 패딩 공식으로 왼쪽 선을 맞춘다 */
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-5);
+  margin-block-start: 40px;
+  padding: var(--space-5) max(var(--space-5), calc((100vw - 1600px) / 2));
+  background: var(--surface);
+  border-block-start: 1px solid var(--border);
+}
+
+.site-footer-brand strong {
+  display: block;
+  font-size: 13px;
+  letter-spacing: -0.02em;
+}
+
+.site-footer-brand span {
+  display: block;
+  margin-block-start: 2px;
+  color: var(--ink-muted);
+  font-size: 11px;
+}
+
+.site-footer p {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: 11px;
+}
+
 .brand-mark img {
   display: block;
   inline-size: 86px;
