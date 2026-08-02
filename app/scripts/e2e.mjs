@@ -250,6 +250,21 @@ check('제품명이 「면접 관리 시스템」이다',
 check('헤더가 상단에 고정된다 (sticky)',
   await page.$eval('header', el => getComputedStyle(el).position) === 'sticky')
 
+/* 도움말 챗봇 — 우측 하단 플로팅. 열면 대화 패널과 입력창이 나온다.
+   키가 없는 환경(CI)에서는 질문 시 연결 안내만 하고 밖으로 나가지 않는다 */
+check('도움말 챗봇 버튼이 있다', await page.locator('[data-helpdesk-fab]').isVisible())
+await page.locator('[data-helpdesk-fab]').click()
+await page.waitForSelector('[data-helpdesk-panel]')
+check('챗봇 패널이 열리고 입력창이 있다', await page.locator('[data-helpdesk-input]').isVisible())
+check('첫 인사가 현재 화면을 알고 있다',
+  (await page.locator('[data-helpdesk-panel]').innerText()).includes('② 편성'))
+await page.locator('[data-helpdesk-input]').fill('테스트 질문')
+await page.locator('[data-helpdesk-send]').click()
+await page.waitForTimeout(400)
+check('키가 없으면 연결 안내를 답한다 (외부 호출 없음)',
+  (await page.locator('[data-helpdesk-panel]').innerText()).includes('연결되지 않았습니다'))
+await page.locator('.hd-close').click()
+
 await page.goto(`${BASE}/portal/index.html`, { waitUntil: 'networkidle' })
 await page.waitForTimeout(600)
 /* 포털만 헤더가 달라 한 번 들어오면 다른 단계로 갈 길이 없었다. 두 화면의 이동줄이 같아야 한다 —
@@ -260,6 +275,7 @@ check('포털에서 ② 편성으로 갈 수 있다',
   (await page.locator('.step-chip[href="../#/admin"]').count()) === 1)
 check('포털에서는 ① 이 현재 단계다',
   (await page.locator('.step-chip.is-on').getAttribute('aria-current')) === 'page')
+check('포털에도 도움말 챗봇 버튼이 있다', await page.locator('[data-helpdesk-fab]').isVisible())
 
 /* HR 화면에서 팀 화면으로 돌아올 수 있는가.
    app.js 가 HR 화면에서 #team-context 를 통째로 숨긴다(팀 선택은 팀 화면 전용) —
