@@ -155,19 +155,19 @@ function ScreenCard({ screen, onOpen }: { screen: Screen; onOpen: () => void }) 
   const { Icon } = screen
 
   return (
-    <article className="portal-panel group flex min-w-0 flex-col p-5 transition-colors hover:border-line-strong">
+    <article className="portal-panel group flex min-w-0 flex-col p-6 transition-colors hover:border-line-strong">
       <div className="flex items-start gap-4">
         <span className="flex size-11 shrink-0 items-center justify-center rounded-md bg-crimson-soft text-crimson">
           <Icon aria-hidden="true" size={22} strokeWidth={1.8} />
         </span>
         <div className="min-w-0">
           <div className="text-[12px] font-semibold text-crimson">{screen.step} {screen.audience}</div>
-          <h3 className="mt-1 text-[19px] font-bold tracking-[-0.025em]">{screen.title}</h3>
+          <h3 className="mt-1.5 text-[17px] font-bold tracking-[-0.02em]">{screen.title}</h3>
           <p className="portal-copy mt-2 text-[13px] leading-relaxed text-muted">{screen.description}</p>
         </div>
       </div>
 
-      <div className="mt-5 flex flex-wrap items-center gap-2">
+      <div className="mt-6 flex flex-wrap items-center gap-2">
         <Button onClick={onOpen}>
           화면 열기
           <ArrowRight aria-hidden="true" size={16} />
@@ -247,81 +247,87 @@ export function HomeView({ onNavigate, onPickRole, status, measured }: HomeViewP
   }
 
   return (
-    <div className="space-y-6">
-      <section className="portal-panel overflow-hidden">
-        <div className="grid lg:grid-cols-[1.2fr_0.8fr]">
-          <div className="px-5 py-7 sm:px-8 sm:py-10">
-            <span className="inline-flex rounded-full bg-crimson-soft px-3 py-1 text-[12px] font-semibold text-crimson">
-              서버 없음 · 개인정보 무전송 · 오프라인 동작
-            </span>
-            <h2 className="portal-copy mt-4 max-w-[650px] text-[30px] leading-[1.25] font-bold tracking-[-0.045em] sm:text-[38px]">
-              한 번 만든 면접 일정을
-              <br />
-              각 역할에 맞게 전달합니다
-            </h2>
-            <p className="portal-copy mt-4 max-w-[640px] text-[15px] leading-relaxed text-muted">
-              같은 편성 결과를 지원자, 면접팀, 실제 면접관, HR 간사가 필요한 범위만 보도록 나눴습니다.
-              화면 상단의 ①~⑤ 는 실제 업무 순서입니다 — 팀이 면접관을 지정하는 데서 시작해 면접 진행으로 끝납니다.
-            </p>
+    /* 홈의 짜임새 규칙 — 네 섹션이 같은 문법을 쓴다.
+         · 섹션 머리 = 카드 밖 텍스트 (eyebrow 12 크림슨 · 제목 24 · 리드 14 muted)
+         · 주요 포인트 = 그 아래 카드 (portal-panel p-6, 카드 제목 15 · 본문 13 muted)
+         · 큰 카드 하나를 반으로 가르지 않는다 — 텍스트 옆 카드, 또는 텍스트 아래 카드 여러 장
+       섹션 사이는 space-y-14 로 넉넉히 띄운다. */
+    <div className="space-y-14">
+      {/* 히어로 — 왼쪽 텍스트 + 역할 카드, 오른쪽 데모 데이터 카드 */}
+      <section className="grid gap-8 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,0.7fr)] lg:items-start">
+        <div>
+          <span className="inline-flex rounded-full bg-crimson-soft px-3 py-1 text-[12px] font-semibold text-crimson">
+            서버 없음 · 개인정보 무전송 · 오프라인 동작
+          </span>
+          <h2 className="portal-copy mt-5 max-w-[650px] text-[30px] leading-[1.25] font-bold tracking-[-0.045em] sm:text-[36px]">
+            한 번 만든 면접 일정을
+            <br />
+            각 역할에 맞게 전달합니다
+          </h2>
+          <p className="portal-copy mt-4 max-w-[640px] text-[14px] leading-relaxed text-muted">
+            같은 편성 결과를 지원자, 면접팀, 실제 면접관, HR 간사가 필요한 범위만 보도록 나눴습니다.
+            화면 상단의 ①~⑤ 는 실제 업무 순서입니다 — 팀이 면접관을 지정하는 데서 시작해 면접 진행으로 끝납니다.
+          </p>
 
-            {/* 역할로 들어가기 — 제품의 문. 심사용 전체 보기는 그대로 열려 있다 */}
-            <div data-role-entry className="mt-6">
-              <div className="text-[12px] font-semibold text-muted">역할로 들어가기</div>
-              <div className="mt-2 flex flex-wrap gap-2">
-                {ROLES.map(({ role, desc }) => (
-                  <button
-                    key={role}
-                    type="button"
-                    data-role-pick={role}
-                    onClick={() => onPickRole(role)}
-                    className="group flex min-w-[150px] flex-1 flex-col rounded-md border border-line bg-white px-3 py-2.5 text-left transition-colors hover:border-crimson hover:bg-crimson-soft sm:flex-none"
-                  >
-                    <span className="flex items-center gap-1.5 text-[13px] font-bold group-hover:text-crimson">
-                      {ROLE_LABEL[role]}
-                      <ArrowRight aria-hidden="true" size={13} className="opacity-0 transition-opacity group-hover:opacity-100" />
-                    </span>
-                    <span className="portal-copy mt-0.5 text-[11px] text-muted">{desc}</span>
-                  </button>
-                ))}
-              </div>
-              <p className="portal-copy mt-2 text-[11px] text-muted">
-                역할을 고르면 상단 이동줄이 그 역할이 보는 단계만 남습니다. 실제 배포에서는 이 자리가 사내
-                SSO·지원자 본인 인증 뒤에 붙고, 심사용으로는 「전체 보기」로 언제든 모든 화면을 열 수 있습니다.
-              </p>
+          {/* 역할로 들어가기 — 제품의 문. 심사용 전체 보기는 그대로 열려 있다 */}
+          <div data-role-entry className="mt-8">
+            <div className="portal-eyebrow">역할로 들어가기</div>
+            <div className="mt-3 grid grid-cols-2 gap-3 xl:grid-cols-4">
+              {ROLES.map(({ role, desc }) => (
+                <button
+                  key={role}
+                  type="button"
+                  data-role-pick={role}
+                  onClick={() => onPickRole(role)}
+                  className="group portal-panel flex min-w-0 flex-col p-4 text-left transition-colors hover:border-crimson hover:bg-crimson-soft"
+                >
+                  <span className="flex items-center gap-1.5 text-[15px] font-bold group-hover:text-crimson">
+                    {ROLE_LABEL[role]}
+                    <ArrowRight aria-hidden="true" size={14} className="opacity-0 transition-opacity group-hover:opacity-100" />
+                  </span>
+                  <span className="portal-copy mt-1.5 text-[12px] leading-relaxed text-muted">{desc}</span>
+                </button>
+              ))}
             </div>
-          </div>
-          <div className="flex flex-col justify-between border-t border-line bg-surface px-5 py-6 lg:border-t-0 lg:border-l lg:px-8">
-            <div>
-              <div className="text-[12px] font-semibold text-muted">현재 데모 데이터</div>
-              <div className="portal-copy mt-2 text-[18px] font-bold">{status}</div>
-            </div>
-            <p className="portal-copy mt-8 text-[12px] leading-relaxed text-muted">
-              이 데이터도 이 브라우저에만 있습니다 — 새 지원자 엑셀을 넣는 순간부터 반출되는 것이 없습니다.
+            <p className="portal-copy mt-3 max-w-[640px] text-[12px] leading-relaxed text-muted">
+              역할을 고르면 상단 이동줄이 그 역할이 보는 단계만 남습니다. 실제 배포에서는 이 자리가 사내
+              SSO·지원자 본인 인증 뒤에 붙고, 심사용으로는 「전체 보기」로 언제든 모든 화면을 열 수 있습니다.
             </p>
           </div>
         </div>
+
+        {/* 왼쪽 높이만큼 늘리지 않는다 — 내용만큼만 차지해야 빈 카드처럼 안 보인다 */}
+        <aside className="portal-panel self-start bg-surface p-6">
+          <div className="text-[12px] font-semibold text-muted">현재 데모 데이터</div>
+          <div className="portal-copy mt-3 text-[17px] leading-snug font-bold">{status}</div>
+          <p className="portal-copy mt-5 border-t border-line pt-4 text-[12px] leading-relaxed text-muted">
+            이 데이터도 이 브라우저에만 있습니다 — 새 지원자 엑셀을 넣는 순간부터 반출되는 것이 없습니다.
+          </p>
+        </aside>
       </section>
 
       <ImpactBoard {...measured} />
 
       {/* 왜 이 방식인가 — 채용 데이터는 보안이 먼저다 */}
       <section data-tour="home-trust" aria-labelledby="trust-heading">
-        <div className="mb-3">
-          <h2 id="trust-heading" className="portal-section-title">
+        <div className="mb-6 max-w-[760px]">
+          <div className="portal-eyebrow">보안 · 오프라인</div>
+          <h2 id="trust-heading" className="portal-copy mt-2 text-[24px] leading-[1.3] font-bold tracking-[-0.03em]">
             채용 데이터라서, 보안이 구조입니다
           </h2>
-          <p className="portal-copy mt-1 text-[13px] text-muted">
-            기능을 보태서 지킨 것이 아니라 <b>서버를 없애서</b> 지켰습니다 — 새어 나갈 경로 자체가 없습니다.
+          <p className="portal-copy mt-2 text-[14px] leading-relaxed text-muted">
+            기능을 보태서 지킨 것이 아니라 <b className="text-ink">서버를 없애서</b> 지켰습니다 — 새어 나갈 경로
+            자체가 없습니다.
           </p>
         </div>
-        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {TRUST.map(({ Icon, title, body }) => (
-            <article key={title} className="portal-panel min-w-0 p-4">
-              <span className="flex size-9 items-center justify-center rounded-md bg-crimson-soft text-crimson">
-                <Icon aria-hidden="true" size={18} strokeWidth={1.9} />
+            <article key={title} className="portal-panel min-w-0 p-6">
+              <span className="flex size-10 items-center justify-center rounded-md bg-crimson-soft text-crimson">
+                <Icon aria-hidden="true" size={19} strokeWidth={1.9} />
               </span>
-              <h3 className="mt-3 text-[14px] font-bold leading-snug">{title}</h3>
-              <p className="portal-copy mt-1.5 text-[12px] leading-relaxed text-muted">{body}</p>
+              <h3 className="mt-4 text-[15px] font-bold leading-snug">{title}</h3>
+              <p className="portal-copy mt-2 text-[13px] leading-relaxed text-muted">{body}</p>
             </article>
           ))}
         </div>
@@ -329,32 +335,34 @@ export function HomeView({ onNavigate, onPickRole, status, measured }: HomeViewP
 
       {/* 이 도구의 흐름 — TO-BE 하나만. 현행의 고통은 위 요구사항 섹션(16~48시간)이 이미 말했다 */}
       <section data-tour="home-map" aria-labelledby="flow-heading">
-        <div className="mb-3">
-          <h2 id="flow-heading" className="portal-section-title">
-            이 도구의 흐름 (TO-BE)
+        <div className="mb-6 max-w-[760px]">
+          <div className="portal-eyebrow">TO-BE</div>
+          <h2 id="flow-heading" className="portal-copy mt-2 text-[24px] leading-[1.3] font-bold tracking-[-0.03em]">
+            이 도구의 흐름
           </h2>
-          <p className="portal-copy mt-1 text-[13px] text-muted">
-            팀이 직접 신청 → 자동 편성 → 역할별 전달. 현행은 변동이 생기면 <b>처음부터 다시</b>였습니다 —
-            여기서는 초록 화살표 <b>한 칸만</b> 되돌아갑니다.
+          <p className="portal-copy mt-2 text-[14px] leading-relaxed text-muted">
+            팀이 직접 신청 → 자동 편성 → 역할별 전달. 현행은 변동이 생기면 <b className="text-ink">처음부터 다시</b>
+            였습니다 — 여기서는 초록 화살표 <b className="text-ink">한 칸만</b> 되돌아갑니다.
           </p>
         </div>
         <ProcessMap tobeOnly />
       </section>
 
       <section data-tour="home-cards" aria-labelledby="role-heading">
-        <div className="mb-3 flex items-end justify-between gap-4">
-          <div>
-            <h2 id="role-heading" className="portal-section-title">
+        <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+          <div className="max-w-[760px]">
+            <div className="portal-eyebrow">화면 안내</div>
+            <h2 id="role-heading" className="portal-copy mt-2 text-[24px] leading-[1.3] font-bold tracking-[-0.03em]">
               확인할 화면을 선택하세요
             </h2>
-            <p className="portal-copy mt-1 text-[13px] text-muted">
+            <p className="portal-copy mt-2 text-[14px] leading-relaxed text-muted">
               지원자 취합부터 면접 진행까지, 업무 순서대로 담당자가 볼 화면 중심으로 준비했습니다.
-              <b> 자세히 보기</b> 를 누르면 그 화면에 실제로 들어 있는 기능이 보입니다.
+              <b className="text-ink"> 자세히 보기</b> 를 누르면 그 화면에 실제로 들어 있는 기능이 보입니다.
             </p>
           </div>
           <span className="hidden text-[12px] text-muted sm:block">{SCREENS.length}개 화면</span>
         </div>
-        <div className="grid gap-3 md:grid-cols-2">
+        <div className="grid gap-4 md:grid-cols-2">
           {SCREENS.map(screen => (
             <ScreenCard key={screen.route} screen={screen} onOpen={() => open(screen)} />
           ))}
