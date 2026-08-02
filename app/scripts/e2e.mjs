@@ -49,16 +49,17 @@ fs.mkdirSync(SHOTS, { recursive: true })
 await page.goto(BASE, { waitUntil: 'networkidle' })
 check('홈 화면이 뜬다', await page.locator('text=한 번 만든 면접 일정을').isVisible())
 
-// 업무 흐름 지도 — 현행 5단계 중 어디를 맡는지, 두 트랙이 보이는가
+// 요구사항 섹션 — 다섯 단계 중 넷 제거 + 요구 충족 체크 + KPI
+check('요구사항 체크리스트가 6건 이상이다', (await page.locator('[data-req-item]').count()) >= 6,
+  `${await page.locator('[data-req-item]').count()}건`)
+
+// TO-BE 개념도 — 홈은 핵심만: TO-BE 하나만 보여준다
 const flow = page.locator('section[aria-labelledby="flow-heading"]')
 const flowText = await flow.innerText()
-check('업무 흐름 지도가 보인다', await flow.isVisible())
-/* 개념도는 단계 이름을 번호 태그로 줄였다 — 다섯 단계가 모두 어딘가에 묶여 있는지만 본다 */
-check('AS-IS 에 5단계가 모두 묶여 있다', ['① ②', '③', '④ ⑤'].every(s => flowText.includes(s)),
+check('TO-BE 개념도가 보인다', await flow.isVisible())
+check('①~④ 가 사라진다고 밝힌다', flowText.includes('① ② ③ ④ 가 사라집니다'),
   flowText.replace(/\s+/g, ' ').slice(0, 90))
-check('TO-BE 에서 ①~④ 가 사라진다고 밝힌다', flowText.includes('① ② ③ ④ 가 사라집니다'))
 check('되돌아가는 거리가 대비된다', flowText.includes('처음부터 다시') && flowText.includes('여기만 다시'))
-check('두 트랙 메시지가 있다', flowText.includes('오늘 도입할 수 있고') && flowText.includes('문제를 애초에 없앱니다'))
 check('신청 포털 카드가 있다', (await page.locator('h3:has-text("면접 신청 포털")').count()) > 0)
 
 // 보안이 구조라는 것 — LG 심사에서 가장 먼저 나올 질문에 홈이 먼저 답한다

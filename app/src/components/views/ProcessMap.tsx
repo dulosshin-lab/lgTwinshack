@@ -167,7 +167,7 @@ function AsIs() {
 
 const TO_BE_H = 226
 
-function ToBe() {
+function ToBe({ showHeader = true }: { showHeader?: boolean }) {
   const boxY = 74
   const mid = boxY + BOX_H / 2
 
@@ -180,12 +180,17 @@ function ToBe() {
       </desc>
       <Markers ns="tb" />
 
-      <text x={M} y={22} fontSize={17} fontWeight={700} fill={CRIMSON}>
-        이 도구 (TO-BE)
-      </text>
-      <text x={M + 128} y={22} fontSize={13} fill={MUTED}>
-        오갈 파일이 없습니다 · 한 화면 안에서 끝납니다
-      </text>
+      {/* 단독으로 쓰일 때는 섹션 제목이 이미 같은 말을 한다 — 그림 안 제목을 접는다 */}
+      {showHeader && (
+        <>
+          <text x={M} y={22} fontSize={17} fontWeight={700} fill={CRIMSON}>
+            이 도구 (TO-BE)
+          </text>
+          <text x={M + 128} y={22} fontSize={13} fill={MUTED}>
+            오갈 파일이 없습니다 · 한 화면 안에서 끝납니다
+          </text>
+        </>
+      )}
 
       {/* 되돌아가는 거리가 한 칸뿐이다 — AS-IS 의 긴 화살표와 대비된다 */}
       <path
@@ -234,17 +239,20 @@ function ToBe() {
   )
 }
 
-export function ProcessMap() {
+export function ProcessMap({ tobeOnly = false }: { tobeOnly?: boolean } = {}) {
   return (
     <div className="space-y-3">
-      <div className="portal-panel overflow-x-auto px-4 py-4">
-        <div className="min-w-[820px]">
-          <AsIs />
+      {/* 홈은 핵심만 — TO-BE 만 보여준다. AS-IS 의 고통은 요구사항 섹션의 16~48시간이 이미 말했다 */}
+      {!tobeOnly && (
+        <div className="portal-panel overflow-x-auto px-4 py-4">
+          <div className="min-w-[820px]">
+            <AsIs />
+          </div>
         </div>
-      </div>
+      )}
       <div className="portal-panel overflow-x-auto border-crimson px-4 py-4">
         <div className="min-w-[820px]">
-          <ToBe />
+          <ToBe showHeader={!tobeOnly} />
         </div>
       </div>
     </div>

@@ -31,6 +31,8 @@ interface HomeViewProps {
       없는 기능이 적혀 있으면 눌러본 사람이 바로 알아챈다. 기능을 만들 때마다 여기에 더한다. */
 interface Screen {
   readonly route: Exclude<RouteKey, 'home'> | 'portal'
+  /** 상단 이동줄과 같은 업무 단계 번호 — 카드가 순서대로라는 것을 번호로 보인다 */
+  readonly step: string
   readonly title: string
   readonly audience: string
   readonly description: string
@@ -43,6 +45,7 @@ interface Screen {
 const SCREENS: readonly Screen[] = [
   {
     route: 'portal',
+    step: '①',
     title: '면접 신청 포털',
     audience: '팀 담당자와 HR 취합용',
     description: '엑셀을 주고받는 대신 팀이 직접 지원자를 검색하고 면접관을 지정해 신청합니다.',
@@ -62,6 +65,7 @@ const SCREENS: readonly Screen[] = [
   },
   {
     route: 'admin',
+    step: '②',
     title: 'HR 간사 운영',
     audience: 'HR 간사와 운영 담당자용',
     description: '엑셀 입력, 편성 조건, 전체 일정, 경고, 수동 조정과 CSV 내보내기를 관리합니다.',
@@ -95,6 +99,7 @@ const SCREENS: readonly Screen[] = [
   },
   {
     route: 'applicant',
+    step: '③',
     title: '지원자 일정',
     audience: '지원자용 · 앱/모바일 웹',
     description: '본인 면접 일시와 조, 참여 팀, 온라인 면접 입장 정보를 한 화면에서 확인합니다.',
@@ -111,6 +116,7 @@ const SCREENS: readonly Screen[] = [
   },
   {
     route: 'team',
+    step: '④',
     title: '면접관팀 일정',
     audience: '팀 담당자와 면접관용',
     description: '팀에 배정된 지원자와 연속 입장 블록, 팀이 참여하는 전체 시간표를 확인합니다.',
@@ -126,6 +132,7 @@ const SCREENS: readonly Screen[] = [
   },
   {
     route: 'interview',
+    step: '⑤',
     title: '실제 면접 진행',
     audience: '면접 당일 면접관용',
     description: '지원자 정보와 질문 초안, 면접관별 메모를 보며 인터뷰를 진행합니다.',
@@ -154,7 +161,7 @@ function ScreenCard({ screen, onOpen }: { screen: Screen; onOpen: () => void }) 
           <Icon aria-hidden="true" size={22} strokeWidth={1.8} />
         </span>
         <div className="min-w-0">
-          <div className="text-[12px] font-semibold text-crimson">{screen.audience}</div>
+          <div className="text-[12px] font-semibold text-crimson">{screen.step} {screen.audience}</div>
           <h3 className="mt-1 text-[19px] font-bold tracking-[-0.025em]">{screen.title}</h3>
           <p className="portal-copy mt-2 text-[13px] leading-relaxed text-muted">{screen.description}</p>
         </div>
@@ -191,22 +198,6 @@ function ScreenCard({ screen, onOpen }: { screen: Screen; onOpen: () => void }) 
     </article>
   )
 }
-
-/* 위 그림의 붉은 상자(현행 문제)를 어느 트랙이 맡는가 — 문구는 요구서 4쪽 그대로 */
-const TRACKS = [
-  {
-    badge: 'B',
-    solves: ['지연 — 조직 회신 대기', '취합 혼선 · 속인화'],
-    screen: '면접 신청 포털',
-    note: '팀이 직접 신청하면 ①~④ 구간 자체가 사라집니다',
-  },
-  {
-    badge: 'A',
-    solves: ['오류 — 제약 위반 배정', '재작업 — 전체 재편성'],
-    screen: 'HR 간사 운영',
-    note: '지금 쓰시는 엑셀을 그대로 넣습니다',
-  },
-] as const
 
 /* LG 가 가장 민감한 것부터 — 지원자 개인정보와 도입 부담. 홈 첫 화면에서 바로 답한다.
    ⚠️ 전부 사실이어야 한다. 질문 초안 생성만 외부로 나가는 예외까지 그대로 적는다. */
@@ -336,48 +327,18 @@ export function HomeView({ onNavigate, onPickRole, status, measured }: HomeViewP
         </div>
       </section>
 
-      {/* 업무 흐름 지도 — 현행 5단계 중 어디를 맡고, 그 구간이 어느 화면인가 */}
+      {/* 이 도구의 흐름 — TO-BE 하나만. 현행의 고통은 위 요구사항 섹션(16~48시간)이 이미 말했다 */}
       <section data-tour="home-map" aria-labelledby="flow-heading">
         <div className="mb-3">
           <h2 id="flow-heading" className="portal-section-title">
-            현행 5단계 중 어디를 맡습니까
+            이 도구의 흐름 (TO-BE)
           </h2>
           <p className="portal-copy mt-1 text-[13px] text-muted">
-            지금은 다섯 단계가 모두 엑셀과 메일 수작업입니다. 두 갈래로 접근합니다.
+            팀이 직접 신청 → 자동 편성 → 역할별 전달. 현행은 변동이 생기면 <b>처음부터 다시</b>였습니다 —
+            여기서는 초록 화살표 <b>한 칸만</b> 되돌아갑니다.
           </p>
         </div>
-
-        <ProcessMap />
-
-        {/* 위 그림의 붉은 상자(현행 문제)를 어느 트랙이 맡는지 — 요구서 4쪽 문구 그대로 */}
-        <div className="portal-panel mt-3 px-5 py-4">
-          <p className="portal-copy text-[13px] leading-relaxed">
-            <b className="text-crimson">A</b> 는 오늘 도입할 수 있고, <b className="text-crimson">B</b> 는 문제를
-            애초에 없앱니다.
-            <span className="text-muted">
-              {' '}
-              A는 업무 방식을 바꾸지 않아 장벽이 없고, B는 조직의 일하는 방식이 바뀌는 대신 앞의 네 단계가
-              사라집니다. 둘은 같은 앱이며 지금 둘 다 동작합니다.
-            </span>
-          </p>
-          <div className="mt-3 grid gap-2 border-t border-line pt-3 sm:grid-cols-2">
-            {TRACKS.map(t => (
-              <div key={t.badge} className="flex min-w-0 items-start gap-3 rounded-md bg-surface px-3 py-2">
-                <span className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-md bg-crimson text-[12px] font-bold text-white">
-                  {t.badge}
-                </span>
-                <div className="min-w-0">
-                  <div className="text-[12px] font-semibold">
-                    {t.solves.join(' · ')} <span className="font-normal text-muted">를 없앱니다</span>
-                  </div>
-                  <div className="portal-copy mt-0.5 text-[11px] text-muted">
-                    화면 <span className="font-semibold text-crimson">{t.screen}</span> · {t.note}
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
+        <ProcessMap tobeOnly />
       </section>
 
       <section data-tour="home-cards" aria-labelledby="role-heading">
@@ -387,7 +348,8 @@ export function HomeView({ onNavigate, onPickRole, status, measured }: HomeViewP
               확인할 화면을 선택하세요
             </h2>
             <p className="portal-copy mt-1 text-[13px] text-muted">
-              각 카드는 독립 URL로 바로 열립니다. <b>자세히 보기</b> 를 누르면 그 화면에 들어 있는 기능이 보입니다.
+              지원자 취합부터 면접 진행까지, 업무 순서대로 담당자가 볼 화면 중심으로 준비했습니다.
+              <b> 자세히 보기</b> 를 누르면 그 화면에 실제로 들어 있는 기능이 보입니다.
             </p>
           </div>
           <span className="hidden text-[12px] text-muted sm:block">{SCREENS.length}개 화면</span>
