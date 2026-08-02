@@ -1,17 +1,15 @@
 import { useState } from 'react'
 import type { LucideIcon } from 'lucide-react'
 import {
-  ArrowRight, BadgeCheck, BriefcaseBusiness, CalendarCheck, ChevronDown, ClipboardList, ClipboardPenLine,
-  PackageCheck, ShieldCheck, UsersRound, WifiOff,
+  ArrowRight, BadgeCheck, BriefcaseBusiness, CalendarCheck, Check, ChevronDown, ClipboardList,
+  ClipboardPenLine, PackageCheck, ShieldCheck, UsersRound, WifiOff,
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import type { RouteKey } from '@/lib/route'
-import { ROLE_LABEL, type ViewRole } from '@/lib/role'
+
 interface HomeViewProps {
   readonly onNavigate: (route: RouteKey) => void
-  /** 역할로 들어가기 — 이동줄이 그 역할의 단계만 남는다 */
-  readonly onPickRole: (role: ViewRole | null) => void
 }
 
 /* 카드에 담는 것 — 화면 소개 + '자세히 보기' 로 펼쳐지는 기능 목록.
@@ -187,124 +185,69 @@ function ScreenCard({ screen, onOpen }: { screen: Screen; onOpen: () => void }) 
   )
 }
 
-/* LG 가 가장 민감한 것부터 — 지원자 개인정보와 도입 부담. 홈 첫 화면에서 바로 답한다.
+/* 보안·규정 — LG 가 가장 민감한 것. 읽기 쉽게 카드마다 체크 포인트로 짧게 끊는다.
    ⚠️ 전부 사실이어야 한다. 질문 초안 생성만 외부로 나가는 예외까지 그대로 적는다. */
 const TRUST = [
   {
     Icon: ShieldCheck,
     title: '개인정보가 PC 를 떠나지 않습니다',
-    body:
-      '지원자 엑셀·명부·편성 결과가 전부 이 브라우저 안에서만 처리됩니다. 서버가 없어 전송할 곳 자체가 없습니다. ' +
-      '유일한 예외는 질문 초안 생성뿐이며, 그때도 이름·생년월일·학교명은 보내지 않습니다.',
+    points: [
+      '엑셀·명부·편성 결과를 브라우저 안에서만 처리',
+      '서버가 없어 전송 경로 자체가 없음',
+      '예외는 질문 초안 생성뿐 — 이름·생년월일·학교명 제외',
+    ],
   },
   {
     Icon: WifiOff,
     title: '오프라인에서도 돕니다',
-    body:
-      '정적 파일이라 한 번 열리면 인터넷이 끊겨도 편성·조정·내보내기가 전부 동작합니다. ' +
-      '망분리·외부망 차단 환경 그대로 쓸 수 있습니다.',
+    points: [
+      '정적 파일 — 인터넷이 끊겨도 전 기능 동작',
+      '망분리 · 외부망 차단 환경 그대로 사용',
+    ],
   },
   {
     Icon: PackageCheck,
     title: '도입 비용이 0에 가깝습니다',
-    body:
-      '서버·DB·설치·계정 발급이 없습니다. 사내 파일서버나 SharePoint 에 폴더째 올리면 배포가 끝나고, ' +
-      '보안 검토 대상도 정적 파일 한 묶음뿐입니다.',
+    points: [
+      '서버 · DB · 설치 · 계정 발급 없음',
+      '사내 파일서버 · SharePoint 에 올리면 배포 끝',
+      '보안 검토 대상은 정적 파일 한 묶음',
+    ],
   },
   {
     Icon: BadgeCheck,
     title: '검증된 상태로 드립니다',
-    body:
-      '하드 제약(학력 분리·면접관 중복) 위반 0건을 화면에서 바로 확인할 수 있고, ' +
-      '단위 검사 127건과 브라우저 끝단 검사가 저장소에 함께 있습니다. 500명 규모 1.5초 실측.',
+    points: [
+      '하드 제약 위반 0건을 화면에서 확인',
+      '단위 검사 127건 + 브라우저 끝단 검사 동봉',
+      '500명 규모 1.5초 실측',
+    ],
   },
 ] as const
 
-/** 역할로 들어가기 — 실제 배포에서는 이 문이 사내 SSO·본인 인증 뒤에 붙는다 */
-const ROLES: readonly { role: ViewRole; desc: string }[] = [
-  { role: 'hr', desc: '엑셀 투입 · 편성 · 변경 대응' },
-  { role: 'lead', desc: '지원자 검색 · 면접관 지정' },
-  { role: 'interviewer', desc: '내 일정 · 면접 진행' },
-  { role: 'applicant', desc: '내 면접 일시 · 입장 정보' },
-]
-
-export function HomeView({ onNavigate, onPickRole }: HomeViewProps) {
+export function HomeView({ onNavigate }: HomeViewProps) {
   const open = (screen: Screen) => {
     if (screen.route === 'portal') window.location.href = 'portal/index.html'
     else onNavigate(screen.route)
   }
 
   return (
-    /* 홈의 짜임새 규칙 — 세 섹션이 같은 문법을 쓴다.
+    /* 홈의 짜임새 규칙 — 섹션이 같은 문법을 쓴다.
          · 섹션 머리 = 카드 밖 텍스트 (eyebrow 12 크림슨 · 제목 24 · 리드 14 muted)
          · 주요 포인트 = 그 아래 카드 (portal-panel p-6, 카드 제목 15 · 본문 13 muted)
-       히어로 → 보안 → 확인할 화면. 섹션 사이는 space-y-14 로 넉넉히 띄운다. */
+       히어로 → 화면 안내 → 보안·규정 준수. 섹션 사이는 space-y-14 로 넉넉히 띄운다. */
     <div className="space-y-14">
-      {/* 히어로 — 무엇을 준비했는지 한 문장, 그 아래 역할의 문 */}
+      {/* 히어로 — 무엇을 없앴고, 무엇을 준비했는가 */}
       <section>
-        <span className="inline-flex rounded-full bg-crimson-soft px-3 py-1 text-[12px] font-semibold text-crimson">
-          서버 없음 · 개인정보 무전송 · 오프라인 동작
-        </span>
-        <h2 className="portal-copy mt-5 max-w-[720px] text-[30px] leading-[1.25] font-bold tracking-[-0.045em] sm:text-[36px]">
-          면접의 전 과정,
-          <br />
-          이해관계자가 볼 화면을 모두 준비했습니다
+        <div className="portal-eyebrow">LG전자 HR팀 면접관리 AX</div>
+        <h2 className="portal-copy mt-4 max-w-[760px] text-[30px] leading-[1.3] font-bold tracking-[-0.045em] sm:text-[36px]">
+          수작업과 반복 업무를 자동화하고,
+          <br />팀 간 커뮤니케이션 비용을 없앴습니다
         </h2>
-        <p className="portal-copy mt-4 max-w-[680px] text-[14px] leading-relaxed text-muted">
-          팀의 면접관 지정에서 시작해 편성, 지원자·면접팀 안내, 면접 진행까지 — 화면 상단의 ①~⑤ 가
-          그 업무 순서 그대로입니다. 아래에서 역할을 골라 그 사람의 화면으로 바로 들어가 보세요.
+        <p className="portal-copy mt-4 max-w-[700px] text-[14px] leading-relaxed text-muted">
+          담당자가 실무에서 보는 화면 위주로 구성했고, 사내 시스템에 맞춰 유기적으로 통합할 수 있는
+          파이프라인으로 만들었습니다.
         </p>
-
-        {/* 역할로 들어가기 — 제품의 문. 심사용 전체 보기는 그대로 열려 있다 */}
-        <div data-role-entry className="mt-8">
-          <div className="portal-eyebrow">역할로 들어가기</div>
-          <div className="mt-3 grid grid-cols-2 gap-4 xl:grid-cols-4">
-            {ROLES.map(({ role, desc }) => (
-              <button
-                key={role}
-                type="button"
-                data-role-pick={role}
-                onClick={() => onPickRole(role)}
-                className="group portal-panel flex min-w-0 flex-col p-5 text-left transition-colors hover:border-crimson hover:bg-crimson-soft"
-              >
-                <span className="flex items-center gap-1.5 text-[15px] font-bold group-hover:text-crimson">
-                  {ROLE_LABEL[role]}
-                  <ArrowRight aria-hidden="true" size={14} className="opacity-0 transition-opacity group-hover:opacity-100" />
-                </span>
-                <span className="portal-copy mt-1.5 text-[12px] leading-relaxed text-muted">{desc}</span>
-              </button>
-            ))}
-          </div>
-          <p className="portal-copy mt-3 max-w-[680px] text-[12px] leading-relaxed text-muted">
-            역할을 고르면 상단 이동줄이 그 역할이 보는 단계만 남습니다. 실제 배포에서는 이 자리가 사내
-            SSO·지원자 본인 인증 뒤에 붙고, 심사용으로는 「전체 보기」로 언제든 모든 화면을 열 수 있습니다.
-          </p>
-        </div>
-      </section>
-
-      {/* 왜 이 방식인가 — 채용 데이터는 보안이 먼저다 */}
-      <section data-tour="home-trust" aria-labelledby="trust-heading">
-        <div className="mb-6 max-w-[760px]">
-          <div className="portal-eyebrow">보안 · 오프라인</div>
-          <h2 id="trust-heading" className="portal-copy mt-2 text-[24px] leading-[1.3] font-bold tracking-[-0.03em]">
-            채용 데이터라서, 보안이 구조입니다
-          </h2>
-          <p className="portal-copy mt-2 text-[14px] leading-relaxed text-muted">
-            기능을 보태서 지킨 것이 아니라 <b className="text-ink">서버를 없애서</b> 지켰습니다 — 새어 나갈 경로
-            자체가 없습니다.
-          </p>
-        </div>
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-          {TRUST.map(({ Icon, title, body }) => (
-            <article key={title} className="portal-panel min-w-0 p-6">
-              <span className="flex size-10 items-center justify-center rounded-md bg-crimson-soft text-crimson">
-                <Icon aria-hidden="true" size={19} strokeWidth={1.9} />
-              </span>
-              <h3 className="mt-4 text-[15px] font-bold leading-snug">{title}</h3>
-              <p className="portal-copy mt-2 text-[13px] leading-relaxed text-muted">{body}</p>
-            </article>
-          ))}
-        </div>
       </section>
 
       <section data-tour="home-cards" aria-labelledby="role-heading">
@@ -324,6 +267,40 @@ export function HomeView({ onNavigate, onPickRole }: HomeViewProps) {
         <div className="grid gap-4 md:grid-cols-2">
           {SCREENS.map(screen => (
             <ScreenCard key={screen.route} screen={screen} onOpen={() => open(screen)} />
+          ))}
+        </div>
+      </section>
+
+      {/* 보안 및 규정 준수 — 채용 데이터는 보안이 먼저다 */}
+      <section data-tour="home-trust" aria-labelledby="trust-heading">
+        <div className="mb-6 max-w-[760px]">
+          <div className="portal-eyebrow">보안 및 규정 준수</div>
+          <h2 id="trust-heading" className="portal-copy mt-2 text-[24px] leading-[1.3] font-bold tracking-[-0.03em]">
+            채용 데이터라서, 보안이 구조입니다
+          </h2>
+          <p className="portal-copy mt-2 text-[14px] leading-relaxed text-muted">
+            기능을 보태서 지킨 것이 아니라 <b className="text-ink">서버를 없애서</b> 지켰습니다 — 새어 나갈 경로
+            자체가 없습니다.
+          </p>
+        </div>
+        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          {TRUST.map(({ Icon, title, points }) => (
+            <article key={title} className="portal-panel min-w-0 p-6">
+              <span className="flex size-10 items-center justify-center rounded-md bg-crimson-soft text-crimson">
+                <Icon aria-hidden="true" size={19} strokeWidth={1.9} />
+              </span>
+              <h3 className="mt-4 text-[15px] font-bold leading-snug">{title}</h3>
+              <ul className="mt-3 space-y-1.5">
+                {points.map(point => (
+                  <li key={point} className="portal-copy flex items-start gap-2 text-[12.5px] leading-relaxed text-muted">
+                    <span className="mt-[3px] flex size-3.5 shrink-0 items-center justify-center rounded-full bg-success-soft text-success">
+                      <Check aria-hidden="true" size={9} strokeWidth={3.5} />
+                    </span>
+                    <span className="min-w-0">{point}</span>
+                  </li>
+                ))}
+              </ul>
+            </article>
           ))}
         </div>
       </section>

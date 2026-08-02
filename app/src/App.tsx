@@ -201,7 +201,7 @@ export default function App() {
         onNavigate={navigate}
         help={<TourButton ctl={tour} />}
       >
-        <HomeView onNavigate={navigate} onPickRole={pickRole} />
+        <HomeView onNavigate={navigate} />
         <Tour ctl={tour} />
       </PortalShell>
     )
