@@ -8,21 +8,10 @@ import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import type { RouteKey } from '@/lib/route'
 import { ROLE_LABEL, type ViewRole } from '@/lib/role'
-import { ImpactBoard } from '@/components/views/ImpactBoard'
-
 interface HomeViewProps {
   readonly onNavigate: (route: RouteKey) => void
   /** 역할로 들어가기 — 이동줄이 그 역할의 단계만 남는다 */
   readonly onPickRole: (role: ViewRole | null) => void
-  readonly status: string
-  /** 지금 데이터로 실제 잰 값 — 없으면 그 자리를 비운다 */
-  readonly measured: {
-    readonly ms: number | null
-    readonly applicants: number | null
-    readonly days: number | null
-    readonly hard: number | null
-    readonly rooms: number | null
-  }
 }
 
 /* 카드에 담는 것 — 화면 소개 + '자세히 보기' 로 펼쳐지는 기능 목록.
@@ -239,73 +228,59 @@ const ROLES: readonly { role: ViewRole; desc: string }[] = [
   { role: 'applicant', desc: '내 면접 일시 · 입장 정보' },
 ]
 
-export function HomeView({ onNavigate, onPickRole, status, measured }: HomeViewProps) {
+export function HomeView({ onNavigate, onPickRole }: HomeViewProps) {
   const open = (screen: Screen) => {
     if (screen.route === 'portal') window.location.href = 'portal/index.html'
     else onNavigate(screen.route)
   }
 
   return (
-    /* 홈의 짜임새 규칙 — 네 섹션이 같은 문법을 쓴다.
+    /* 홈의 짜임새 규칙 — 세 섹션이 같은 문법을 쓴다.
          · 섹션 머리 = 카드 밖 텍스트 (eyebrow 12 크림슨 · 제목 24 · 리드 14 muted)
          · 주요 포인트 = 그 아래 카드 (portal-panel p-6, 카드 제목 15 · 본문 13 muted)
-         · 큰 카드 하나를 반으로 가르지 않는다 — 텍스트 옆 카드, 또는 텍스트 아래 카드 여러 장
-       섹션 사이는 space-y-14 로 넉넉히 띄운다. */
+       히어로 → 보안 → 확인할 화면. 섹션 사이는 space-y-14 로 넉넉히 띄운다. */
     <div className="space-y-14">
-      {/* 히어로 — 왼쪽 텍스트 + 역할 카드, 오른쪽 데모 데이터 카드 */}
-      <section className="grid gap-8 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,0.7fr)] lg:items-start">
-        <div>
-          <span className="inline-flex rounded-full bg-crimson-soft px-3 py-1 text-[12px] font-semibold text-crimson">
-            서버 없음 · 개인정보 무전송 · 오프라인 동작
-          </span>
-          <h2 className="portal-copy mt-5 max-w-[650px] text-[30px] leading-[1.25] font-bold tracking-[-0.045em] sm:text-[36px]">
-            한 번 만든 면접 일정을
-            <br />
-            각 역할에 맞게 전달합니다
-          </h2>
-          <p className="portal-copy mt-4 max-w-[640px] text-[14px] leading-relaxed text-muted">
-            같은 편성 결과를 지원자, 면접팀, 실제 면접관, HR 간사가 필요한 범위만 보도록 나눴습니다.
-            화면 상단의 ①~⑤ 는 실제 업무 순서입니다 — 팀이 면접관을 지정하는 데서 시작해 면접 진행으로 끝납니다.
-          </p>
+      {/* 히어로 — 무엇을 준비했는지 한 문장, 그 아래 역할의 문 */}
+      <section>
+        <span className="inline-flex rounded-full bg-crimson-soft px-3 py-1 text-[12px] font-semibold text-crimson">
+          서버 없음 · 개인정보 무전송 · 오프라인 동작
+        </span>
+        <h2 className="portal-copy mt-5 max-w-[720px] text-[30px] leading-[1.25] font-bold tracking-[-0.045em] sm:text-[36px]">
+          면접의 전 과정,
+          <br />
+          이해관계자가 볼 화면을 모두 준비했습니다
+        </h2>
+        <p className="portal-copy mt-4 max-w-[680px] text-[14px] leading-relaxed text-muted">
+          팀의 면접관 지정에서 시작해 편성, 지원자·면접팀 안내, 면접 진행까지 — 화면 상단의 ①~⑤ 가
+          그 업무 순서 그대로입니다. 아래에서 역할을 골라 그 사람의 화면으로 바로 들어가 보세요.
+        </p>
 
-          {/* 역할로 들어가기 — 제품의 문. 심사용 전체 보기는 그대로 열려 있다 */}
-          <div data-role-entry className="mt-8">
-            <div className="portal-eyebrow">역할로 들어가기</div>
-            <div className="mt-3 grid grid-cols-2 gap-3 xl:grid-cols-4">
-              {ROLES.map(({ role, desc }) => (
-                <button
-                  key={role}
-                  type="button"
-                  data-role-pick={role}
-                  onClick={() => onPickRole(role)}
-                  className="group portal-panel flex min-w-0 flex-col p-4 text-left transition-colors hover:border-crimson hover:bg-crimson-soft"
-                >
-                  <span className="flex items-center gap-1.5 text-[15px] font-bold group-hover:text-crimson">
-                    {ROLE_LABEL[role]}
-                    <ArrowRight aria-hidden="true" size={14} className="opacity-0 transition-opacity group-hover:opacity-100" />
-                  </span>
-                  <span className="portal-copy mt-1.5 text-[12px] leading-relaxed text-muted">{desc}</span>
-                </button>
-              ))}
-            </div>
-            <p className="portal-copy mt-3 max-w-[640px] text-[12px] leading-relaxed text-muted">
-              역할을 고르면 상단 이동줄이 그 역할이 보는 단계만 남습니다. 실제 배포에서는 이 자리가 사내
-              SSO·지원자 본인 인증 뒤에 붙고, 심사용으로는 「전체 보기」로 언제든 모든 화면을 열 수 있습니다.
-            </p>
+        {/* 역할로 들어가기 — 제품의 문. 심사용 전체 보기는 그대로 열려 있다 */}
+        <div data-role-entry className="mt-8">
+          <div className="portal-eyebrow">역할로 들어가기</div>
+          <div className="mt-3 grid grid-cols-2 gap-4 xl:grid-cols-4">
+            {ROLES.map(({ role, desc }) => (
+              <button
+                key={role}
+                type="button"
+                data-role-pick={role}
+                onClick={() => onPickRole(role)}
+                className="group portal-panel flex min-w-0 flex-col p-5 text-left transition-colors hover:border-crimson hover:bg-crimson-soft"
+              >
+                <span className="flex items-center gap-1.5 text-[15px] font-bold group-hover:text-crimson">
+                  {ROLE_LABEL[role]}
+                  <ArrowRight aria-hidden="true" size={14} className="opacity-0 transition-opacity group-hover:opacity-100" />
+                </span>
+                <span className="portal-copy mt-1.5 text-[12px] leading-relaxed text-muted">{desc}</span>
+              </button>
+            ))}
           </div>
-        </div>
-
-        {/* 왼쪽 높이만큼 늘리지 않는다 — 내용만큼만 차지해야 빈 카드처럼 안 보인다 */}
-        <aside className="portal-panel self-start bg-surface p-6">
-          <div className="text-[12px] font-semibold text-muted">현재 데모 데이터</div>
-          <div className="portal-copy mt-3 text-[17px] leading-snug font-bold">{status}</div>
-          <p className="portal-copy mt-5 border-t border-line pt-4 text-[12px] leading-relaxed text-muted">
-            이 데이터도 이 브라우저에만 있습니다 — 새 지원자 엑셀을 넣는 순간부터 반출되는 것이 없습니다.
+          <p className="portal-copy mt-3 max-w-[680px] text-[12px] leading-relaxed text-muted">
+            역할을 고르면 상단 이동줄이 그 역할이 보는 단계만 남습니다. 실제 배포에서는 이 자리가 사내
+            SSO·지원자 본인 인증 뒤에 붙고, 심사용으로는 「전체 보기」로 언제든 모든 화면을 열 수 있습니다.
           </p>
-        </aside>
+        </div>
       </section>
-
-      <ImpactBoard {...measured} />
 
       {/* 왜 이 방식인가 — 채용 데이터는 보안이 먼저다 */}
       <section data-tour="home-trust" aria-labelledby="trust-heading">

@@ -209,21 +209,24 @@ export function PortalShell({
       </header>
 
       <main id="main-content" className={cn('portal-page', route === 'admin' && 'portal-page-admin')}>
-        <div className={cn('flex flex-wrap justify-between gap-4', route === 'admin' ? 'mb-3 items-center' : 'mb-6 items-end')}>
-          <div className="min-w-0">
-            {route !== 'admin' && (
-              <div className="portal-eyebrow flex items-center gap-1.5">
-                <CalendarDays aria-hidden="true" size={15} strokeWidth={2} />
-                LG RECRUITING
-              </div>
-            )}
-            <h1 className={cn('portal-title', route === 'admin' ? 'text-[20px]' : 'mt-2')}>{title}</h1>
-            {route !== 'admin' && (
-              <p className="portal-copy mt-1 max-w-[720px] text-[14px] leading-relaxed text-muted">{description}</p>
-            )}
+        {/* 홈은 페이지 머리를 접는다 — 히어로가 곧 제목이라 겹말이 된다 */}
+        {route !== 'home' && (
+          <div className={cn('flex flex-wrap justify-between gap-4', route === 'admin' ? 'mb-3 items-center' : 'mb-6 items-end')}>
+            <div className="min-w-0">
+              {route !== 'admin' && (
+                <div className="portal-eyebrow flex items-center gap-1.5">
+                  <CalendarDays aria-hidden="true" size={15} strokeWidth={2} />
+                  LG RECRUITING
+                </div>
+              )}
+              <h1 className={cn('portal-title', route === 'admin' ? 'text-[20px]' : 'mt-2')}>{title}</h1>
+              {route !== 'admin' && (
+                <p className="portal-copy mt-1 max-w-[720px] text-[14px] leading-relaxed text-muted">{description}</p>
+              )}
+            </div>
+            {actions && <div className="no-print flex flex-wrap items-center justify-end gap-2">{actions}</div>}
           </div>
-          {actions && <div className="no-print flex flex-wrap items-center justify-end gap-2">{actions}</div>}
-        </div>
+        )}
         {children}
       </main>
     </div>

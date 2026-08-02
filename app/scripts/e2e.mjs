@@ -47,12 +47,8 @@ fs.mkdirSync(SHOTS, { recursive: true })
 
 // ---------- 1. 첫 화면 ----------
 await page.goto(BASE, { waitUntil: 'networkidle' })
-check('홈 화면이 뜬다', await page.locator('text=한 번 만든 면접 일정을').isVisible())
-
-// 요구사항 섹션 — 다섯 단계 중 넷 제거 + 요구 충족 체크 + KPI
-check('요구사항 체크리스트가 6건 이상이다', (await page.locator('[data-req-item]').count()) >= 6,
-  `${await page.locator('[data-req-item]').count()}건`)
-
+check('홈 화면이 뜬다', await page.locator('text=이해관계자가 볼 화면을 모두 준비했습니다').isVisible())
+check('페이지 머리(역할별 데모 제목)가 없다', (await page.locator('h1').count()) === 0)
 check('신청 포털 카드가 있다', (await page.locator('h3:has-text("면접 신청 포털")').count()) > 0)
 
 // 보안이 구조라는 것 — LG 심사에서 가장 먼저 나올 질문에 홈이 먼저 답한다

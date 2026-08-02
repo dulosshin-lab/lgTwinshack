@@ -190,34 +190,18 @@ export default function App() {
   const onLink = (room: number, url: string) => setLinks(setLink(room, url))
 
   if (route === 'home') {
-    const status = loading
-      ? '일정 데이터를 불러오는 중입니다'
-      : payload
-        ? `지원자 ${payload.apps.length}명 · 요청 ${payload.meta.requests_matched}건 · 파일 ${payload.meta.files}개`
-        : '현재 연결된 일정 데이터가 없습니다'
     return (
       <PortalShell
         route={route}
-        title="면접 일정 역할별 데모"
-        description="하나의 편성 결과를 네 역할의 실제 업무 흐름에 맞춰 분리했습니다."
+        title="면접 관리 시스템"
+        description="면접 전 과정의 이해관계자별 화면"
         context="Demo mode"
         role={role}
         onRoleChange={pickRole}
         onNavigate={navigate}
         help={<TourButton ctl={tour} />}
       >
-        <HomeView
-          onNavigate={navigate}
-          onPickRole={pickRole}
-          status={status}
-          measured={{
-            ms: state.result ? state.ms : null,
-            applicants: state.result?.placed.length ?? null,
-            days: state.result?.totalDays ?? null,
-            hard: state.validation ? state.validation.r1.length + state.validation.r2.length : null,
-            rooms: state.result?.cfg.rooms ?? null,
-          }}
-        />
+        <HomeView onNavigate={navigate} onPickRole={pickRole} />
         <Tour ctl={tour} />
       </PortalShell>
     )
