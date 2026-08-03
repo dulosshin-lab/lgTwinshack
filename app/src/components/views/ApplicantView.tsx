@@ -26,7 +26,7 @@ export function ApplicantView({ result, blocks, links, masked }: ApplicantViewPr
       <div className="portal-panel px-5 py-12 text-center">
         <CalendarDays aria-hidden="true" className="mx-auto text-muted" size={28} />
         <h2 className="mt-3 text-[18px] font-bold">배정된 면접 일정이 없습니다</h2>
-        <p className="portal-copy mt-1 text-[11px] text-muted">HR 담당자의 일정 확정 안내를 확인해 주세요.</p>
+        <p className="portal-copy mt-1 text-[11px] text-muted">HR 담당자의 일정 확정 안내를 확인해 주시기 바랍니다.</p>
       </div>
     )
   }
@@ -70,7 +70,7 @@ export function ApplicantView({ result, blocks, links, masked }: ApplicantViewPr
             <br className="sm:hidden" /> 면접 일정입니다
           </h2>
           <p className="portal-copy mt-2 text-[11px] leading-relaxed text-muted">
-            시작 10분 전까지 접속하고 본인 확인이 가능한 신분증을 준비해 주세요.
+            면접 시작 10분 전까지 접속해 주시기 바랍니다. 본인 확인이 가능한 신분증도 함께 준비해 주십시오.
           </p>
         </div>
 
@@ -90,7 +90,7 @@ export function ApplicantView({ result, blocks, links, masked }: ApplicantViewPr
             </div>
             <div className="tnum mt-2 text-[18px] font-bold tracking-[-0.03em]">{time?.label}</div>
             <div className="mt-1 text-[11px] text-muted">
-              {block ? `입장 블록 ${block.slotFrom + 1}–${block.slotTo + 1}세션` : '개별 면접 세션'}
+              {block ? `입장 블록 ${block.slotFrom + 1}~${block.slotTo + 1}세션` : '개별 면접 세션'}
             </div>
           </div>
           <div className="bg-white p-5 sm:p-6">
@@ -118,7 +118,7 @@ export function ApplicantView({ result, blocks, links, masked }: ApplicantViewPr
               온라인 면접방
             </div>
             <p className="portal-copy mt-1 text-[11px] text-muted">
-              {isPlaceholder(links, selected.room) ? '현재 데모용 Webex 링크가 연결되어 있습니다.' : 'HR이 등록한 면접 링크입니다.'}
+              {isPlaceholder(links, selected.room) ? '현재 데모용 Webex 링크가 연결되어 있습니다.' : 'HR 이 등록한 면접 링크입니다.'}
             </p>
           </div>
           <a
@@ -136,9 +136,13 @@ export function ApplicantView({ result, blocks, links, masked }: ApplicantViewPr
       <section data-tour="my-check" className="portal-panel p-5 sm:p-6">
         <h2 className="text-[18px] font-bold">면접 전 확인</h2>
         <ul className="portal-copy mt-3 grid gap-3 text-[11px] text-muted sm:grid-cols-3">
-          {['카메라와 마이크를 미리 확인합니다.', '조용하고 밝은 장소에서 접속합니다.', '면접 시작 10분 전에 입장합니다.'].map(item => (
+          {[
+            '카메라와 마이크를 미리 확인해 주십시오.',
+            '조용하고 밝은 장소에서 접속해 주십시오.',
+            '면접 시작 10분 전까지 입장해 주십시오.',
+          ].map(item => (
             <li key={item} className="flex gap-2">
-              <CheckCircle2 aria-hidden="true" className="mt-0.5 shrink-0 text-success" size={16} />
+              <CheckCircle2 aria-hidden="true" className="mt-0.5 shrink-0 text-muted" size={16} />
               {item}
             </li>
           ))}

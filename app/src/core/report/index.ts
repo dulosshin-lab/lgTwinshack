@@ -97,7 +97,7 @@ const when = (res: Result, day: number, slot: number) =>
   `${res.dates[day]?.iso ?? `${day + 1}일차`}(${res.dates[day]?.wd ?? ''}) ${res.times[slot]?.label ?? `${slot + 1}세션`}`
 
 const spot = (res: Result, c: { day: number; slot: number; room: number } | null) =>
-  c ? `${when(res, c.day, c.slot)} ${c.room + 1}조` : '—'
+  c ? `${when(res, c.day, c.slot)} ${c.room + 1}조` : '없음'
 
 /** 지원자용 — 시간·조가 바뀐 사람만 */
 export function applicantNoticeRows(res: Result, diff: DiffLike, { nameOf, linkOf, masked }: ReportOptions): unknown[][] {

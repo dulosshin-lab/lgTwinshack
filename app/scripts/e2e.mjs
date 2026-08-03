@@ -76,12 +76,15 @@ fs.mkdirSync(SHOTS, { recursive: true })
 
 // ---------- 1. 첫 화면 ----------
 await page.goto(BASE, { waitUntil: 'networkidle' })
-check('홈 화면이 뜬다', await page.locator('text=팀 간 커뮤니케이션 비용을 없앴습니다').isVisible())
+check('홈 화면이 뜬다', await page.locator('text=지원자 500명 일정을 2초 안에 편성합니다').isVisible())
 check('페이지 머리(역할별 데모 제목)가 없다', (await page.locator('h1').count()) === 0)
 check('요구사항 이행 체크가 6건 이상이다', (await page.locator('[data-req-item]').count()) >= 6,
   `${await page.locator('[data-req-item]').count()}건`)
-check('신청 포털 카드가 있다', (await page.locator('h3:has-text("면접 신청 포털")').count()) > 0)
-check('사이트 푸터가 있다', await page.locator('footer:has-text("면접 관리 시스템")').isVisible())
+/* 카드 제목은 상단 이동줄의 단계 이름과 **같아야** 한다 — 카드 다섯 장이 곧 ①~⑤ 다 */
+check('① 희망자 취합 카드가 있다', (await page.locator('h3:has-text("희망자 취합")').count()) > 0)
+check('사이트 푸터가 있다', await page.locator('footer:has-text("면접 AX")').isVisible())
+check('푸터에 문의처가 있다',
+  await page.locator('footer a[href="mailto:woobina@gmail.com"]').isVisible())
 
 // 보안이 구조라는 것 — LG 심사에서 가장 먼저 나올 질문에 홈이 답한다
 const trust = page.locator('section[aria-labelledby="trust-heading"]')
@@ -94,7 +97,7 @@ check('보안 카드가 체크 포인트로 끊겨 있다', (await trust.locator
 // 자세히 보기 — 화면마다 들어 있는 기능이 펼쳐진다
 const more = page.locator('button:has-text("자세히 보기")')
 check('화면 5개에 자세히 보기가 있다', (await more.count()) === 5, `${await more.count()}개`)
-await more.nth(1).click()                       // HR 간사 운영
+await more.nth(1).click()                       // ② 일정 편성
 await page.waitForTimeout(300)
 check('자세히 보기를 누르면 기능 목록이 펼쳐진다',
   (await page.locator('text=제약 ①②③④ 위반 건수와 상세').isVisible()))
@@ -241,7 +244,7 @@ check('요약줄에 세션 · 조 · 일수가 나온다',
   await page.waitForTimeout(300)
   const bg = await page.$eval('aside [data-run-schedule]', el => getComputedStyle(el).backgroundColor)
   const [r, g, b] = bg.match(/\d+/g).map(Number)
-  check('운영 모드에서 「다시 편성하기」가 주 버튼이 아니다 (크림슨 채움이 아니다)',
+  check('운영 모드에서 「다시 편성」이 주 버튼이 아니다 (크림슨 채움이 아니다)',
     !(r === 165 && g === 0 && b === 52) && g > 200, bg)
 }
 check('그 자리에 변경 대응과 수동 배치가 올라온다',
@@ -554,7 +557,7 @@ await page.selectOption('[data-change-victim]', victim.value)
 await page.waitForTimeout(400)
 const preview = await page.locator('[data-change-bar]').innerText()
 check('취소 전에 두 정책의 결과를 미리 보여준다',
-  preview.includes('비워두면 —') && preview.includes('당기면 —'),
+  preview.includes('비워두면:') && preview.includes('당기면:'),
   preview.match(/비워두면[^\n]*/)?.[0] ?? '')
 
 await page.locator('[data-change-cancel]').click()
@@ -725,8 +728,8 @@ const colWidth = col =>
   page.$eval(`[data-portal-table] th[data-portal-col="${col}"]`, el => Math.round(el.getBoundingClientRect().width))
 
 check('한 쪽에 100명까지 나온다', (await rowCount()) === 100, `${await rowCount()}줄`)
-check('이동줄이 1–100 / 467 이다',
-  (await page.locator('[data-portal-prev]').locator('xpath=../..').innerText()).replace(/\s+/g, ' ').includes('1–100 / 467'))
+check('이동줄이 1~100 / 467 이다',
+  (await page.locator('[data-portal-prev]').locator('xpath=../..').innerText()).replace(/\s+/g, ' ').includes('1~100 / 467'))
 check('정렬 전에는 어느 열도 세워져 있지 않다', (await sortState('name')) === 'none')
 
 /** 첫 칸은 아바타·이름·번호가 겹쳐 있다 — 사람을 가리키는 것은 두 번째 줄(이름)이다 */
@@ -962,8 +965,8 @@ check('① 이 같은 SPA 의 라우트 칩이다', (await page.locator('[data-n
 const hasLogo = fs.existsSync(path.join(import.meta.dirname, '../dist/brand/lg-ci-lockup.jpg'))
 check(hasLogo ? '로고가 있으면 CI 시그니처가 뜬다' : '로고가 없으면 마크 자리를 접는다',
   (await page.locator('[data-brand-lockup]').getAttribute('data-brand-lockup')) === (hasLogo ? 'logo' : 'text'))
-check('제품명이 「면접 관리 시스템」이다',
-  (await page.locator('[data-brand-lockup]').innerText()).includes('면접 관리 시스템'))
+check('제품명이 「면접 AX」다',
+  (await page.locator('[data-brand-lockup]').innerText()).includes('면접 AX'))
 /* 페이지를 오가도 이동줄이 같은 자리 — 헤더가 상단에 고정된다 */
 check('헤더가 상단에 고정된다 (sticky)',
   await page.$eval('header', el => getComputedStyle(el).position) === 'sticky')
@@ -1061,6 +1064,37 @@ check('포털에서는 ① 이 현재 단계다',
   await p2.waitForSelector('[data-admin-step="1"]')
   check('취합파일 없이 읽고 있다는 것을 알려준다',
     (await p2.locator('[data-uploader-hint="info"]').innerText()).includes('취합파일 없이'))
+  await ctx.close()
+}
+
+// ---------- 8-a. 「샘플 데이터 업로드」 — 엑셀이 손에 없어도 편성까지 간다 ----------
+/* 함께 배포하는 팀 회신 8개(public/sample/)를 담당자가 끌어다 놓은 것과 **같은 길**로 넣는다.
+   디스크 이름은 ASCII 인데 올릴 때 한글 이름을 붙이는 것이 핵심이다 —
+   팀 이름을 파일명에서 뽑으므로(core/resolve) 이름이 안 살아나면 팀이 통째로 사라진다. */
+{
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 1000 } })
+  await seenTours(ctx)
+  const p3 = await ctx.newPage()
+  await p3.goto(`${BASE}/#/admin`, { waitUntil: 'networkidle' })
+  await p3.locator('[data-admin-source="excel"]').click()
+  await p3.waitForSelector('[data-uploader-sample]', { timeout: 20_000 })
+  check('엑셀이 없으면 「샘플 데이터 업로드」를 권한다',
+    (await p3.locator('[data-uploader-sample]').count()) === 1)
+
+  await p3.locator('[data-uploader-sample]').click()
+  await p3.waitForSelector('text=대상 60명', { timeout: 60_000 })
+  check('샘플만으로 실제 자료와 같은 대상 60명이 잡힌다',
+    (await p3.locator('header').first().innerText()).includes('대상 60명'))
+  check('샘플이 한글 파일명으로 복원된다 (팀 이름을 파일명에서 뽑는다)',
+    (await p3.locator('[data-tour="upload"] [title]').first().innerText()).startsWith('희망지원자_'))
+  check('파일이 올라오면 샘플 버튼은 물러난다',
+    (await p3.locator('[data-uploader-sample]').count()) === 0)
+
+  await p3.locator('aside [data-run-schedule]').click()
+  await p3.waitForSelector('[data-admin-slot-card]', { timeout: 60_000 })
+  check('샘플로도 60명이 편성된다',
+    (await p3.locator('[data-admin-slot-card]').count()) === 60,
+    `${await p3.locator('[data-admin-slot-card]').count()}명`)
   await ctx.close()
 }
 

@@ -32,6 +32,14 @@ const VISIBLE_FIELDS: readonly (readonly [string, string])[] = [
 ]
 const REIDENTIFYING = new Set(['최종학력_학교명', '최종학력_졸업일'])
 
+/** "2026-08-03T08:00:12" → "8월 3일 08:00". 담당자가 읽는 자리에 ISO 를 그대로 두지 않는다 */
+function draftedAt(iso: string): string {
+  const d = new Date(iso)
+  if (Number.isNaN(d.getTime())) return iso            // 못 읽으면 원문 — 지어내지 않는다
+  const p2 = (n: number) => String(n).padStart(2, '0')
+  return `${d.getMonth() + 1}월 ${d.getDate()}일 ${p2(d.getHours())}:${p2(d.getMinutes())}`
+}
+
 /* 카드 한 장. 세로 flex 로 두는 이유 — 두 단으로 설 때 단끼리 아래끝을 맞추려면
    카드 안에 늘어나는 자리(질문 초안의 빈 상태 · 노트의 입력칸)가 있어야 한다. */
 function WorkspaceSection({
@@ -129,7 +137,7 @@ export function MeetingWorkspace({ placed: p, result, links, masked }: MeetingWo
     ].join('\n')
     void navigator.clipboard.writeText(text).then(
       () => setCopied(true),
-      () => setError('클립보드에 복사하지 못했습니다. 번호를 직접 선택해 복사해 주세요.')
+      () => setError('클립보드에 복사하지 못했습니다. 화면의 번호를 직접 선택해 복사하시면 됩니다.')
     )
   }
 
@@ -254,9 +262,9 @@ export function MeetingWorkspace({ placed: p, result, links, masked }: MeetingWo
                 <div className="portal-copy flex-1 whitespace-pre-wrap rounded-md bg-surface p-4 text-[11px] leading-relaxed">
                   {questions.body}
                 </div>
-                <div className="tnum mt-2 text-[11px] text-muted">
-                  {questions.model} · {questions.created_at}
-                </div>
+                {/* 쓰는 모델 이름은 적지 않는다 — 담당자에게 필요한 것은 "언제 만든 초안인가"
+                    뿐이고, 내부 구현(모델·제공사)을 화면에 밝히지 않는 것은 도움말 챗봇과 같은 규칙이다 */}
+                <div className="tnum mt-2 text-[11px] text-muted">{draftedAt(questions.created_at)} 생성</div>
               </>
             ) : (
               <div className="flex flex-1 flex-col items-center justify-center rounded-md border border-dashed border-line-strong px-4 py-6 text-center">
@@ -303,7 +311,7 @@ export function MeetingWorkspace({ placed: p, result, links, masked }: MeetingWo
             onChange={event => setDraft(event.target.value)}
             rows={7}
             maxLength={4000}
-            placeholder="지원자의 답변과 후속 확인 사항을 기록하세요."
+            placeholder="지원자의 답변과 후속 확인 사항을 기록합니다."
             className="mt-1.5 max-h-[560px] min-h-40 w-full flex-1 resize-y rounded-md border border-line-strong bg-white px-3 py-2.5 text-[11px] leading-relaxed focus-visible:border-crimson focus-visible:outline-none"
           />
           {memos.length > 0 && (

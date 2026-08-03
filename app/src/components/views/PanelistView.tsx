@@ -42,7 +42,7 @@ export function PanelistView({ result, blocks, links, masked }: Props) {
           <span className="tnum">{longest}</span>세션
         </span>
         <span className="text-muted">
-          교대 주기 {result.cfg.rotateEvery}세션은 표시용입니다 — 제약으로 강제되지 않습니다 (A-06)
+          교대 주기 {result.cfg.rotateEvery}세션은 표시용입니다. 제약으로 강제되지 않습니다 (A-06)
         </span>
       </div>
 

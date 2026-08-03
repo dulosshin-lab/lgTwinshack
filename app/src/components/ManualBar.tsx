@@ -46,13 +46,13 @@ export function ManualBar({ m, movedNames }: { m: M; movedNames: string[] }) {
         <div className="portal-copy border-t border-line px-4 py-2 text-[11px]">
           <span className="text-muted">이동: </span>
           {movedNames.join(', ')}
-          <span className="ml-1 text-[10px] text-muted">— 통보한 지원자면 재통보가 필요하다</span>
+          <span className="ml-1 text-[10px] text-muted">· 통보한 지원자라면 재통보가 필요합니다</span>
         </div>
       )}
 
       {m.reject && (
         <div className="border-t border-error bg-error-soft px-4 py-3 text-[11px] text-error">
-          <b>이동할 수 없다.</b>
+          <b>이동할 수 없습니다.</b>
           <ul className="mt-0.5 list-inside list-disc">
             {m.reject.map((x, i) => (
               <li key={i}>{x}</li>
@@ -66,7 +66,7 @@ export function ManualBar({ m, movedNames }: { m: M; movedNames: string[] }) {
 
       {m.warn && (
         <div className="border-t border-warning bg-warning-soft px-4 py-3 text-[11px] text-warning">
-          <b className="text-ink">이동했다. 다만</b> {m.warn.join(' · ')}
+          <span className="text-ink">이동했습니다. 다만</span> {m.warn.join(' · ')}
           <button className="ml-2 underline decoration-dotted" onClick={m.clearMsg}>
             닫기
           </button>
@@ -109,7 +109,7 @@ export function ManualBar({ m, movedNames }: { m: M; movedNames: string[] }) {
                 setLabel('')
               }}
             >
-              현재 배치 저장
+              버전 저장
             </Button>
           </div>
 
@@ -137,7 +137,7 @@ export function ManualBar({ m, movedNames }: { m: M; movedNames: string[] }) {
               )}
             </div>
             {m.moves.length === 0 ? (
-              <p className="text-[10px] text-muted">아직 옮긴 기록이 없다.</p>
+              <p className="text-[10px] text-muted">아직 옮긴 기록이 없습니다.</p>
             ) : (
               <ul className="max-h-40 space-y-0.5 overflow-y-auto">
                 {m.moves.map(x => (
@@ -157,7 +157,7 @@ export function ManualBar({ m, movedNames }: { m: M; movedNames: string[] }) {
           </div>
 
           {m.versions.length === 0 ? (
-            <p className="mt-2 text-[10px] text-muted">저장된 버전이 없다.</p>
+            <p className="mt-2 text-[10px] text-muted">저장된 버전이 없습니다.</p>
           ) : (
             <ul className="mt-1.5 space-y-1">
               {m.versions.map(v => (

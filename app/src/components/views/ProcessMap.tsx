@@ -24,8 +24,8 @@ const LINE = '#dddddd'
 const SURFACE = '#fafafa'
 const CRIMSON = '#a50034'
 const CRIMSON_SOFT = '#fff1f5'
-const SUCCESS = '#13795b'
-const SUCCESS_SOFT = '#eaf7f1'
+const NEUTRAL = '#4a4a4a'
+const NEUTRAL_SOFT = '#f0f0f0'
 const ERROR = '#b42318'
 
 const BOX_H = 92
@@ -33,7 +33,7 @@ const BOX_H = 92
 function Markers({ ns }: { ns: string }) {
   return (
     <defs>
-      {([['m', MUTED], ['c', CRIMSON], ['s', SUCCESS], ['e', ERROR]] as const).map(([k, color]) => (
+      {([['m', MUTED], ['c', CRIMSON], ['n', NEUTRAL], ['e', ERROR]] as const).map(([k, color]) => (
         <marker
           key={k} id={`${ns}-${k}`} viewBox="0 0 10 10" refX="9" refY="5"
           markerWidth="6" markerHeight="6" orient="auto-start-reverse"
@@ -97,7 +97,7 @@ function Arrow({
   )
 }
 
-/** 상자 아래 한 줄짜리 꼬리표 — 페인포인트(붉은색) / 좋아진 점(초록) */
+/** 상자 아래 한 줄짜리 꼬리표 — 페인포인트(붉은색) / 좋아진 점(회색) */
 function Tag({ col, span = 1, y, text, tone }: { col: number; span?: number; y: number; text: string; tone: string }) {
   const w = span * COL + (span - 1) * GAP
   return (
@@ -137,19 +137,19 @@ function AsIs() {
         fill="none" stroke={ERROR} strokeWidth={1.8} strokeDasharray="5 4" markerEnd="url(#as-e)"
       />
       <text x={(cx(0) + cx(3)) / 2} y={40} fontSize={11} fontWeight={700} fill={ERROR} textAnchor="middle">
-        지원자 추가·취소가 생기면 — 처음부터 다시
+        지원자 추가·취소가 생기면 처음부터 다시
       </text>
 
-      <Stage col={0} y={boxY} steps="① ②" title="명단을 만들어 돌린다" sub="HR 이 엑셀로 정리해 각 조직에 배포" />
-      <Stage col={1} y={boxY} steps="③" title="회신을 기다린다" sub="각 조직이 면접 담당자를 골라 회신" />
-      <Stage col={2} y={boxY} steps="④ ⑤" title="사람이 수기로 배정한다" sub="회신을 취합해 조·요일·시간대를 판단" />
+      <Stage col={0} y={boxY} steps="① ②" title="명단 작성 · 배포" sub="HR 이 엑셀로 정리해 각 조직에 전달" />
+      <Stage col={1} y={boxY} steps="③" title="회신 대기" sub="각 조직이 면접 담당자를 골라 회신" />
+      <Stage col={2} y={boxY} steps="④ ⑤" title="수기 배정" sub="회신을 취합해 조·요일·시간대를 판단" />
       <Stage col={3} y={boxY} steps="결과" title="면접 일정표" sub="요일 × 시간대 × 조" />
 
       <Arrow from={0} to={1} y={mid} label="Excel · Email" marker="as-m" />
       <Arrow from={1} to={2} y={mid} label="Excel 회신" marker="as-m" />
       <Arrow from={2} to={3} y={mid} label="수기 판단" marker="as-m" />
 
-      <Tag col={1} y={190} text="지연 — 회신 대기" tone={ERROR} />
+      <Tag col={1} y={190} text="회신 대기로 지연" tone={ERROR} />
       <Tag col={2} y={190} text="취합 혼선 · 오류 · 재작업" tone={ERROR} />
       <text x={cx(0)} y={190} fontSize={11} fill={MUTED} textAnchor="middle">
         전 과정 수작업 · 담당자 경험에 의존
@@ -157,7 +157,7 @@ function AsIs() {
 
       <line x1={M} y1={206} x2={W - M} y2={206} stroke={LINE} />
       <text x={M} y={222} fontSize={11} fill={MUTED}>
-        넘길 때마다 파일이 새로 만들어집니다 — 누락과 버전 혼선이 여기서 납니다.
+        넘길 때마다 파일이 새로 만들어집니다. 누락과 버전 혼선이 여기서 발생합니다.
       </text>
     </svg>
   )
@@ -195,45 +195,45 @@ function ToBe({ showHeader = true }: { showHeader?: boolean }) {
       {/* 되돌아가는 거리가 한 칸뿐이다 — AS-IS 의 긴 화살표와 대비된다 */}
       <path
         d={`M${cx(3)},${boxY - 10} V46 H${cx(2)} V${boxY - 6}`}
-        fill="none" stroke={SUCCESS} strokeWidth={1.8} strokeDasharray="5 4" markerEnd="url(#tb-s)"
+        fill="none" stroke={NEUTRAL} strokeWidth={1.8} strokeDasharray="5 4" markerEnd="url(#tb-n)"
       />
-      <text x={(cx(2) + cx(3)) / 2} y={40} fontSize={11} fontWeight={700} fill={SUCCESS} textAnchor="middle">
-        변동이 생기면 — 여기만 다시
+      <text x={(cx(2) + cx(3)) / 2} y={40} fontSize={11} fontWeight={700} fill={NEUTRAL} textAnchor="middle">
+        변동이 생기면 여기만 다시
       </text>
 
       {/* 앞의 두 칸이 한 칸으로 합쳐진다 */}
       <Stage
         col={0} span={2} y={boxY}
         steps="① ② ③ ④ 가 사라집니다"
-        title="팀이 직접 신청한다"
+        title="팀이 직접 신청"
         sub="지원자 검색 · 면접관 지정 · 취합까지 한 화면에서"
         fill={CRIMSON_SOFT} stroke={CRIMSON} strokeWidth={2} stepColor={CRIMSON}
       />
       <Stage
         col={2} y={boxY}
         steps="⑤"
-        title="자동으로 편성된다"
+        title="자동 편성"
         sub="제약 ①② 위반 0건 · 초 단위"
         fill={CRIMSON_SOFT} stroke={CRIMSON} strokeWidth={2} stepColor={CRIMSON}
       />
       <Stage
         col={3} y={boxY}
         steps="결과"
-        title="역할별로 전달된다"
+        title="역할별 전달"
         sub="지원자 · 면접팀 · 면접관"
-        fill={SUCCESS_SOFT} stroke={SUCCESS} strokeWidth={2} stepColor={SUCCESS}
+        fill={NEUTRAL_SOFT} stroke={NEUTRAL} strokeWidth={2} stepColor={NEUTRAL}
       />
 
       <Arrow from={0} span={2} to={2} y={mid} marker="tb-c" tone={CRIMSON} />
-      <Arrow from={2} to={3} y={mid} marker="tb-s" tone={SUCCESS} />
+      <Arrow from={2} to={3} y={mid} marker="tb-n" tone={NEUTRAL} />
 
-      <Tag col={0} span={2} y={190} text="회신을 기다릴 일이 없습니다" tone={SUCCESS} />
-      <Tag col={2} y={190} text="사람이 판단하지 않습니다" tone={SUCCESS} />
-      <Tag col={3} y={190} text="다시 가공하지 않습니다" tone={SUCCESS} />
+      <Tag col={0} span={2} y={190} text="회신을 기다릴 일이 없습니다" tone={NEUTRAL} />
+      <Tag col={2} y={190} text="사람이 판단하지 않습니다" tone={NEUTRAL} />
+      <Tag col={3} y={190} text="다시 가공하지 않습니다" tone={NEUTRAL} />
 
       <line x1={M} y1={206} x2={W - M} y2={206} stroke={LINE} />
       <text x={M} y={222} fontSize={11} fill={MUTED}>
-        같은 앱 안에서 끝납니다 — 지원자 정보가 담당자 PC 를 벗어나지 않습니다.
+        같은 앱 안에서 끝납니다. 지원자 정보가 담당자 PC 를 벗어나지 않습니다.
       </text>
     </svg>
   )

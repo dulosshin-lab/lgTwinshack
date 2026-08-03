@@ -58,8 +58,8 @@ export function Warnings({ meta, state, masked }: Props) {
   if (state.shortfall)
     items.push(
       <Banner key="short" tone="warn" title="목표 일수 미달성">
-        목표 {state.shortfall.target}일을 넣었지만 결과는 {state.shortfall.actual}일입니다. 목표 일수는 상한이 아니라
-        하한이라 그리디가 더 긴 일정을 쓸 수 있습니다.
+        목표 {state.shortfall.target}일로 지정했으나 결과는 {state.shortfall.actual}일입니다. 목표 일수는 상한이 아니라
+        하한이므로 편성 결과가 더 길어질 수 있습니다.
       </Banner>
     )
 
@@ -69,7 +69,7 @@ export function Warnings({ meta, state, masked }: Props) {
       <Banner key="unplaced" tone="stop" title={`미배정 ${unplaced.length}명`}>
         {unplaced.map(a => `${nameOf(a.name, masked)}(${a.edu}·${a.teams.join('·')})`).join(', ')}
         <div className="mt-0.5">
-          ④ 첫 타임 회피를 hard 로 두면 공석을 허용하므로 미배정이 날 수 있습니다. soft 로 낮추거나 조 수를 늘리세요.
+          ④ 첫 타임 회피를 hard 로 두면 공석을 허용하므로 미배정이 발생할 수 있습니다. soft 로 낮추거나 조 수를 늘리면 해소됩니다.
         </div>
       </Banner>
     )
@@ -79,7 +79,7 @@ export function Warnings({ meta, state, masked }: Props) {
       <Banner key="failed" tone="stop" title={`파싱 실패 ${meta.failed_files.length}건`}>
         {meta.failed_files.map(f => (
           <div key={f.file}>
-            · {f.file} — {f.error}
+            · {f.file}: {f.error}
           </div>
         ))}
         나머지 파일은 그대로 편성했습니다.
@@ -89,12 +89,12 @@ export function Warnings({ meta, state, masked }: Props) {
   const guessed = meta?.warnings.filter(w => w.includes('값 패턴으로 추정')) ?? []
   if (guessed.length)
     items.push(
-      <Banner key="guess" tone="warn" title={`면접관 컬럼을 값 패턴으로 추정 ${guessed.length}건 — 사람 확인 필요`}>
+      <Banner key="guess" tone="warn" title={`면접관 컬럼을 값 패턴으로 추정 ${guessed.length}건 · 확인 필요`}>
         {guessed.map(w => (
           <div key={w}>· {w}</div>
         ))}
         <div className="mt-0.5">
-          과거 학과명을 면접관으로 오인한 적이 있습니다. 해당 팀의 면접관 명단이 맞는지 확인하세요.
+          과거 학과명을 면접관으로 오인한 사례가 있습니다. 해당 팀의 면접관 명단이 맞는지 확인이 필요합니다.
         </div>
       </Banner>
     )

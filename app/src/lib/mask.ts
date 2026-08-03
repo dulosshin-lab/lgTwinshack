@@ -1,6 +1,6 @@
 /* 개인정보 마스킹 — 화면 공유·인쇄 시 켠다. 편성 결과 자체는 바뀌지 않는다. */
 export function maskName(name: string | null | undefined): string {
-  if (!name) return '—'
+  if (!name) return '없음'
   const s = String(name)
   if (s.length <= 1) return s
   if (s.length === 2) return s[0] + '*'
@@ -13,5 +13,5 @@ export function maskId(id: number | string): string {
 }
 
 export function nameOf(name: string | null | undefined, masked: boolean): string {
-  return masked ? maskName(name) : (name ?? '—')
+  return masked ? maskName(name) : (name ?? '없음')
 }

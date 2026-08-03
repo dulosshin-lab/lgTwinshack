@@ -3,7 +3,7 @@ import { UploadCloud, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Spinner } from '@/components/ui/spinner'
 import { cn } from '@/lib/utils'
-import { deleteFile, saveFile } from '@/io/files'
+import { deleteFile, fetchSampleFiles, saveFile } from '@/io/files'
 import { invalidate, nowIso } from '@/io/dataset'
 import { importSubmission } from '@/io/submissions'
 
@@ -32,12 +32,12 @@ function sourceHint(files: string[]): { tone: 'warn' | 'info'; text: string } | 
   if (!teams)
     return {
       tone: 'warn',
-      text: '희망지원자 파일이 없습니다. 면접관·팀 정보가 그 파일에만 있어 편성할 짝이 없습니다.',
+      text: '희망지원자 파일이 없습니다. 면접관과 팀 정보는 이 파일에만 있어 편성을 시작할 수 없습니다.',
     }
   if (!master)
     return {
       tone: 'info',
-      text: `취합파일 없이 회신 ${teams}개에서 지원자 정보를 읽고 있습니다. 취합파일을 올리면 상세 정보가 붙습니다.`,
+      text: `취합파일 없이 회신 ${teams}개에서 지원자 정보를 읽고 있습니다. 취합파일을 올리면 지원자 상세 정보가 함께 표시됩니다.`,
     }
   return null
 }
@@ -68,14 +68,32 @@ export function Uploader({ files, onDone }: Props) {
           ok.push(await saveFile(f, nowIso()))
         }
       } catch (e) {
-        bad.push(`${f.name} — ${e instanceof Error ? e.message : String(e)}`)
+        bad.push(`${f.name}: ${e instanceof Error ? e.message : String(e)}`)
       }
     }
     setBusy(false)
-    setMsg([ok.length ? `${ok.length}개 저장` : '', ...bad].filter(Boolean).join(' · '))
+    setMsg([ok.length ? `${ok.length}개를 저장했습니다` : '', ...bad].filter(Boolean).join(' · '))
     if (ok.length) {
       invalidate()
       onDone()
+    }
+  }
+
+  /* 「샘플 데이터 업로드」 — 엑셀이 없어도 편성을 끝까지 볼 수 있게 한다.
+     받아 온 파일을 take() 에 그대로 넘긴다: 담당자가 끌어다 놓았을 때와 **같은 길**이라
+     여기서 되는 것은 실제 파일로도 된다. */
+  async function takeSample() {
+    setBusy(true)
+    setMsg(null)
+    try {
+      const list = await fetchSampleFiles()
+      const dt = new DataTransfer()
+      list.forEach(f => dt.items.add(f))
+      setBusy(false)
+      await take(dt.files)
+    } catch (e) {
+      setBusy(false)
+      setMsg(e instanceof Error ? e.message : String(e))
     }
   }
 
@@ -111,7 +129,10 @@ export function Uploader({ files, onDone }: Props) {
         </span>
         <div className="min-w-0 flex-1 text-[11px] font-bold leading-tight">
           엑셀 파일
-          <div className="portal-copy mt-0.5 text-[11px] font-normal text-muted">취합파일과 희망지원자 파일을 놓으세요.</div>
+          <div className="portal-copy mt-0.5 text-[11px] font-normal text-muted">
+            취합파일과 희망지원자 파일을 놓으세요.
+            {files.length === 0 && ' 지금 엑셀이 없으시면 샘플 데이터로 먼저 확인해 보실 수 있습니다.'}
+          </div>
         </div>
         <Button
           variant="outline"
@@ -122,6 +143,19 @@ export function Uploader({ files, onDone }: Props) {
         >
           {busy ? <><Spinner className="size-3" />업로드 중…</> : '파일 선택'}
         </Button>
+        {/* 엑셀이 없을 때만 권한다 — 이미 올린 담당자에게 샘플을 들이밀면 실제 자료를 덮을까 망설이게 된다 */}
+        {files.length === 0 && (
+          <Button
+            variant="outline"
+            size="sm"
+            className="h-8 min-h-0 shrink-0"
+            data-uploader-sample
+            disabled={busy}
+            onClick={() => void takeSample()}
+          >
+            샘플 데이터 업로드
+          </Button>
+        )}
         <input
           ref={input}
           type="file"

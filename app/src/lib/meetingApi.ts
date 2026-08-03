@@ -40,14 +40,14 @@ export async function saveMeetingMemo(draft: MemoDraft): Promise<readonly Memo[]
   /* 서버가 하던 검증을 그대로 남긴다 — 그 지원자의 면접관이 아닌 사람의 메모는 받지 않는다.
      로컬이라 우회할 수는 있지만, 오타로 엉뚱한 이름이 저장되는 것을 막아준다. */
   const app = await findApp(draft.id)
-  if (app === null) throw new Error(`없는 지원자 — ${draft.id}`)
-  if (!app.interviewers.includes(interviewer)) throw new Error(`${app.name} 의 면접관이 아닙니다 — ${interviewer}`)
+  if (app === null) throw new Error(`없는 지원자입니다: ${draft.id}`)
+  if (!app.interviewers.includes(interviewer)) throw new Error(`${app.name} 의 면접관이 아닙니다: ${interviewer}`)
 
   return putMemo(draft.id, interviewer, draft.body.slice(0, 4000), nowIso())
 }
 
 export async function generateMeetingQuestions(applicantId: number, force: boolean): Promise<Questions> {
   const app = await findApp(applicantId)
-  if (app === null) throw new Error(`없는 지원자 — ${applicantId}`)
+  if (app === null) throw new Error(`없는 지원자입니다: ${applicantId}`)
   return makeQuestions(app, nowIso(), force)
 }

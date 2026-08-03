@@ -30,7 +30,7 @@ function ivLines(p: Placed): string[] {
   if (!pairs.length) return p.teams
   const byTeam = new Map<string, string[]>()
   for (const { t, n } of pairs) byTeam.set(t, [...(byTeam.get(t) ?? []), n])
-  return [...byTeam.entries()].map(([t, ns]) => `${t} — ${ns.join(', ')}`)
+  return [...byTeam.entries()].map(([t, ns]) => `${t}: ${ns.join(', ')}`)
 }
 
 function RoomSheet({ result, day, room, links, masked }: {
@@ -70,7 +70,7 @@ function RoomSheet({ result, day, room, links, masked }: {
             <tr key={p.app.id} className="break-inside-avoid">
               <td className={`${cellCls} tabular-nums`}>{result.times[p.slot]?.label ?? `세션 ${p.slot + 1}`}</td>
               <td className={cellCls}>
-                <b>{nameOf(p.app.name, masked)}</b>
+                {nameOf(p.app.name, masked)}
                 <span className="ml-1 text-muted">{p.edu}</span>
               </td>
               <td className={cellCls}>
@@ -147,7 +147,7 @@ export function PrintSheets({ result, links, masked, onClose }: Props) {
         <div className="min-w-0 flex-1">
           <div className="text-[13px] font-bold">인쇄용 진행표</div>
           <p className="portal-copy mt-0.5 text-[11px] text-muted">
-            방별 진행표 {roomSheets.length}장 · 위원 개인표 {interviewers.length}장 — 보이는 그대로 A4 로 나갑니다.
+            방별 진행표 {roomSheets.length}장과 위원 개인표 {interviewers.length}장입니다. 화면에 보이는 그대로 A4 로 인쇄됩니다.
             {masked ? ' 개인정보 마스킹이 적용된 상태입니다.' : ' 마스킹을 켜면 인쇄물에도 적용됩니다.'}
           </p>
         </div>

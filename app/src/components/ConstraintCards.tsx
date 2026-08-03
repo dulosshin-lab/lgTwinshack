@@ -4,10 +4,10 @@ import { HelpTip } from '@/components/ui/help-tip'
 import { cn } from '@/lib/utils'
 
 const RULES = [
-  { key: 'r1', rank: '①', name: '학력 분리', kind: '하드', why: '시간축에서 학사·석사·박사가 섞이지 않는다' },
-  { key: 'r2', rank: '②', name: '면접관 중복', kind: '하드', why: '같은 팀·같은 면접관이 같은 시간대에 둘 이상일 수 없다' },
-  { key: 'r3', rank: '③', name: '동일 팀 연속', kind: '소프트', why: 'Webex 입·퇴장을 줄인다 (비용 30)' },
-  { key: 'r4', rank: '④', name: '첫 타임 회피', kind: '소프트', why: '오전·오후 첫 타임은 수요 적은 조부터 (비용 22)' },
+  { key: 'r1', rank: '①', name: '학력 분리', kind: '하드', why: '시간축에서 학사·석사·박사를 섞지 않습니다' },
+  { key: 'r2', rank: '②', name: '면접관 중복', kind: '하드', why: '같은 팀·같은 면접관은 같은 시간대에 둘 이상 배정되지 않습니다' },
+  { key: 'r3', rank: '③', name: '동일 팀 연속', kind: '소프트', why: 'Webex 입·퇴장 횟수를 줄입니다 (비용 30)' },
+  { key: 'r4', rank: '④', name: '첫 타임 회피', kind: '소프트', why: '오전·오후 첫 타임은 수요가 적은 조부터 채웁니다 (비용 22)' },
 ] as const
 
 /* 표를 스크롤해도 네 장이 따라온다.

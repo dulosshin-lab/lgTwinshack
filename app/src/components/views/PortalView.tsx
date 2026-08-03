@@ -279,13 +279,13 @@ export function PortalView({ role, onRoleChange, onNavigate }: PortalViewProps) 
       pending > 0 &&
       !confirm(
         `아직 「선택 중」인 팀이 ${pending}팀 있습니다.\n` +
-        '마감하면 그 팀은 더 이상 희망자를 고를 수 없습니다.\n\n마감할까요?',
+        '마감하면 그 팀은 더 이상 희망자를 고를 수 없습니다.\n\n마감하시겠습니까?',
       )
     ) return
 
     try {
       await p.closeCollection()
-      showToast('희망자 취합을 마감했습니다 — 이제 ② 일정 편성으로 넘어갑니다.')
+      showToast('희망자 취합을 마감했습니다. 이제 ② 일정 편성으로 넘어갑니다.')
     } catch (error) {
       showToast(error instanceof Error ? error.message : '마감하지 못했습니다.', true)
     }
@@ -294,7 +294,7 @@ export function PortalView({ role, onRoleChange, onNavigate }: PortalViewProps) 
   const onReopenCollection = async () => {
     try {
       await p.reopenCollection()
-      showToast('마감을 해제했습니다 — 고칠 팀은 「선택 다시 열기」를 눌러 주세요.')
+      showToast('마감을 해제했습니다. 고칠 팀은 「선택 다시 열기」를 누르면 됩니다.')
     } catch (error) {
       showToast(error instanceof Error ? error.message : '마감을 해제하지 못했습니다.', true)
     }
@@ -303,7 +303,7 @@ export function PortalView({ role, onRoleChange, onNavigate }: PortalViewProps) 
   if (p.loadError) {
     return (
       <div className="portal-panel px-5 py-12 text-center" role="alert">
-        <div className="text-[13px] font-bold text-error">데모를 시작하지 못했습니다</div>
+        <div className="text-[13px] font-bold text-error">화면을 시작하지 못했습니다</div>
         <p className="portal-copy mt-2 text-[11px] text-muted">{p.loadError}</p>
       </div>
     )
@@ -412,7 +412,7 @@ export function PortalView({ role, onRoleChange, onNavigate }: PortalViewProps) 
             <form className="flex min-h-0 flex-col" onSubmit={e => void onSave(e)}>
               <div className="flex items-center justify-between border-b border-line px-5 py-3">
                 <h2 id="portal-dialog-title" className="text-[13px] font-bold">
-                  {locked ? '지원자 상세' : '지원자 상세 및 면접 신청'}
+                  {locked ? '지원자 상세' : '지원자 상세 · 면접 신청'}
                 </h2>
                 <button
                   type="button"
@@ -461,8 +461,8 @@ export function PortalView({ role, onRoleChange, onNavigate }: PortalViewProps) 
                     <div className="mt-2 text-[11px] text-muted">
                       {/* 마감된 뒤에 「선택 다시 열기」를 가리키면 없는 문을 가리키는 셈이다 */}
                       {p.closed
-                        ? 'HR 이 희망자 취합을 마감했습니다 — 마감이 풀리면 다시 고칠 수 있습니다.'
-                        : '고칠 것이 있으면 목록 위 「선택 다시 열기」를 누르세요.'}
+                        ? 'HR 이 희망자 취합을 마감했습니다. 마감이 풀리면 다시 고칠 수 있습니다.'
+                        : '고칠 것이 있으면 목록 위 「선택 다시 열기」를 누릅니다.'}
                     </div>
                   </div>
                 ) : (
@@ -481,7 +481,7 @@ export function PortalView({ role, onRoleChange, onNavigate }: PortalViewProps) 
                           onChange={e => setIvText(e.target.value)}
                         />
                       </Field>
-                      <div className="mt-1 text-[11px] text-muted">여러 명이면 쉼표로 구분해 주세요.</div>
+                      <div className="mt-1 text-[11px] text-muted">여러 명이면 쉼표로 구분합니다.</div>
                       {formError && (
                         <div className="mt-1 text-[11px] font-bold text-error" data-portal-form-error role="alert">
                           {formError}
@@ -504,7 +504,7 @@ export function PortalView({ role, onRoleChange, onNavigate }: PortalViewProps) 
                   </Button>
                   {!locked && (
                     <Button type="submit" disabled={saving} data-portal-save>
-                      {saving ? '저장 중…' : myRequest(selected.id) ? '신청 내용 수정' : '면접 신청 저장'}
+                      {saving ? '저장 중…' : myRequest(selected.id) ? '신청 수정' : '신청 저장'}
                     </Button>
                   )}
                 </span>
@@ -663,9 +663,9 @@ function TeamScreen({ p, locked, onOpen, myRequest, onFinish, onReopen }: {
           <p className="portal-copy mt-1 text-[11px] leading-relaxed text-muted" data-portal-team-note>
             {/* 마감이면 왜 다시 열 수 없는지부터 말한다 — 잠긴 이유를 모른 채 버튼만 죽어 있으면 고장으로 읽힌다 */}
             {p.closed
-              ? 'HR 이 희망자 취합을 마감했습니다 — 목록은 읽기 전용이고, 마감이 풀릴 때까지 다시 열 수 없습니다.'
+              ? 'HR 이 희망자 취합을 마감했습니다. 목록은 읽기 전용이며, 마감이 풀릴 때까지 다시 열 수 없습니다.'
               : locked
-                ? '선택을 마쳤습니다 — 목록은 읽기 전용입니다. 고칠 것이 있으면 「선택 다시 열기」를 누르세요.'
+                ? '선택을 마쳤습니다. 목록은 읽기 전용입니다. 고칠 것이 있으면 「선택 다시 열기」를 누릅니다.'
                 : `HR 이 전달한 지원자 ${nf(p.published.count)}명 중 면접할 희망자를 고르고 면접관을 지정합니다.`}
           </p>
         </div>
@@ -827,7 +827,7 @@ function TeamScreen({ p, locked, onOpen, myRequest, onFinish, onReopen }: {
                 </table>
               </div>
               <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line px-4 py-2.5 text-[11px] text-muted">
-                <span className="tnum">{p.start + 1}–{p.start + p.visible.length} / {nf(p.filtered.length)}</span>
+                <span className="tnum">{p.start + 1}~{p.start + p.visible.length} / {nf(p.filtered.length)}</span>
                 <span className="flex items-center gap-2">
                   <Button variant="outline" size="sm" disabled={p.page === 1} data-portal-prev onClick={() => p.setPage(p.page - 1)}>
                     이전
@@ -842,7 +842,7 @@ function TeamScreen({ p, locked, onOpen, myRequest, onFinish, onReopen }: {
           ) : (
             <div className="px-5 py-12 text-center">
               <div className="text-[13px] font-bold">조건에 맞는 지원자가 없습니다</div>
-              <p className="mt-1 text-[11px] text-muted">필터를 줄이거나 검색어를 바꿔 보세요.</p>
+              <p className="mt-1 text-[11px] text-muted">필터를 줄이거나 검색어를 바꾸면 다시 표시됩니다.</p>
               <Button variant="outline" size="sm" className="mt-4" onClick={p.resetFilters}>필터 초기화</Button>
             </div>
           )}
@@ -886,7 +886,7 @@ function Th({ col, label, sort, onSort, onResizeStart, onResizeReset }: {
         <button
           type="button"
           data-portal-sort={col}
-          title={`${label} 기준으로 정렬 (다시 누르면 역순, 한 번 더 누르면 해제)`}
+          title={`${label} 기준 정렬 · 다시 누르면 역순 · 한 번 더 누르면 해제`}
           onClick={() => onSort(col)}
           className="flex w-full items-center gap-1 text-left text-[10px] font-bold text-muted hover:text-ink"
         >
@@ -950,7 +950,7 @@ function CandidateRow({ candidate, p, extras, locked, request, onOpen }: {
         </span>
       </Td>
       <Td>
-        <span className="font-bold">{candidate.educationLevel}</span>
+        <span>{candidate.educationLevel}</span>
         <span className="block text-[10px] text-muted">{candidate.major}</span>
       </Td>
       <Td>{candidate.appliedRole}</Td>
@@ -962,7 +962,7 @@ function CandidateRow({ candidate, p, extras, locked, request, onOpen }: {
               {gpa.major && <span className="tnum block text-[10px] text-muted">전공 {gpa.major}</span>}
             </>
           ) : (
-            <span className="text-faint">—</span>
+            <span className="text-faint">없음</span>
           )}
         </Td>
       )}
@@ -974,14 +974,14 @@ function CandidateRow({ candidate, p, extras, locked, request, onOpen }: {
               {lang2 && <span className="block text-[10px] text-muted">{lang2}</span>}
             </>
           ) : (
-            <span className="text-faint">—</span>
+            <span className="text-faint">없음</span>
           )}
         </Td>
       )}
       <Td>
         {candidate.awards.length ? (
           <>
-            <span className="font-bold">{candidate.awards[0]}</span>
+            <span>{candidate.awards[0]}</span>
             {candidate.awards.length > 1 && (
               <span className="block text-[10px] text-muted">외 {candidate.awards.length - 1}건</span>
             )}
@@ -1082,28 +1082,28 @@ function HrScreen({ p, upload, onPickFile, onLoadSample, onPublish, onClose, onR
           {/* 빈 상태에서는 "무엇을 올리면 되는가" 를 한 줄로 먼저 말한다 */}
           {empty && (
             <div className="text-[13px] font-bold" data-portal-roster-empty>
-              아직 명단이 없습니다 — 취합파일.xlsx 를 올려 주세요
+              아직 명단이 없습니다. 취합파일.xlsx 를 올려 주세요.
             </div>
           )}
           <p className={cn('portal-copy text-[11px] leading-relaxed text-muted', empty && 'mt-1.5')}>
             취합파일.xlsx 를 그대로 올리면 지원자 명단이 됩니다. 파일은 이 브라우저 안에서만 읽고
             서버로는 아무것도 보내지 않습니다. 새 명단을 올리면 전달 상태가 처음으로 돌아갑니다.
-            {empty && ' 먼저 둘러보시려면 「샘플 명단 업로드」를 누르세요 — 익명 지원자 명단이 올라갑니다.'}
+            {empty && ' 먼저 둘러보시려면 「샘플 명단 업로드」를 누르면 익명 지원자 명단이 올라갑니다.'}
           </p>
           {upload && (
             <div className="mt-3 rounded-md border border-line bg-surface p-3" data-portal-upload-result>
               <div className="text-[13px] font-bold">
-                {upload.file} — 지원자 {nf(upload.count)}명을 읽었습니다
+                {upload.file} · 지원자 {nf(upload.count)}명을 읽었습니다
               </div>
               <ul className="mt-1.5 space-y-1">
                 {upload.warnings > 0 && (
                   <li className="text-[11px] text-warning">
-                    경고 {nf(upload.warnings)}건 — 중복된 지원자 번호는 먼저 나온 행을 씁니다
+                    경고 {nf(upload.warnings)}건: 중복된 지원자 번호는 먼저 나온 행을 씁니다
                   </li>
                 )}
                 {upload.dropped > 0 && (
                   <li className="text-[11px] text-muted">
-                    이전 신청 {nf(upload.dropped)}건을 정리했습니다 — 새 명단에 없는 지원자입니다
+                    이전 신청 {nf(upload.dropped)}건을 정리했습니다. 새 명단에 없는 지원자입니다.
                   </li>
                 )}
                 <li className="text-[11px] text-muted">
@@ -1126,9 +1126,9 @@ function HrScreen({ p, upload, onPickFile, onLoadSample, onPublish, onClose, onR
           <h2 id="publish-title" className="mt-1 text-[13px] font-bold">각 조직에 전달</h2>
           <p className="portal-copy mt-1 text-[11px] leading-relaxed text-muted">
             {p.published
-              ? '각 팀이 우리 팀 희망자를 고르고 있습니다. 아래 현황이 실시간으로 갱신됩니다.'
+              ? '각 팀이 면접할 희망자를 고르고 있습니다. 아래 현황이 실시간으로 갱신됩니다.'
               : empty
-                ? '전달할 명단이 없습니다 — 1단계에서 명단을 먼저 올려 주세요.'
+                ? '전달할 명단이 없습니다. 1단계에서 명단을 먼저 올려 주세요.'
                 : '전달하기 전에는 팀 화면에 지원자 목록이 보이지 않습니다.'}
           </p>
         </div>
@@ -1269,11 +1269,11 @@ function HrScreen({ p, upload, onPickFile, onLoadSample, onPublish, onClose, onR
           <h2 id="close-title" className="mt-1 text-[13px] font-bold">희망자 취합 마감</h2>
           <p className="portal-copy mt-1 text-[11px] leading-relaxed text-muted">
             {p.closed
-              ? '취합을 마감했습니다 — 모든 팀의 선택이 잠겼습니다. 이제 ② 편성에서 면접 일정을 만듭니다.'
+              ? '취합을 마감했습니다. 모든 팀의 선택이 잠겼습니다. 이제 ② 편성에서 면접 일정을 만듭니다.'
               : !p.published
-                ? '아직 전달 전입니다 — 2단계에서 각 조직에 먼저 전달해 주세요.'
+                ? '아직 전달 전입니다. 2단계에서 각 조직에 먼저 전달합니다.'
                 : p.requests.length === 0
-                  ? '아직 신청이 한 건도 없습니다 — 팀들이 희망자를 고르면 마감할 수 있습니다.'
+                  ? '아직 신청이 한 건도 없습니다. 팀이 희망자를 고르면 마감할 수 있습니다.'
                   : '누르면 모든 팀의 선택이 잠기고, 더 이상 희망자를 고칠 수 없습니다.'}
           </p>
         </div>

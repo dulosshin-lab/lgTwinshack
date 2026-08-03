@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Menu } from 'lucide-react'
 import { Sched, type Cfg, type Payload } from '@/core/schedule'
 import { Button } from '@/components/ui/button'
@@ -87,6 +87,21 @@ const readSource = (): Source | null => {
   return v === 'portal' || v === 'excel' ? v : null
 }
 
+/* 다섯 작업 화면(①~⑤)의 머리글은 같은 문장으로 끝난다 —
+   막혔을 때 갈 곳이 화면마다 다르면 그것은 안내가 아니라 미로다. */
+const HELP_LINE =
+  '화면 사용법은 상단 「안내」에서 순서대로 볼 수 있고, 궁금한 점은 우측 하단 도움말 챗봇에 물어보시면 됩니다.'
+
+/** 페이지 머리 설명 — 앞 덩어리는 누가 무엇을 하는 화면인가, 뒷 덩어리는 막혔을 때 갈 곳 */
+function PageIntro({ children }: { children: ReactNode }) {
+  return (
+    <>
+      {children}
+      <span className="mt-1 block">{HELP_LINE}</span>
+    </>
+  )
+}
+
 /** 간사 화면에서 아직 자료가 없을 때 — 왼쪽 1단계에서 무엇을 고를지부터 말한다 */
 function EmptyState({ source }: { source: Source }) {
   return (
@@ -97,11 +112,11 @@ function EmptyState({ source }: { source: Source }) {
           <>
             ① 희망자 취합에서 각 팀이 희망자를 고르면 여기에 바로 잡힙니다.
             <br />
-            엑셀로 진행하시려면 왼쪽 <strong>1단계</strong>에서 「희망지원자 엑셀 업로드」를 고르세요.
+            엑셀로 진행하시려면 왼쪽 1단계에서 「희망지원자 엑셀 업로드」를 고르시면 됩니다.
           </>
         ) : (
           <>
-            왼쪽 <strong>1단계</strong>에 취합파일과 희망지원자 엑셀을 끌어다 놓으세요.
+            왼쪽 1단계에 취합파일과 희망지원자 엑셀을 끌어다 놓으시면 됩니다.
             <br />
             신청 포털에서 내보낸 .json 을 놓아도 됩니다.
           </>
@@ -120,8 +135,7 @@ function ReadyState({ payload, onRun }: { payload: Payload; onRun: () => void })
         지원자 {payload.apps.length}명 · 신청 {payload.meta.requests_matched}건을 읽었습니다
       </div>
       <p className="portal-copy mt-2 text-[11px] text-muted">
-        왼쪽 <strong>2~4단계</strong>(일정 · 표 크기 · 제약)를 확인한 뒤{' '}
-        <strong>편성하기</strong>를 누르면 표가 만들어집니다.
+        왼쪽 2~4단계(일정 · 표 크기 · 제약)를 확인한 뒤 「편성하기」를 누르면 표가 만들어집니다.
       </p>
       <Button className="mt-5" size="lg" onClick={onRun}>
         편성하기
@@ -158,7 +172,7 @@ function RerunDialog({ busy, onSave, onGo, onCancel }: {
         className="portal-panel relative w-full max-w-[520px] overflow-hidden bg-white shadow-xl outline-none"
       >
         <div className="border-b border-line px-5 py-3">
-          <h2 id="rerun-title" className="text-[13px] font-bold">바꾼 설정으로 다시 편성합니다</h2>
+          <h2 id="rerun-title" className="text-[13px] font-bold">바꾼 설정으로 다시 편성</h2>
         </div>
         <div className="px-5 py-4">
           <ul className="space-y-2">
@@ -172,13 +186,13 @@ function RerunDialog({ busy, onSave, onGo, onCancel }: {
             <li className="portal-copy flex gap-2 text-[11px] leading-relaxed">
               <span aria-hidden="true" className="mt-[3px] shrink-0 text-warning">!</span>
               <span>
-                사라지는 것은 <strong>손으로 옮긴 배치</strong>와 <strong>아직 확정하지 않은 자리</strong>입니다.
+                사라지는 것은 손으로 옮긴 배치와 아직 확정하지 않은 자리입니다.
                 새 설정으로 자동 편성이 다시 돌기 때문입니다.
               </span>
             </li>
           </ul>
           <p className="portal-copy mt-3 rounded-md bg-surface px-3 py-2 text-[11px] leading-relaxed text-muted">
-            지금 표를 남겨 두고 싶으면 「저장하고 계속」을 누르세요 — 수동 재배치의 「현재 배치 저장」과
+            지금 표를 남겨 두려면 「저장하고 계속」을 누릅니다. 수동 재배치의 「버전 저장」과
             같은 자리에 버전으로 남아 언제든 복원할 수 있습니다.
           </p>
         </div>
@@ -425,7 +439,7 @@ export default function App() {
     return (
       <PortalShell
         route={route}
-        title="면접 관리 시스템"
+        title="면접 AX"
         description="면접 전 과정의 이해관계자별 화면"
         context="Demo mode"
         role={role}
@@ -447,9 +461,19 @@ export default function App() {
         route={route}
         title={portalRole === 'hr' ? '면접 희망자 취합 · 각 조직 전달' : '면접 희망 지원자 찾기'}
         description={
-          portalRole === 'hr'
-            ? 'HR 담당자가 지원자 명단을 올려 각 조직에 전달하고, 팀별 희망자 선택 현황을 실시간으로 확인합니다.'
-            : '팀 담당자가 우리 팀이 면접할 희망자를 고르고 면접관을 지정합니다. 완료 시 「희망자 선택 완료」를 눌러 주시면 HR 에 선택 완료 알림이 갑니다.'
+          portalRole === 'hr' ? (
+            <PageIntro>
+              HR 담당자가 보는 화면입니다. 지원자 명단 엑셀을 올려 각 조직에 전달하고, 팀별 희망자
+              선택 현황을 실시간으로 확인한 뒤 「희망자 취합 마감」으로 전 팀의 선택을 잠급니다.
+              올린 명단은 이 브라우저 안에서만 읽습니다.
+            </PageIntro>
+          ) : (
+            <PageIntro>
+              팀 담당자가 보는 화면입니다. HR 이 전달한 지원자 목록에서 우리 팀이 면접할 희망자를
+              고르고 면접관을 지정합니다. 다 고른 뒤 「희망자 선택 완료」를 누르면 HR 화면의 팀별
+              현황에 곧바로 반영됩니다.
+            </PageIntro>
+          )
         }
         role={role}
         onRoleChange={pickRole}
@@ -462,25 +486,48 @@ export default function App() {
     )
   }
 
-  /* 설명 한 줄은 **누가 · 무엇을** 이 드러나야 한다 — 역할별로 화면이 갈리므로
-     처음 들어온 담당자가 "여기가 내 화면인가" 를 이 줄에서 판단한다.
+  /* 설명은 **누가 · 무엇을 · 막히면 어디를** 세 가지가 드러나야 한다 — 역할별로 화면이 갈리므로
+     처음 들어온 담당자가 "여기가 내 화면인가" 를 이 자리에서 판단한다.
      되는 것만 적는다(HomeView 의 features 와 같은 규칙). */
   const page = {
     applicant: {
       title: '나의 면접 일정',
-      description: '지원자가 본인 면접의 일시·조와 입장 정보만 확인합니다. 다른 지원자의 정보는 보이지 않습니다.',
+      description: (
+        <PageIntro>
+          지원자가 보는 화면입니다. 본인 면접의 날짜·시간·조와 참여 팀을 확인하고, 온라인 면접방에
+          바로 입장합니다. 다른 지원자의 정보는 보이지 않습니다.
+        </PageIntro>
+      ),
     },
     team: {
       title: '면접관팀 일정',
-      description: '팀 담당자가 우리 팀이 들어가는 면접과 연속 입장 블록을 확인하고 CSV 로 받습니다.',
+      description: (
+        <PageIntro>
+          팀 담당자와 면접관이 보는 화면입니다. 우리 팀이 참여하는 면접 건수와 연속 입장 블록을
+          확인하고, 블록마다 Webex 면접방으로 입장합니다. 아래 시간표는 우리 팀 일정만 진하게
+          보여 줍니다.
+        </PageIntro>
+      ),
     },
     interview: {
       title: '면접 진행 워크스페이스',
-      description: '면접위원이 오늘 볼 지원자 정보와 질문 초안·면접 노트를 한 화면에서 다룹니다.',
+      description: (
+        <PageIntro>
+          면접 당일 면접관이 보는 화면입니다. 오늘 맡은 면접을 고르면 지원자 정보와 접속 정보가 한
+          화면에 열리고, 질문 초안을 만들고 면접 노트를 기록합니다. 생년월일·성별·국적·병역·학점과
+          어학 정보는 이 화면에 표시하지 않습니다.
+        </PageIntro>
+      ),
     },
     admin: {
       title: '전체 면접 일정 운영',
-      description: 'HR 간사가 1~4단계로 편성표를 만들고, 통보 뒤 생기는 변경(취소·추가·면접관 교체)을 처리합니다.',
+      description: (
+        <PageIntro>
+          HR 간사가 보는 화면입니다. 왼쪽 1~4단계에서 자료·일정·표 크기·제약을 정해 편성표를 만들고,
+          제약 위반과 미배정을 확인한 뒤 필요한 자리는 손으로 옮깁니다. 통보 뒤 생기는 취소·추가·면접관
+          교체도 이 화면에서 처리합니다.
+        </PageIntro>
+      ),
     },
   }[route]
 
@@ -631,11 +678,15 @@ export default function App() {
               data-admin-settings-sidebar
               aria-label="편성 단계"
               /* 헤더가 sticky 라 그 아래(88px)부터 붙는다.
-                 높이는 **레일이 처음부터 한 화면에 들어오도록** 잡았다 — 페이지 머리 아래
-                 185px 에서 시작하므로 12.5rem 을 덜어 낸다. 이 화면의 주 버튼(편성하기)이
-                 레일 맨 아래에 있어서, 스크롤해야 보이면 순서의 끝이 사라진다.
-                 단계 카드가 넘치면 레일 안쪽이 스크롤된다 — 그쪽이 낫다. */
-              className="portal-panel no-print flex max-h-[560px] flex-col overflow-hidden xl:sticky xl:top-[88px] xl:max-h-[calc(100dvh-12.5rem)]"
+                 높이는 **레일이 처음부터 한 화면에 들어오도록** 잡았다. 이 화면의 주 버튼
+                 (편성하기)이 레일 맨 아래에 있어서, 스크롤해야 보이면 순서의 끝이 사라진다.
+                 단계 카드가 넘치면 레일 안쪽이 스크롤된다 — 그쪽이 낫다.
+
+                 덜어 내는 값은 **레일이 시작하는 y 좌표보다 커야 한다** (bottom = top + (vh - 덜어낸값)).
+                 페이지 머리에 「안내·챗봇」 한 줄이 붙으면서 시작점이 185px → 225px 로 내려갔다.
+                 12.5rem(200px)으로는 아래가 넘쳐 끝단 검사가 잡았다. 15rem(240px)이면
+                 어떤 화면 높이에서도 bottom = vh - 15px 로 들어온다. */
+              className="portal-panel no-print flex max-h-[560px] flex-col overflow-hidden xl:sticky xl:top-[88px] xl:max-h-[calc(100dvh-15rem)]"
             >
               <div className="min-h-0 flex-1 space-y-2 overflow-y-auto bg-surface p-2">
                 {/* 편성 뒤에는 1~4단계가 이 한 장으로 접힌다 — 누르면 다시 펴진다.
@@ -668,7 +719,7 @@ export default function App() {
                       n={1}
                       title="자료"
                       note={source === 'portal' ? '① 신청' : '엑셀'}
-                      warn={noData && '편성할 자료가 아직 없습니다 — 여기서부터 시작하세요'}
+                      warn={noData && '편성할 자료가 아직 없습니다. 이 단계에서 시작합니다'}
                     >
                       <div role="radiogroup" aria-label="편성에 쓸 자료" className="grid gap-1.5">
                         <button
@@ -740,7 +791,7 @@ export default function App() {
                         >
                           ① 희망자 취합에서 각 팀이 희망자와 면접관을 지정하면 여기에 잡힙니다.
                           {/* 이미 엑셀로 가고 있는 사람에게 엑셀을 다시 권하지 않는다 */}
-                          {source === 'portal' && ' 지금은 「희망지원자 엑셀 업로드」로 진행하세요.'}
+                          {source === 'portal' && ' 지금은 「희망지원자 엑셀 업로드」로 진행합니다.'}
                         </p>
                       )}
 
@@ -774,7 +825,7 @@ export default function App() {
               <div className="border-t border-line bg-white p-3">
                 {dirty && (
                   <p className="portal-copy mb-2 rounded-md bg-warning-soft px-3 py-2 text-[11px] leading-snug text-warning">
-                    설정이 바뀌었습니다 — 다시 편성해야 표에 반영됩니다.
+                    설정이 바뀌었습니다. 다시 편성해야 표에 반영됩니다.
                   </p>
                 )}
                 <div className="flex gap-2">
@@ -790,7 +841,7 @@ export default function App() {
                     disabled={!payload}
                     onClick={onRunClick}
                   >
-                    {applied ? (dirty ? '변경한 설정으로 다시 편성' : '다시 편성하기') : '편성하기'}
+                    {applied ? (dirty ? '바꾼 설정으로 편성' : '다시 편성') : '편성하기'}
                   </Button>
                   <Button data-admin-reset variant="outline" size="lg" className="shrink-0" onClick={resetAll}>
                     리셋
@@ -854,7 +905,7 @@ export default function App() {
             <p className="portal-copy mt-2 text-[11px] text-muted">
               {payload
                 ? 'HR 간사 화면에서 1~4단계를 확인하고 「편성하기」를 누르면 여기에 일정이 나타납니다.'
-                : 'HR 간사 화면에서 자료를 고르거나 신청 포털에서 신청을 받으세요.'}
+                : 'HR 간사 화면에서 자료를 고르거나 ① 희망자 취합에서 신청을 받으면 편성을 시작할 수 있습니다.'}
             </p>
             <Button className="mt-4" onClick={() => navigate('admin')}>
               HR 간사 화면 열기

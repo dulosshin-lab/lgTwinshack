@@ -22,8 +22,8 @@ import { nowIso } from '@/io/dataset'
 export type CancelPolicy = 'hold' | 'pull'
 
 export const POLICY_LABEL: Record<CancelPolicy, string> = {
-  hold: '자리를 비워둔다',
-  pull: '뒤를 당긴다',
+  hold: '자리 비우기',
+  pull: '뒤 당기기',
 }
 
 interface Persist {
@@ -55,13 +55,13 @@ export function useChange(payload: Payload | null, cfg: Cfg) {
   useEffect(() => {
     void db.getChange<Persist>()
       .then(v => v && setS({ ...EMPTY, ...v }))
-      .catch(() => setNote('저장된 변경 이력을 읽지 못했다'))
+      .catch(() => setNote('저장된 변경 이력을 읽지 못했습니다'))
       .finally(() => setLoaded(true))
   }, [])
   useEffect(() => {
     if (!loaded) return
     if (first.current) { first.current = false; return }
-    void db.saveChange(s).catch(() => setNote('변경 이력을 저장하지 못했다 — 새로고침하면 사라진다'))
+    void db.saveChange(s).catch(() => setNote('변경 이력을 저장하지 못했습니다. 새로고침하면 사라집니다.'))
   }, [s, loaded])
 
   const patch = useCallback((p: Partial<Persist>) => setS(v => ({ ...v, ...p })), [])
@@ -119,7 +119,7 @@ export function useChange(payload: Payload | null, cfg: Cfg) {
 
   const confirmDay = useCallback((result: Result, day: number) => {
     const pins = snapshotDay(result, day)
-    if (!pins.length) { setNote(`${day + 1}일차에 배치된 면접이 없다`); return }
+    if (!pins.length) { setNote(`${day + 1}일차에 배치된 면접이 없습니다`); return }
     const at = nowIso()
     setS(v => ({
       ...v,
@@ -153,7 +153,7 @@ export function useChange(payload: Payload | null, cfg: Cfg) {
   const cancel = useCallback((result: Result, id: number, reason: CancelReason) => {
     const p = result.placed.find(x => x.app.id === id) ?? null
     const from = p ?? apps.find(a => a.id === id)
-    if (!from) { setNote(`대상에 없는 지원자다 — #${id}`); return }
+    if (!from) { setNote(`대상에 없는 지원자입니다: #${id}`); return }
     const c: Cancel = {
       id,
       name: 'app' in from ? from.app.name : (from as Applicant).name,
@@ -233,8 +233,8 @@ export function useChange(payload: Payload | null, cfg: Cfg) {
       setS(v => ({ ...v, ivBlocks: [...v.ivBlocks, block], swaps: [...v.swaps, ...plan.swaps] }))
       if (plan.stuck.length) {
         setNote(
-          `${b.interviewer} 대신 들어갈 사람이 없는 면접이 ${plan.stuck.length}건 있다 — ` +
-          `그 면접만 시간을 옮기거나 팀 명부에 면접관을 더 등록해야 한다`,
+          `${b.interviewer} 대신 들어갈 사람이 없는 면접이 ${plan.stuck.length}건 있습니다. ` +
+          `그 면접만 시간을 옮기거나 팀 명부에 면접관을 더 등록해 주세요.`,
         )
       }
       return plan

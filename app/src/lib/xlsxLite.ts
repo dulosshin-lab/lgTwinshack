@@ -30,7 +30,7 @@ function centralDirectory(view: DataView<ArrayBuffer>): ZipEntry[] {
   for (let i = len - 22; i >= Math.max(0, len - 22 - 0xffff); i--) {
     if (view.getUint32(i, true) === SIG_EOCD) { eocd = i; break }
   }
-  if (eocd < 0) throw new Error('엑셀(.xlsx) 파일이 아닙니다 — zip 구조를 찾지 못했습니다')
+  if (eocd < 0) throw new Error('엑셀(.xlsx) 파일이 아닙니다. zip 구조를 찾지 못했습니다')
 
   const count = view.getUint16(eocd + 10, true)
   let p = view.getUint32(eocd + 16, true) // central directory 시작
@@ -55,14 +55,14 @@ function centralDirectory(view: DataView<ArrayBuffer>): ZipEntry[] {
 async function extract(view: DataView<ArrayBuffer>, entry: ZipEntry): Promise<string> {
   // local header 의 name/extra 길이는 central directory 와 다를 수 있어 직접 읽는다
   const p = entry.localOffset
-  if (view.getUint32(p, true) !== SIG_LOC) throw new Error(`zip 항목이 깨졌습니다 — ${entry.name}`)
+  if (view.getUint32(p, true) !== SIG_LOC) throw new Error(`zip 항목이 깨졌습니다: ${entry.name}`)
   const nameLen = view.getUint16(p + 26, true)
   const extraLen = view.getUint16(p + 28, true)
   const start = p + 30 + nameLen + extraLen
   const bytes = new Uint8Array(view.buffer, view.byteOffset + start, entry.compressedSize)
 
   if (entry.method === 0) return new TextDecoder('utf-8').decode(bytes)
-  if (entry.method !== 8) throw new Error(`지원하지 않는 압축 방식(${entry.method}) — ${entry.name}`)
+  if (entry.method !== 8) throw new Error(`지원하지 않는 압축 방식(${entry.method})입니다: ${entry.name}`)
 
   const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'))
   return new Response(stream).text()

@@ -32,3 +32,9 @@ docs/
 evidence/
 .omo/
 *lg-ci-lockup*
+
+# 이 저장소의 산출물이 아닌 것 — git add -A 로 딸려 들어가는 사고를 막는다
+#  · lg-hr-interview-console 은 별도 트랙(50MB). 여기서 관리하지 않는다
+#  · app/undefined 는 깨진 스크립트가 남긴 스크린샷 찌꺼기다
+lg-hr-interview-console/
+app/undefined/

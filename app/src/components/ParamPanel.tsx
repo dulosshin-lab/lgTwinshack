@@ -175,7 +175,7 @@ export function ParamPanel({ cfg, set, min, rooms, links, onLink }: Props) {
           label="최소 일수"
           hint={
             (min !== 0 ? `물리적 하한 ${min.days}일 (${min.team} ${min.requests}건 ÷ ${min.sessions}세션). ` : '') +
-            '0 = 자동. 늘리는 것만 됩니다 — 자동 일수 +1 을 넣으면 재배정용 예비일이 생깁니다.'
+            '0 은 자동입니다. 늘리는 것만 반영됩니다. 자동 일수 +1 을 넣으면 재배정용 예비일이 생깁니다.'
           }
         >
           <div className="flex gap-1">
@@ -191,7 +191,7 @@ export function ParamPanel({ cfg, set, min, rooms, links, onLink }: Props) {
             </Button>
           </div>
         </Row>
-        <Row label="주말 건너뛰기" hint="공휴일은 미처리 (A-10)">
+        <Row label="주말 건너뛰기" hint="공휴일은 처리하지 않습니다 (A-10)">
           <label className="flex min-h-7 cursor-pointer items-center justify-end">
             <Switch checked={cfg.skipWeekend} onCheckedChange={v => set({ skipWeekend: v })} />
           </label>
@@ -221,7 +221,7 @@ export function ParamPanel({ cfg, set, min, rooms, links, onLink }: Props) {
           ))}
         </div>
         <p className="portal-copy mb-1 truncate text-[10px] leading-relaxed text-muted">
-          {size ? `${size.label} — ${size.hint}` : '직접 지정한 크기입니다'}
+          {size ? `${size.label} · ${size.hint}` : '직접 지정한 크기입니다'}
           {/* 조를 늘려도 이 값 밑으로는 안 내려간다는 것을 여기서 한 번 더 말한다 */}
           {min !== 0 && ` · 소요일 하한 ${min.days}일`}
         </p>
@@ -314,7 +314,7 @@ export function ParamPanel({ cfg, set, min, rooms, links, onLink }: Props) {
       </StepCard>
 
       <StepCard data-admin-step="4" data-param-constraints n={4} title="제약" note={constraintSummary}>
-        <Row label="① 학력 분리" hint="하드 — 시간축에서 학력을 섞지 않는다">
+        <Row label="① 학력 분리" hint="하드 제약입니다. 시간축에서 학력을 섞지 않습니다">
           <label className="flex min-h-7 cursor-pointer items-center justify-end">
             <Switch checked={cfg.separateEdu} onCheckedChange={v => set({ separateEdu: v })} />
           </label>
@@ -330,12 +330,12 @@ export function ParamPanel({ cfg, set, min, rooms, links, onLink }: Props) {
             <option value="day">날짜</option>
           </Select>
         </Row>
-        <Row label="② 면접관 중복 검사" hint="하드 — 개인 단위">
+        <Row label="② 면접관 중복 검사" hint="하드 제약입니다. 개인 단위로 검사합니다">
           <label className="flex min-h-7 cursor-pointer items-center justify-end">
             <Switch checked={cfg.checkInterviewer} onCheckedChange={v => set({ checkInterviewer: v })} />
           </label>
         </Row>
-        <Row label="④ 첫 타임 회피" hint="hard 는 공석을 허용해 미배정이 날 수 있다">
+        <Row label="④ 첫 타임 회피" hint="hard 는 공석을 허용하므로 미배정이 발생할 수 있습니다">
           <Select
             className="h-7 px-2 text-[11px]"
             value={cfg.avoidFirstSlot}

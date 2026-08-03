@@ -29,7 +29,7 @@ export function parseTeam(sheet: Sheet, known?: Set<string>): ParseResult {
        화면이 이 문구('값 패턴으로 추정')로 별도 배너를 띄운다. 옛 파서는 헤더에 '면접관' 이
        없기만 하면 이 배너를 띄웠지만, 이제는 값까지 수상할 때만 띄운다. */
     if (iv.looksLikeNames === false)
-      warnings.push(`면접관 컬럼을 값 패턴으로 추정 (헤더 "${iv.header}") — 값이 사람 이름 형태가 아닙니다`)
+      warnings.push(`면접관 컬럼을 값 패턴으로 추정 (헤더 "${iv.header}") · 값이 사람 이름 형태가 아닙니다`)
   }
 
   const keyCol = cmap.get(KEY)!

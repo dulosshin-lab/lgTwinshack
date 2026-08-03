@@ -162,7 +162,7 @@ export function diffOf(
 
 /** "3일차 2세션 1조" — 명단과 CSV 가 같은 문구를 쓰게 한다 */
 export function coordLabel(c: Coord | null): string {
-  return c ? `${c.day + 1}일차 ${c.slot + 1}세션 ${c.room + 1}조` : '—'
+  return c ? `${c.day + 1}일차 ${c.slot + 1}세션 ${c.room + 1}조` : '없음'
 }
 
 /** 한 줄 요약. 심사위원이 읽는 문장이 이것이다 */

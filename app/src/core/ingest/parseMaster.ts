@@ -73,7 +73,7 @@ export function mergeAsMaster(sheets: readonly Sheet[]): ParsedMaster {
       one = parseMaster(sheet)
     } catch (e) {
       // 한 장이 마스터 모양이 아니어도 나머지는 계속 간다 — 회신 파일은 팀마다 서식이 다르다
-      warnings.push(`[${sheet.name}] 지원자 정보를 읽지 못했습니다 — ${e instanceof Error ? e.message : String(e)}`)
+      warnings.push(`[${sheet.name}] 지원자 정보를 읽지 못했습니다: ${e instanceof Error ? e.message : String(e)}`)
       continue
     }
     for (const [aid, row] of one.rows) if (!rows.has(aid)) rows.set(aid, row)

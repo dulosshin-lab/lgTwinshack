@@ -7,7 +7,9 @@ import { ROLE_LABEL, ROLE_STEPS, type ViewRole } from '@/lib/role'
 interface PortalShellProps {
   readonly route: RouteKey
   readonly title: string
-  readonly description: string
+  /* 한 줄로 끝나지 않는다 — 「누가 · 무엇을 · 막히면 어디를」 세 가지가 들어가므로
+     App 이 두 덩어리로 나눠 넘길 수 있게 ReactNode 로 받는다 */
+  readonly description: ReactNode
   readonly context?: ReactNode
   readonly actions?: ReactNode
   /** 「안내」 버튼 — 이동줄 바로 옆에 둔다. 한 번 닫아도 다시 볼 수 있어야 한다 */
@@ -95,7 +97,7 @@ function BrandLockup({ onHome }: { onHome: () => void }) {
       href={ROUTES.home}
       onClick={e => { e.preventDefault(); onHome() }}
       className="flex min-h-12 shrink-0 items-center rounded-sm"
-      aria-label="면접 관리 시스템 홈"
+      aria-label="면접 AX 홈"
       data-brand-lockup={logo ? 'logo' : 'text'}
     >
       {logo && (
@@ -112,8 +114,8 @@ function BrandLockup({ onHome }: { onHome: () => void }) {
         </span>
       )}
       <span className={cn('hidden sm:block', logo ? 'border-l border-line pl-4' : 'pl-1')}>
-        <span className="block text-[13px] font-bold tracking-[-0.02em]">면접 관리 시스템</span>
-        <span className="mt-0.5 block text-[11px] text-muted">Interview Management System</span>
+        <span className="block text-[13px] font-bold tracking-[-0.02em]">면접 AX</span>
+        <span className="mt-0.5 block text-[11px] text-muted">Interview AX</span>
       </span>
     </a>
   )
@@ -225,12 +227,21 @@ export function PortalShell({
       <footer className="no-print mt-14 border-t border-line bg-white">
         <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-5 sm:px-6">
           <div className="min-w-0">
-            <div className="text-[13px] font-bold tracking-[-0.02em]">면접 관리 시스템</div>
-            <div className="mt-0.5 text-[11px] text-muted">LG전자 HR팀 면접관리 AX · Interview Management System</div>
+            <div className="text-[13px] font-bold tracking-[-0.02em]">면접 AX</div>
+            <div className="mt-0.5 text-[11px] text-muted">LG전자 HR팀 · Interview AX</div>
           </div>
-          <p className="portal-copy text-[11px] leading-relaxed text-muted">
-            서버 없는 정적 웹앱 — 지원자 정보는 이 브라우저를 떠나지 않습니다 · 데모 데이터는 전부 가상값입니다
-          </p>
+          <div className="min-w-0">
+            <p className="portal-copy text-[11px] leading-relaxed text-muted">
+              서버 없는 정적 웹앱 · 지원자 정보는 이 브라우저를 떠나지 않습니다 · 데모 데이터는 전부 가상값입니다
+            </p>
+            {/* 문의처는 화면에 답이 없을 때 갈 곳이다 — 「안내」·챗봇 다음의 마지막 창구라 푸터에 둔다 */}
+            <p className="portal-copy mt-1 text-[11px] leading-relaxed text-muted">
+              문의:{' '}
+              <a href="mailto:woobina@gmail.com" className="font-bold text-crimson underline underline-offset-2">
+                woobina@gmail.com
+              </a>
+            </p>
+          </div>
         </div>
       </footer>
       )}

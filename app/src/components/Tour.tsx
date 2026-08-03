@@ -113,7 +113,7 @@ function Intro({ ctl }: { ctl: TourCtl }) {
         </div>
         <div className="flex flex-wrap items-center gap-2 border-t border-line bg-surface px-5 py-3">
           <span className="text-[11px] text-muted">
-            {ctl.page.steps.length}단계 · 언제든 상단 「안내」로 다시 볼 수 있습니다
+            {ctl.page.steps.length}단계를 순서대로 짚어 드립니다 · 상단 「안내」로 다시 볼 수 있습니다
           </span>
           <span className="ml-auto flex gap-2">
             <Button size="sm" variant="outline" onClick={ctl.close} data-tour-skip>
@@ -346,7 +346,7 @@ export function TourButton({ ctl, className }: { ctl: TourCtl; className?: strin
     <button
       onClick={ctl.open}
       data-tour-open
-      aria-label="이 화면 안내 다시 보기"
+      aria-label="이 화면 사용법 안내"
       className={cn(
         'flex min-h-10 items-center gap-1.5 rounded-md border border-line bg-white px-3 text-[11px] font-bold text-muted',
         'transition-colors hover:border-line-strong hover:text-ink',

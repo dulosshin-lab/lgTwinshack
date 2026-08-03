@@ -55,7 +55,7 @@ export function InterviewView({ result, links, masked }: InterviewViewProps) {
       <div className="portal-panel px-5 py-12 text-center">
         <Video aria-hidden="true" className="mx-auto text-muted" size={28} />
         <h2 className="mt-3 text-[18px] font-bold">면접관 일정이 없습니다</h2>
-        <p className="portal-copy mt-1 text-[11px] text-muted">편성 결과에서 면접관 배정을 확인해 주세요.</p>
+        <p className="portal-copy mt-1 text-[11px] text-muted">편성 결과에서 면접관 배정을 확인해 주시기 바랍니다.</p>
       </div>
     )
   }

@@ -54,10 +54,10 @@ export async function makeQuestions(app: Applicant, now: string, force = false):
       }),
     })
   } catch (e) {
-    throw new Error(`LLM 서버에 연결할 수 없습니다 — ${e instanceof Error ? e.message : String(e)}`)
+    throw new Error(`LLM 서버에 연결할 수 없습니다: ${e instanceof Error ? e.message : String(e)}`)
   }
 
-  if (!res.ok) throw new Error(`LLM 응답 오류 ${res.status} — ${(await res.text()).slice(0, 300)}`)
+  if (!res.ok) throw new Error(`LLM 응답 오류 ${res.status}: ${(await res.text()).slice(0, 300)}`)
 
   const data = (await res.json()) as { choices?: { message?: { content?: string } }[] }
   const body = (data.choices?.[0]?.message?.content ?? '').trim()

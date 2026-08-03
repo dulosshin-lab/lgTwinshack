@@ -83,7 +83,7 @@ export async function importAll(json: string): Promise<{ restored: Record<string
     throw new Error('백업 파일을 읽을 수 없습니다 (JSON 형식이 아닙니다)')
   }
   if (data.format !== FORMAT) throw new Error('이 앱의 백업 파일이 아닙니다')
-  if (data.version > VERSION) throw new Error(`더 새로운 버전의 백업입니다 (v${data.version}) — 앱을 최신으로 올려주세요`)
+  if (data.version > VERSION) throw new Error(`더 새로운 버전의 백업입니다 (v${data.version}). 앱을 최신 버전으로 올려 주세요`)
 
   const restored: Record<string, number> = {}
   for (const n of names) {

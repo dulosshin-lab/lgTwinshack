@@ -72,7 +72,7 @@ export function TeamView({ state, result, links, masked }: TeamViewProps) {
 
       <section className="portal-panel px-4 py-3">
         <span className="text-[11px] font-bold text-muted">참여 면접관</span>
-        <span className="portal-copy ml-3 text-[11px] font-bold">
+        <span className="portal-copy ml-3 text-[11px]">
           {interviewers.map(name => nameOf(name, masked)).join(' · ') || '배정 없음'}
         </span>
       </section>

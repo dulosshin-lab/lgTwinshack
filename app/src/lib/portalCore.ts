@@ -291,7 +291,7 @@ export function excelDate(value: unknown): unknown {
 export function candidatesFromGrid(grid: Grid): { candidates: PortalCandidate[]; warnings: string[] } {
   const rows = grid.rows || []
   const hr = findHeaderRow(rows)
-  if (hr < 0) throw new Error(`헤더 행('${KEY_COLUMN}')을 찾지 못했습니다 — 취합파일 형식인지 확인해 주세요`)
+  if (hr < 0) throw new Error(`헤더 행('${KEY_COLUMN}')을 찾지 못했습니다. 취합파일 형식인지 확인해 주세요`)
 
   const cols = new Map<string, number>()      // 컬럼명 → 열 번호 (첫 등장이 이긴다)
   rows[hr].forEach((v, c) => {
@@ -310,7 +310,7 @@ export function candidatesFromGrid(grid: Grid): { candidates: PortalCandidate[];
     const rawId = at(row, KEY_COLUMN)
     if (rawId === null || String(rawId).trim() === '') continue
     const id = String(rawId).trim()
-    if (seen.has(id)) { warnings.push(`중복 지원자 번호 ${id} — 먼저 나온 행을 씁니다`); continue }
+    if (seen.has(id)) { warnings.push(`지원자 번호 ${id} 가 중복입니다. 먼저 나온 행을 씁니다`); continue }
     seen.add(id)
 
     const attributes: Record<string, unknown> = {}

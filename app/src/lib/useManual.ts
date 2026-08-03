@@ -115,7 +115,7 @@ export function useManual(apps: Applicant[], cfg: Partial<Cfg>, auto: Result | n
       setWarn(null)
       /* 자리 교환 금지 (D-11) — 목적지가 비어 있지 않으면 아예 시도하지 않는다 */
       if (isOccupied(cur, to, mover.app.id)) {
-        setReject([`이미 배정된 자리다. 자리 교환은 하지 않는다 — 빈 칸이나 예비일로 옮긴다.`])
+        setReject([`이미 배정된 자리입니다. 자리 교환은 하지 않습니다. 빈 칸이나 예비일로 옮겨 주세요.`])
         return
       }
       const next = movePin(cur, mover.app.id, to)
@@ -134,7 +134,7 @@ export function useManual(apps: Applicant[], cfg: Partial<Cfg>, auto: Result | n
         .addMove(mover.app.id, { day: mover.day, slot: mover.slot, room: mover.room }, to, '', nowIso())
         .then(namedMoves)
         .then(setMoves)
-        .catch(e => setWarn(w => [...(w ?? []), `이동 로그를 남기지 못했다 — ${String(e)}`]))
+        .catch(e => setWarn(w => [...(w ?? []), `이동 로그를 남기지 못했습니다: ${String(e)}`]))
     },
     [apps, cfg, live, pins, baseSoft]
   )
@@ -166,7 +166,7 @@ export function useManual(apps: Applicant[], cfg: Partial<Cfg>, auto: Result | n
       try {
         const trimmed = label.trim().slice(0, 80)
         const pinned = pins ?? pinsOf(live)
-        if (!trimmed || !pinned.length) throw new Error('label 과 pinned 가 필요합니다')
+        if (!trimmed || !pinned.length) throw new Error('버전 이름과 배정된 자리가 필요합니다')
         await db.saveVersion(trimmed, note.slice(0, 500), cfg as Record<string, unknown>, pinned, nowIso())
         await loadVersions()
       } catch (e) {
@@ -185,13 +185,13 @@ export function useManual(apps: Applicant[], cfg: Partial<Cfg>, auto: Result | n
       setWarn(null)
       try {
         const d = await db.getVersion(id)
-        if (d === null) throw new Error(`없는 버전 — ${id}`)
+        if (d === null) throw new Error(`없는 버전입니다: ${id}`)
         const c = checkMove(apps, cfg, d.pinned as Pin[], baseSoft)
         if (!c.result) throw new Error(c.hard.join(' · '))
         setPins(d.pinned)
         setEdited(c.result)
         /* 복원본이 지금 파라미터와 안 맞으면 위반이 남는다. 조용히 넘기지 않는다. */
-        if (!c.ok) setWarn([`복원했지만 하드 위반이 남아 있다 — ${c.hard.join(' · ')}`])
+        if (!c.ok) setWarn([`복원했으나 하드 제약 위반이 남아 있습니다: ${c.hard.join(' · ')}`])
         else if (c.soft.length) setWarn(c.soft)
       } catch (e) {
         setReject([e instanceof Error ? e.message : String(e)])

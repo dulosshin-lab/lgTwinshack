@@ -135,7 +135,7 @@ export function ChangeBar({ ch, result, payload, masked }: Props) {
         count={`${ch.days.length}일 · ${ch.locked.size}명`}
       >
         <p className="text-[10px] leading-relaxed text-muted">
-          확정한 일자는 재편성에서 <b className="text-ink">절대 움직이지 않습니다</b>. 누른 그 순간의 자리를 그대로 붙듭니다.
+          확정한 일자는 재편성에서 <span className="text-ink">절대 움직이지 않습니다</span>. 누른 그 순간의 자리를 그대로 붙듭니다.
         </p>
         <div className="space-y-1">
           {days.map(d => {
@@ -231,8 +231,8 @@ export function ChangeBar({ ch, result, payload, masked }: Props) {
 
         {preview && (
           <div className="tnum rounded-md bg-surface px-2 py-1.5 text-[10px] text-muted">
-            {preview.hold && <div>비워두면 — 재통보 {preview.hold.moved}명 · {preview.hold.days}일</div>}
-            {preview.pull && <div>당기면 — 재통보 {preview.pull.moved}명 · {preview.pull.days}일</div>}
+            {preview.hold && <div>비워두면: 재통보 {preview.hold.moved}명 · {preview.hold.days}일</div>}
+            {preview.pull && <div>당기면: 재통보 {preview.pull.moved}명 · {preview.pull.days}일</div>}
           </div>
         )}
 
@@ -363,8 +363,8 @@ export function ChangeBar({ ch, result, payload, masked }: Props) {
               <Input className="h-9 text-[11px]" placeholder="사유" value={ivReason} onChange={e => setIvReason(e.target.value)} />
             </div>
             <div className="rounded-md bg-surface px-2 py-1.5 text-[10px] text-muted">
-              해당 면접 {hit.length}건 — 같은 팀 예비 면접관이 {pool.filter(m => m.name !== ivName).length}명 있습니다.
-              <b className="text-ink"> 시간은 그대로라 지원자 재통보는 필요 없습니다.</b>
+              해당 면접은 {hit.length}건입니다. 같은 팀 예비 면접관이 {pool.filter(m => m.name !== ivName).length}명 있습니다.
+              <span className="text-ink"> 시간은 그대로라 지원자 재통보는 필요 없습니다.</span>
             </div>
             <Button
               size="sm" className="w-full" disabled={!hit.length} data-change-ivblock
@@ -428,7 +428,7 @@ export function ChangeBar({ ch, result, payload, masked }: Props) {
           그 날 배정하지 않기
         </Button>
         <p className="text-[10px] leading-relaxed text-muted">
-          한 번 등록하면 다시 편성해도 그 자리로 가지 않습니다. 확정분은 예외입니다 — 먼저 확정을 푸세요.
+          한 번 등록하면 다시 편성해도 그 자리로 가지 않습니다. 확정분은 예외이며, 확정을 해제한 뒤부터 반영됩니다.
         </p>
 
         {ch.bans.length > 0 && (

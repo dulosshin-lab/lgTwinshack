@@ -49,8 +49,16 @@ export function NotifyPanel({ result, diff, baselineAt, stuck, links, masked, on
 
   return (
     <section className="portal-panel overflow-hidden" data-notify-panel aria-label="재통보 명단">
-      <div className="flex flex-wrap items-center gap-2 border-b border-line px-4 py-3">
-        <h2 className="text-[13px] font-bold">변경 결과</h2>
+      <div className="flex flex-wrap items-center gap-2 border-b border-warning bg-warning-soft px-4 py-3">
+        <span
+          aria-hidden="true"
+          className="flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full bg-warning text-[11px] leading-none font-bold text-white"
+        >
+          !
+        </span>
+        <h2 className="text-[13px] font-bold text-warning">
+          변경 결과<span className="sr-only">, 확인이 필요합니다</span>
+        </h2>
         {/* 이 한 줄이 요구서 KPI "재작업 횟수 — 변경당 재편성 최소화" 다 */}
         <span data-notify-headline className="text-[13px]">
           <b className="tnum text-crimson">{diff.total}명 중 {diff.applicants.length}명만</b>
@@ -61,9 +69,9 @@ export function NotifyPanel({ result, diff, baselineAt, stuck, links, masked, on
 
       {stuck.length > 0 && (
         <div className="border-b border-warning bg-warning-soft px-4 py-2 text-[11px] text-warning">
-          <b className="text-ink">불가로 등록했는데 옮길 자리를 못 찾은 면접 {stuck.length}건</b> —{' '}
+          <b className="text-ink">불가로 등록했는데 옮길 자리를 못 찾은 면접 {stuck.length}건</b>:{' '}
           {stuck.slice(0, 3).map(p => nameOf(p.app.name, masked)).join(', ')}
-          {stuck.length > 3 && ` 외 ${stuck.length - 3}명`}. 날짜를 늘리거나 불가를 푸세요.
+          {stuck.length > 3 && ` 외 ${stuck.length - 3}명`}. 면접 일자를 늘리거나 불가 설정을 해제하면 배정할 수 있습니다.
         </div>
       )}
 
@@ -129,7 +137,7 @@ export function NotifyPanel({ result, diff, baselineAt, stuck, links, masked, on
 
       <div className="flex items-center gap-2 border-t border-line bg-surface px-4 py-2">
         <span className="text-[10px] text-muted">
-          연락을 마쳤으면 기준을 옮기세요 — 다음 변경부터 다시 셉니다.
+          연락을 마친 뒤 기준을 옮기면 다음 변경부터 다시 셉니다.
         </span>
         <Button size="sm" variant="outline" className="ml-auto" onClick={onNotified}>
           재통보 완료

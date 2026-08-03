@@ -29,7 +29,7 @@ export function BackupDialog({ onClose, onDone }: Props) {
     try {
       setMsg(await fn())
     } catch (e) {
-      setMsg(`${label} 실패 — ${e instanceof Error ? e.message : String(e)}`)
+      setMsg(`${label} 실패: ${e instanceof Error ? e.message : String(e)}`)
     } finally {
       setBusy(false)
     }
@@ -54,8 +54,8 @@ export function BackupDialog({ onClose, onDone }: Props) {
 
         <div className="px-5 py-4">
           <p className="portal-copy text-[11px] leading-relaxed text-muted">
-            엑셀·메모·버전이 이 브라우저에만 있습니다. 브라우저 데이터를 지우면 같이 사라지니
-            정기적으로 내려받아 두세요.
+            엑셀·메모·버전은 이 브라우저에만 저장됩니다. 브라우저 데이터를 지우면 함께 사라지므로
+            정기적으로 내려받아 보관합니다.
           </p>
           <div className="mt-3 flex flex-wrap gap-2">
             <Button
@@ -87,7 +87,7 @@ export function BackupDialog({ onClose, onDone }: Props) {
                 void run('가져오기', async () => {
                   const { restored } = await importAll(await f.text())
                   onDone()
-                  return '복원했습니다 — ' + Object.entries(restored).map(([k, n]) => `${k} ${n}건`).join(' · ')
+                  return '복원했습니다: ' + Object.entries(restored).map(([k, n]) => `${k} ${n}건`).join(' · ')
                 })
               }}
             />

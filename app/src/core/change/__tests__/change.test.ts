@@ -254,6 +254,6 @@ describe('변경 diff 와 재통보 명단 (A-6)', () => {
 
   it('좌표 문구는 1부터 센다 — 화면과 CSV 가 같은 말을 쓴다', () => {
     expect(coordLabel({ day: 2, slot: 1, room: 0 })).toBe('3일차 2세션 1조')
-    expect(coordLabel(null)).toBe('—')
+    expect(coordLabel(null)).toBe('없음')
   })
 })

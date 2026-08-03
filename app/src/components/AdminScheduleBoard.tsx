@@ -62,8 +62,8 @@ export function AdminScheduleBoard({
           role="status"
           className="flex flex-wrap items-center gap-2 rounded-lg border border-focus bg-crimson-soft px-3 py-2 text-[11px] text-crimson"
         >
-          <strong>{nameOf(picked.app.name, masked)}</strong>
-          <span>이동 위치 선택 중 · 강조된 빈 슬롯을 선택하세요.</span>
+          <span>{nameOf(picked.app.name, masked)}</span>
+          <span>이동 위치 선택 중 · 강조된 빈 슬롯을 선택합니다.</span>
           <button
             type="button"
             className="ml-auto min-h-10 rounded-md px-3 font-bold hover:bg-white"
@@ -170,8 +170,8 @@ export function AdminScheduleBoard({
                                 >
                                   {onMove && pinned && (
                                     <span
-                                      aria-label="확정 통보분 — 재편성에서 움직이지 않습니다"
-                                      title="확정 통보분 — 재편성에서 움직이지 않습니다"
+                                      aria-label="확정 통보분: 재편성에서 움직이지 않습니다"
+                                      title="확정 통보분: 재편성에서 움직이지 않습니다"
                                       className="flex h-full w-10 flex-none items-center justify-center border-r border-line text-muted"
                                     >
                                       <Lock aria-hidden="true" size={13} />
