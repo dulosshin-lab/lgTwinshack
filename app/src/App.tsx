@@ -24,6 +24,7 @@ import { NotifyPanel } from '@/components/NotifyPanel'
 import { BackupDialog } from '@/components/BackupBar'
 import { Tour, TourButton, useTour } from '@/components/Tour'
 import { VideoGuide, VideoGuideButton } from '@/components/VideoGuide'
+import { VIDEOS } from '@/lib/video'
 import { PrintSheets } from '@/components/PrintSheets'
 import { ROLE_HOME, getRole, setRole, type ViewRole } from '@/lib/role'
 import { nameOf } from '@/lib/mask'
@@ -242,8 +243,10 @@ export default function App() {
   const sourcePicked = useRef(readSource() !== null)
   const [masked, setMasked] = useState(false)
   const [links, setLinks] = useState(getLinks)
-  /** ① 희망자 취합의 사용법 영상 — 누르기 전에는 YouTube 에 연결하지 않는다 */
+  /** 화면별 사용법 영상 — 누르기 전에는 YouTube 에 연결하지 않는다 */
   const [videoOpen, setVideoOpen] = useState(false)
+  /* 화면을 옮기면 닫는다 — 「지원자 안내」로 넘어갔는데 앞 화면의 영상이 떠 있으면 안 된다 */
+  useEffect(() => setVideoOpen(false), [route])
   /** 왼쪽 레일 — 햄버거로 접으면 표가 문서 전체 폭을 쓴다 */
   const [railOpen, setRailOpen] = useState(() => readJson<boolean>(RAIL_KEY) !== false)
   /** 편성 뒤 레일은 운영 모드다 — 1~4단계는 한 줄 요약으로 접히고 이 값이 다시 편다 */
@@ -438,6 +441,18 @@ export default function App() {
     else runSchedule()
   }, [dirty, runSchedule])
 
+  /* 상단 안내 두 짝 — 글(Tour)과 영상. 화면이 셋으로 갈려 그려지므로(홈 · ① 포털 · 나머지)
+     여기서 한 번 만들어 세 곳에 같은 것을 넘긴다. 영상이 없는 화면은 버튼이 안 뜬다. */
+  const video = VIDEOS[route]
+  const helpSlot = (
+    <span className="flex items-center gap-2">
+      <TourButton ctl={tour} />
+      {video && <VideoGuideButton onOpen={() => setVideoOpen(true)} />}
+    </span>
+  )
+  const videoModal =
+    video && videoOpen ? <VideoGuide video={video} onClose={() => setVideoOpen(false)} /> : null
+
   if (route === 'home') {
     return (
       <PortalShell
@@ -448,10 +463,11 @@ export default function App() {
         role={role}
         onRoleChange={pickRole}
         onNavigate={navigate}
-        help={<TourButton ctl={tour} />}
+        help={helpSlot}
       >
         <HomeView onNavigate={navigate} />
         <Tour ctl={tour} />
+        {videoModal}
       </PortalShell>
     )
   }
@@ -481,17 +497,11 @@ export default function App() {
         role={role}
         onRoleChange={pickRole}
         onNavigate={navigate}
-        /* 글 안내와 영상 안내는 한 쌍이다 — 머리글 간격(gap-x-6)이 둘을 갈라놓지 않게 묶어 넘긴다 */
-        help={
-          <span className="flex items-center gap-2">
-            <TourButton ctl={tour} />
-            <VideoGuideButton onOpen={() => setVideoOpen(true)} />
-          </span>
-        }
+        help={helpSlot}
       >
         <PortalView role={portalRole} onRoleChange={pickPortalRole} onNavigate={navigate} />
         <Tour ctl={tour} />
-        {videoOpen && <VideoGuide onClose={() => setVideoOpen(false)} />}
+        {videoModal}
       </PortalShell>
     )
   }
@@ -633,9 +643,10 @@ export default function App() {
       }
       actions={adminActions}
       onNavigate={navigate}
-      help={<TourButton ctl={tour} />}
+      help={helpSlot}
     >
       <Tour ctl={tour} />
+      {videoModal}
       {route === 'admin' && backupOpen && (
         <BackupDialog onClose={() => setBackupOpen(false)} onDone={onDataChanged} />
       )}
