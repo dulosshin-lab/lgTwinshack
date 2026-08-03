@@ -37,12 +37,18 @@ interface Persist {
   policy: CancelPolicy
   /** 마지막으로 통보한 배치 — 재통보 명단의 기준선 */
   baseline: Snapshot | null
+  /** 그 기준선을 만든 설정. 설정이 바뀌면 미확정분을 붙들지 않는다 (basePins 참고) */
+  baselineCfg: string | null
 }
 
 const EMPTY: Persist = {
   confirmed: [], released: [], cancels: [], adds: [], swaps: [],
-  ivBlocks: [], bans: [], policy: 'hold', baseline: null,
+  ivBlocks: [], bans: [], policy: 'hold', baseline: null, baselineCfg: null,
 }
+
+/** 편성 결과를 좌우하는 설정의 지문. `pinned` 은 이 훅이 만드는 값이라 뺀다 */
+const cfgKeyOf = (c: Cfg) =>
+  JSON.stringify(Object.entries({ ...c, pinned: null }).sort((a, b) => (a[0] < b[0] ? -1 : 1)))
 
 export function useChange(payload: Payload | null, cfg: Cfg) {
   const [s, setS] = useState<Persist>(EMPTY)
@@ -68,6 +74,7 @@ export function useChange(payload: Payload | null, cfg: Cfg) {
 
   const releasedSet = useMemo(() => new Set(s.released), [s.released])
   const base = useMemo(() => payload?.apps ?? [], [payload])
+  const cfgKey = useMemo(() => cfgKeyOf(cfg), [cfg])
 
   /** 엔진에 넘길 대상 명단 */
   const apps = useMemo(
@@ -82,16 +89,28 @@ export function useChange(payload: Payload | null, cfg: Cfg) {
 
   /* 엔진에 넘길 핀.
      '자리를 비워둔다' 는 확정분만으로는 안 된다 — 취소가 나도 **아무도** 안 움직이려면
-     통보 시점 격자 전체를 눌러야 한다. 다만 취소가 실제로 생겼을 때만 그렇게 한다.
-     아무 일도 없는데 전원을 눌러 두면 파라미터를 바꿔도 편성이 꿈쩍 않는다. */
+     통보 시점 격자 전체를 눌러야 한다.
+
+     확정만 해 둔 상태도 같다. 확정분만 누르면 엔진이 **남은 사람의 조를 처음부터 다시 고른다** —
+     핀이 걸린 지원자는 팀 묶음에서 빠지고(sched.js:251), 그러면 남은 팀의 순서가 당겨져
+     `home = oi % Rg`(sched.js:256)가 달라지기 때문이다. 아무 일도 없었는데 재통보가 생긴다:
+     1일차 29명을 확정했더니 2·3일차 20명의 조가 한 칸씩 밀리는 것을 샘플 60명에서 실측했다.
+
+     다만 **설정이 그대로일 때만** 붙든다. 세션·조 수를 바꿔 「다시 편성」을 누른 담당자는
+     표가 실제로 다시 짜이기를 기대한다 — 전원을 눌러 두면 파라미터가 아무 효과도 내지 못한다
+     (세션을 12로 늘려 3일을 2일로 줄이는 길이 막힌다). 그래서 지문이 어긋나면 확정분만 남긴다.
+
+     확정을 전부 풀면(confirmed 가 비면) 통보한 것이 없다는 뜻이라 격자를 놓아 준다. */
   const basePins = useMemo<Pin[]>(() => {
-    if (s.policy === 'hold' && s.baseline && s.cancels.length) {
+    /* 붙들 이유 — 취소가 났거나, 통보해 둔 것이 있는데 설정이 그대로거나 */
+    const reason = s.cancels.length > 0 || (s.confirmed.length > 0 && s.baselineCfg === cfgKey)
+    if (s.policy === 'hold' && s.baseline && reason) {
       return s.baseline.entries
         .filter(e => !releasedSet.has(e.id))
         .map(e => ({ id: e.id, day: e.day, slot: e.slot, room: e.room }))
     }
     return activePins(s.confirmed, releasedSet)
-  }, [s.policy, s.baseline, s.cancels.length, s.confirmed, releasedSet])
+  }, [s.policy, s.baseline, s.baselineCfg, s.cancels.length, s.confirmed, releasedSet, cfgKey])
 
   const runOnce = useCallback(
     (pinned: Pin[]): Result | null => {
@@ -126,9 +145,10 @@ export function useChange(payload: Payload | null, cfg: Cfg) {
       confirmed: [...v.confirmed.filter(c => c.day !== day), { day, at, pins }].sort((a, b) => a.day - b.day),
       /* 확정 = 통보다. 재통보 명단의 기준선을 지금으로 옮긴다 */
       baseline: snapshotOf(result, at),
+      baselineCfg: cfgKey,
       released: v.released.filter(id => !pins.some(p => p.id === id)),
     }))
-  }, [])
+  }, [cfgKey])
 
   const unconfirmDay = useCallback((day: number) => {
     setS(v => ({ ...v, confirmed: v.confirmed.filter(c => c.day !== day) }))
@@ -145,8 +165,8 @@ export function useChange(payload: Payload | null, cfg: Cfg) {
 
   /** 재통보를 마쳤다 — 지금 배치를 새 기준으로 삼는다 */
   const markNotified = useCallback((result: Result) => {
-    setS(v => ({ ...v, baseline: snapshotOf(result, nowIso()) }))
-  }, [])
+    setS(v => ({ ...v, baseline: snapshotOf(result, nowIso()), baselineCfg: cfgKey }))
+  }, [cfgKey])
 
   // ---------- A-2 취소 ----------
 

@@ -136,6 +136,8 @@ export function ChangeBar({ ch, result, payload, masked }: Props) {
       >
         <p className="text-[10px] leading-relaxed text-muted">
           확정한 일자는 재편성에서 <span className="text-ink">절대 움직이지 않습니다</span>. 누른 그 순간의 자리를 그대로 붙듭니다.
+          아직 확정하지 않은 날도 그 자리에 그대로 둡니다 — 확정만 눌렀는데 다른 날의 조가 밀리는 일은 없습니다.
+          설정을 바꿔 「다시 편성」을 누르면 그때 미확정분이 다시 짜입니다.
         </p>
         <div className="space-y-1">
           {days.map(d => {
