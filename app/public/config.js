@@ -11,6 +11,6 @@
  */
 window.APP_CONFIG = {
   LLM_API_URL: 'https://api.deepseek.com/chat/completions',
-  LLM_API_KEY: '',
+  LLM_API_KEY: 'sk-c872606e7274408c9a42fe2aaa0c83b4',
   LLM_MODEL: 'deepseek-v4-flash',
 }
