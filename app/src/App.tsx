@@ -23,6 +23,7 @@ import { ChangeBar } from '@/components/ChangeBar'
 import { NotifyPanel } from '@/components/NotifyPanel'
 import { BackupDialog } from '@/components/BackupBar'
 import { Tour, TourButton, useTour } from '@/components/Tour'
+import { VideoGuide, VideoGuideButton } from '@/components/VideoGuide'
 import { PrintSheets } from '@/components/PrintSheets'
 import { ROLE_HOME, getRole, setRole, type ViewRole } from '@/lib/role'
 import { nameOf } from '@/lib/mask'
@@ -241,6 +242,8 @@ export default function App() {
   const sourcePicked = useRef(readSource() !== null)
   const [masked, setMasked] = useState(false)
   const [links, setLinks] = useState(getLinks)
+  /** ① 희망자 취합의 사용법 영상 — 누르기 전에는 YouTube 에 연결하지 않는다 */
+  const [videoOpen, setVideoOpen] = useState(false)
   /** 왼쪽 레일 — 햄버거로 접으면 표가 문서 전체 폭을 쓴다 */
   const [railOpen, setRailOpen] = useState(() => readJson<boolean>(RAIL_KEY) !== false)
   /** 편성 뒤 레일은 운영 모드다 — 1~4단계는 한 줄 요약으로 접히고 이 값이 다시 편다 */
@@ -478,10 +481,17 @@ export default function App() {
         role={role}
         onRoleChange={pickRole}
         onNavigate={navigate}
-        help={<TourButton ctl={tour} />}
+        /* 글 안내와 영상 안내는 한 쌍이다 — 머리글 간격(gap-x-6)이 둘을 갈라놓지 않게 묶어 넘긴다 */
+        help={
+          <span className="flex items-center gap-2">
+            <TourButton ctl={tour} />
+            <VideoGuideButton onOpen={() => setVideoOpen(true)} />
+          </span>
+        }
       >
         <PortalView role={portalRole} onRoleChange={pickPortalRole} onNavigate={navigate} />
         <Tour ctl={tour} />
+        {videoOpen && <VideoGuide onClose={() => setVideoOpen(false)} />}
       </PortalShell>
     )
   }
